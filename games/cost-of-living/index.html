@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cost of Living</title>
+    <link rel="stylesheet" href="../../css/global.css">
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <div class="scanlines"></div>
+
+    <div id="game-container">
+        <div id="hud">
+            <div class="score">Year: <span id="year-display">1980</span></div>
+            <div class="stats">
+                <div>Inflation: <span id="inflation-display">0%</span></div>
+                <div>Wage: $<span id="wage-display">7.00</span></div>
+            </div>
+        </div>
+
+        <canvas id="game-canvas" width="600" height="300"></canvas>
+
+        <div id="start-screen" class="overlay">
+            <div class="start-content">
+                <h1>COST OF LIVING</h1>
+                <div class="subtitle">Can you survive inflation?</div>
+
+                <!-- Visual Graphic -->
+                <div class="graphic-container">
+                    <div class="visual-player"></div>
+                    <div class="visual-obstacle">RENT</div>
+                </div>
+
+                <p>Press <span class="key-badge">SPACE</span> or <span class="key-badge">TAP</span> to Jump</p>
+                <p class="small-hint">Avoid bills. Wages rise slowly.</p>
+                <button class="retro-btn" id="start-btn">START CAREER (1980)</button>
+            </div>
+        </div>
+
+        <div id="game-over-screen" class="overlay hidden">
+            <h1>BANKRUPT</h1>
+            <p>You survived until <span id="final-year">1980</span></p>
+            <p id="death-reason" class="small-text">Rent was too high.</p>
+            <button id="restart-btn" class="retro-btn">TRY AGAIN</button>
+            <button id="quit-btn" class="retro-btn">GIVE UP</button>
+        </div>
+    </div>
+
+    <script src="game.js"></script>
+    <script>
+        // Communication with parent is handled via window messages if needed, 
+        // but the retro-btn 'quit-btn' will just postMessage to close.
+        document.getElementById('quit-btn').addEventListener('click', () => {
+            window.parent.postMessage({ type: 'close-project' }, '*');
+        });
+    </script>
+</body>
+
+</html>

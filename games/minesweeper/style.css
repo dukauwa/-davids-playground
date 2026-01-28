@@ -1,0 +1,108 @@
+body {
+    margin: 0;
+    display: flex;
+    justify-content: center;
+    align-items: flex-start;
+    background: var(--white);
+    user-select: none;
+    overflow: hidden;
+}
+
+#game-container {
+    background: var(--white);
+    border: 2px solid var(--black);
+    padding: 2px;
+    display: inline-flex;
+    /* content fit */
+    flex-direction: column;
+    gap: 2px;
+}
+
+.header {
+    border: 2px solid var(--black);
+    padding: 4px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-family: 'Courier New', monospace;
+    /* or var(--font-mono) */
+    font-weight: bold;
+    font-size: 20px;
+}
+
+#face-btn {
+    width: 32px;
+    height: 32px;
+    font-size: 20px;
+    background: var(--white);
+    border: 2px solid var(--black);
+    cursor: pointer;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    box-shadow: 2px 2px 0 var(--black);
+}
+
+#face-btn:active {
+    transform: translate(1px, 1px);
+    box-shadow: 1px 1px 0 var(--black);
+}
+
+#grid {
+    display: grid;
+    /* Columns set by JS */
+    border: 2px solid var(--black);
+}
+
+.cell {
+    width: 24px;
+    height: 24px;
+    border: 1px solid var(--black);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-family: var(--font-pixel);
+    font-size: 14px;
+    background: var(--white);
+    /* Default 'raised' look simplified */
+    cursor: default;
+}
+
+.cell.covered {
+    background: #ccc;
+    /* Dithered gray */
+    box-shadow: inset 2px 2px 0 #fff, inset -2px -2px 0 #000;
+}
+
+.cell.revealed {
+    background: var(--white);
+}
+
+.cell.mine {
+    background: var(--black);
+    color: var(--white);
+}
+
+.cell.flagged {
+    color: red;
+    /* Or black flag */
+}
+
+/* Numbers colors (monochrome friendly) */
+.num-1 {
+    font-weight: bold;
+}
+
+.num-2 {
+    font-weight: bold;
+}
+
+.num-3 {
+    font-weight: bold;
+}
+
+.num-4 {
+    font-weight: bold;
+}
+
+/* ... */

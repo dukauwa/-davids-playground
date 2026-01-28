@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>David's Playground — Terminal</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=Space+Mono:wght@400;700&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="terminal.css">
+</head>
+<body>
+
+  <!-- Custom cursor trail -->
+  <div id="cursor-dot"></div>
+  <div id="cursor-trail"></div>
+
+  <!-- Spotlight mask layer -->
+  <div id="spotlight"></div>
+
+  <!-- Boot: SSH connection -->
+  <div id="ssh-screen">
+    <div class="ssh-content" id="ssh-content"></div>
+    <div class="ssh-cursor" id="ssh-cursor">█</div>
+  </div>
+
+  <!-- Main terminal desktop -->
+  <div id="desktop" style="opacity:0;">
+    <!-- Background grid -->
+    <div class="grid-bg"></div>
+    <!-- Floating glitch particles -->
+    <canvas id="matrix-rain"></canvas>
+
+    <!-- Top bar -->
+    <div class="top-bar" id="top-bar">
+      <div class="tb-left">
+        <span class="tb-user">david@playground</span>
+        <span class="tb-sep">:</span>
+        <span class="tb-path">~/games</span>
+      </div>
+      <div class="tb-right">
+        <span class="tb-status" id="tb-status">● ONLINE</span>
+        <span class="tb-clock" id="tb-clock">00:00:00</span>
+      </div>
+    </div>
+
+    <!-- App grid / icons -->
+    <div class="app-grid" id="app-grid">
+      <!-- Injected by JS -->
+    </div>
+
+    <!-- Terminal prompt at bottom -->
+    <div class="terminal-prompt" id="terminal-prompt">
+      <span class="prompt-prefix">david@playground:~$</span>
+      <span class="prompt-input" id="prompt-input"></span>
+      <span class="prompt-cursor">█</span>
+    </div>
+  </div>
+
+  <!-- App window overlay -->
+  <div id="app-window" style="display:none;">
+    <div class="aw-chrome">
+      <div class="aw-tabs">
+        <div class="aw-tab active" id="aw-tab-title">process</div>
+      </div>
+      <div class="aw-controls">
+        <button class="aw-btn aw-minimize" id="aw-min">—</button>
+        <button class="aw-btn aw-close" id="aw-close">×</button>
+      </div>
+    </div>
+    <div class="aw-body">
+      <iframe id="aw-iframe" src="about:blank"></iframe>
+    </div>
+    <div class="aw-statusbar">
+      <span class="aw-status-text" id="aw-status">PID 1337 | MEM 42MB | CPU 3%</span>
+    </div>
+  </div>
+
+  <!-- Scanlines -->
+  <div id="scanlines"></div>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+  <script src="terminal.js"></script>
+</body>
+</html>

@@ -1,0 +1,696 @@
+/* ============================================
+   DAVID'S PLAYGROUND — ARCADE CABINET
+   Neo Geo × CRT × Retro Arcade
+   ============================================ */
+
+@import url('https://fonts.googleapis.com/css2?family=Press+Start+2P&family=Space+Mono:wght@400;700&display=swap');
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+:root {
+  --bg: #0a0a12;
+  --purple-deep: #1a0a2e;
+  --purple: #6c2bd9;
+  --pink: #ff2d75;
+  --cyan: #00f0ff;
+  --yellow: #ffe44d;
+  --green: #39ff14;
+  --blue: #4a6cf7;
+  --orange: #ff6b35;
+  --white: #f0e6ff;
+  --bezel: #1c1c28;
+  --bezel-edge: #2a2a3e;
+  --font-pixel: 'Press Start 2P', monospace;
+  --font-mono: 'Space Mono', monospace;
+  --screen-radius: 12px;
+  --bezel-width: 18px;
+}
+
+body {
+  font-family: var(--font-mono);
+  background: var(--bg);
+  color: var(--white);
+  overflow: hidden;
+  width: 100vw;
+  height: 100vh;
+  user-select: none;
+  cursor: default;
+}
+
+/* ============ CABINET BEZEL ============ */
+/* A physical frame around the "screen" */
+
+#cabinet-bezel {
+  position: fixed;
+  inset: 0;
+  z-index: 10000;
+  pointer-events: none;
+}
+
+.bezel-top {
+  position: absolute;
+  top: 0; left: 0; right: 0;
+  height: var(--bezel-width);
+  background: linear-gradient(180deg, #222238, var(--bezel));
+  border-bottom: 2px solid #333;
+}
+
+.bezel-bottom {
+  position: absolute;
+  bottom: 0; left: 0; right: 0;
+  height: calc(var(--bezel-width) * 2.5);
+  background: linear-gradient(0deg, #111120, var(--bezel));
+  border-top: 2px solid #333;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 40px;
+}
+
+.bezel-logo {
+  font-family: var(--font-pixel);
+  font-size: 8px;
+  color: #555;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+}
+
+.bezel-buttons {
+  display: flex;
+  gap: 12px;
+}
+
+.bezel-btn {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  box-shadow: 0 0 6px currentColor, inset 0 1px 2px rgba(255,255,255,0.2);
+}
+
+.bezel-btn.red { background: var(--pink); color: var(--pink); }
+.bezel-btn.blue { background: var(--cyan); color: var(--cyan); }
+.bezel-btn.green { background: var(--green); color: var(--green); }
+
+.bezel-left {
+  position: absolute;
+  top: 0; left: 0; bottom: 0;
+  width: var(--bezel-width);
+  background: linear-gradient(90deg, #222238, var(--bezel));
+  border-right: 1px solid #2a2a3e;
+}
+
+.bezel-right {
+  position: absolute;
+  top: 0; right: 0; bottom: 0;
+  width: var(--bezel-width);
+  background: linear-gradient(-90deg, #222238, var(--bezel));
+  border-left: 1px solid #2a2a3e;
+}
+
+.bezel-corner {
+  position: absolute;
+  width: calc(var(--bezel-width) + 4px);
+  height: calc(var(--bezel-width) + 4px);
+  background: #1a1a28;
+  border-radius: 6px;
+  z-index: 1;
+}
+
+.bezel-corner.tl { top: -2px; left: -2px; }
+.bezel-corner.tr { top: -2px; right: -2px; }
+.bezel-corner.bl { bottom: -2px; left: -2px; }
+.bezel-corner.br { bottom: -2px; right: -2px; }
+
+/* ============ SCREEN EFFECTS ============ */
+
+#scanlines {
+  position: fixed;
+  inset: var(--bezel-width);
+  bottom: calc(var(--bezel-width) * 2.5);
+  z-index: 9999;
+  pointer-events: none;
+  background: repeating-linear-gradient(
+    0deg,
+    transparent,
+    transparent 2px,
+    rgba(0, 0, 0, 0.08) 2px,
+    rgba(0, 0, 0, 0.08) 4px
+  );
+  border-radius: var(--screen-radius);
+}
+
+#screen-curve {
+  position: fixed;
+  inset: var(--bezel-width);
+  bottom: calc(var(--bezel-width) * 2.5);
+  z-index: 9998;
+  pointer-events: none;
+  border-radius: var(--screen-radius);
+  box-shadow:
+    inset 0 0 80px rgba(0, 0, 0, 0.5),
+    inset 0 0 20px rgba(0, 0, 0, 0.3);
+}
+
+#screen-glow {
+  position: fixed;
+  inset: calc(var(--bezel-width) - 4px);
+  bottom: calc(var(--bezel-width) * 2.5 - 4px);
+  z-index: 9997;
+  pointer-events: none;
+  border-radius: calc(var(--screen-radius) + 4px);
+  box-shadow: 0 0 40px 4px rgba(108, 43, 217, 0.15), 0 0 80px 8px rgba(0, 240, 255, 0.05);
+}
+
+/* ============ COIN INSERT SCREEN ============ */
+
+#coin-screen {
+  position: fixed;
+  inset: var(--bezel-width);
+  bottom: calc(var(--bezel-width) * 2.5);
+  z-index: 900;
+  background: radial-gradient(ellipse at center, var(--purple-deep) 0%, #050510 80%);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: var(--screen-radius);
+  overflow: hidden;
+}
+
+.coin-crt-lines {
+  position: absolute;
+  inset: 0;
+  background: repeating-linear-gradient(
+    0deg,
+    transparent,
+    transparent 1px,
+    rgba(108, 43, 217, 0.03) 1px,
+    rgba(108, 43, 217, 0.03) 2px
+  );
+  animation: crt-flicker 0.1s infinite;
+}
+
+@keyframes crt-flicker {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.97; }
+}
+
+.coin-content {
+  text-align: center;
+  z-index: 2;
+}
+
+.coin-title {
+  font-family: var(--font-pixel);
+  font-size: clamp(18px, 4vw, 36px);
+  color: var(--white);
+  line-height: 1.6;
+  letter-spacing: 4px;
+  text-shadow:
+    0 0 20px var(--purple),
+    0 0 40px var(--purple),
+    0 0 80px rgba(108, 43, 217, 0.3);
+  margin-bottom: 8px;
+}
+
+.coin-sub {
+  font-family: var(--font-pixel);
+  font-size: clamp(6px, 1.2vw, 10px);
+  color: var(--cyan);
+  letter-spacing: 6px;
+  margin-bottom: 60px;
+  opacity: 0;
+}
+
+.coin-slot {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 40px;
+  opacity: 0;
+}
+
+.coin-slot-opening {
+  width: 60px;
+  height: 8px;
+  background: #111;
+  border: 2px solid #444;
+  border-radius: 2px;
+  box-shadow: inset 0 2px 4px rgba(0,0,0,0.8), 0 0 10px rgba(108,43,217,0.3);
+  position: relative;
+  overflow: hidden;
+}
+
+.coin-slot-inner {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(90deg, transparent 30%, rgba(108,43,217,0.4) 50%, transparent 70%);
+  animation: slot-shimmer 2s ease-in-out infinite;
+}
+
+@keyframes slot-shimmer {
+  0%, 100% { transform: translateX(-100%); }
+  50% { transform: translateX(100%); }
+}
+
+.coin-label {
+  font-family: var(--font-pixel);
+  font-size: 8px;
+  color: var(--yellow);
+  letter-spacing: 2px;
+  animation: blink-text 1s steps(1) infinite;
+}
+
+@keyframes blink-text {
+  0%, 70% { opacity: 1; }
+  71%, 100% { opacity: 0; }
+}
+
+.coin-prompt {
+  font-family: var(--font-pixel);
+  font-size: 10px;
+  color: var(--white);
+  letter-spacing: 2px;
+  animation: blink-text 1.2s steps(1) infinite;
+  opacity: 0;
+}
+
+.coin-credits {
+  font-family: var(--font-pixel);
+  font-size: 8px;
+  color: #555;
+  margin-top: 32px;
+  letter-spacing: 2px;
+}
+
+/* The coin itself */
+.coin {
+  position: fixed;
+  top: -60px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, var(--yellow), #cc9a00);
+  border: 3px solid #b8860b;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 950;
+  box-shadow: 0 0 20px rgba(255, 228, 77, 0.5), inset 0 2px 4px rgba(255,255,255,0.4);
+  opacity: 0;
+}
+
+.coin-face {
+  font-family: var(--font-pixel);
+  font-size: 14px;
+  color: #8b6914;
+  font-weight: 700;
+}
+
+/* ============ BOOT SCREEN ============ */
+
+#boot-screen {
+  position: fixed;
+  inset: var(--bezel-width);
+  bottom: calc(var(--bezel-width) * 2.5);
+  z-index: 800;
+  background: #000;
+  border-radius: var(--screen-radius);
+  overflow: hidden;
+  opacity: 0;
+  padding: 40px;
+}
+
+.boot-scanline {
+  position: absolute;
+  left: 0; right: 0;
+  top: -4px;
+  height: 4px;
+  background: rgba(0, 240, 255, 0.4);
+  box-shadow: 0 0 20px 6px rgba(0, 240, 255, 0.2);
+  z-index: 2;
+}
+
+.boot-text-lines {
+  font-family: var(--font-mono);
+  font-size: 13px;
+  color: var(--green);
+  line-height: 1.8;
+  white-space: pre-wrap;
+  position: relative;
+  z-index: 1;
+}
+
+/* ============ GAME SELECT SCREEN ============ */
+
+#game-select {
+  position: fixed;
+  inset: var(--bezel-width);
+  bottom: calc(var(--bezel-width) * 2.5);
+  z-index: 700;
+  background: radial-gradient(ellipse at 50% 30%, #1a0a2e 0%, #080414 60%, #020108 100%);
+  border-radius: var(--screen-radius);
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  opacity: 0;
+}
+
+.select-crt {
+  position: absolute;
+  inset: 0;
+  background: repeating-linear-gradient(
+    0deg,
+    transparent,
+    transparent 2px,
+    rgba(108, 43, 217, 0.02) 2px,
+    rgba(108, 43, 217, 0.02) 4px
+  );
+  pointer-events: none;
+  z-index: 5;
+}
+
+#particle-bg {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+}
+
+/* HUD */
+.select-hud {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  padding: 20px 28px 0;
+  z-index: 3;
+  position: relative;
+}
+
+.hud-left, .hud-right {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.hud-right { text-align: right; }
+
+.hud-label {
+  font-family: var(--font-pixel);
+  font-size: 7px;
+  color: var(--cyan);
+  letter-spacing: 2px;
+}
+
+.hud-score {
+  font-family: var(--font-pixel);
+  font-size: 12px;
+  color: var(--white);
+  letter-spacing: 2px;
+}
+
+.hud-center {
+  text-align: center;
+}
+
+.hud-title {
+  font-family: var(--font-pixel);
+  font-size: clamp(10px, 2vw, 16px);
+  color: var(--yellow);
+  letter-spacing: 3px;
+  text-shadow: 0 0 20px rgba(255, 228, 77, 0.4);
+}
+
+/* Carousel */
+.carousel-wrapper {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  z-index: 3;
+  overflow: hidden;
+  padding: 0 40px;
+}
+
+.carousel {
+  display: flex;
+  align-items: center;
+  gap: 24px;
+  transition: transform 0.01s; /* GSAP handles this */
+}
+
+.game-card {
+  flex-shrink: 0;
+  width: 180px;
+  height: 240px;
+  background: linear-gradient(135deg, #1a1a2e, #16213e);
+  border: 3px solid #333;
+  border-radius: 8px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  position: relative;
+  overflow: hidden;
+  transition: border-color 0.3s;
+}
+
+.game-card::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, transparent 50%, rgba(0,0,0,0.4) 100%);
+  z-index: 1;
+}
+
+.game-card::after {
+  content: '';
+  position: absolute;
+  top: -50%;
+  left: -50%;
+  width: 200%;
+  height: 200%;
+  background: conic-gradient(from 0deg, transparent, rgba(108,43,217,0.1), transparent, rgba(0,240,255,0.1), transparent);
+  animation: card-sheen 8s linear infinite;
+  opacity: 0;
+  transition: opacity 0.3s;
+}
+
+.game-card:hover::after,
+.game-card.active::after {
+  opacity: 1;
+}
+
+@keyframes card-sheen {
+  to { transform: rotate(360deg); }
+}
+
+.game-card.active {
+  border-color: var(--cyan);
+  box-shadow: 0 0 30px rgba(0, 240, 255, 0.3), 0 0 60px rgba(0, 240, 255, 0.1);
+}
+
+.card-emoji {
+  font-size: 56px;
+  position: relative;
+  z-index: 2;
+  filter: drop-shadow(0 4px 8px rgba(0,0,0,0.5));
+  margin-bottom: 16px;
+}
+
+.card-title {
+  font-family: var(--font-pixel);
+  font-size: 8px;
+  color: var(--white);
+  text-align: center;
+  letter-spacing: 1px;
+  line-height: 1.6;
+  position: relative;
+  z-index: 2;
+  padding: 0 12px;
+}
+
+.card-number {
+  position: absolute;
+  top: 10px;
+  right: 12px;
+  font-family: var(--font-pixel);
+  font-size: 7px;
+  color: #444;
+  z-index: 2;
+}
+
+/* Edge glow on active card */
+.card-glow {
+  position: absolute;
+  inset: -2px;
+  border-radius: 10px;
+  z-index: 0;
+  opacity: 0;
+  transition: opacity 0.3s;
+}
+
+.game-card.active .card-glow {
+  opacity: 1;
+  background: conic-gradient(var(--cyan), var(--purple), var(--pink), var(--cyan));
+  animation: glow-rotate 3s linear infinite;
+  filter: blur(4px);
+}
+
+@keyframes glow-rotate {
+  to { transform: rotate(360deg); }
+}
+
+/* Game info panel */
+.game-info {
+  padding: 0 28px 12px;
+  text-align: center;
+  z-index: 3;
+  position: relative;
+  min-height: 80px;
+}
+
+.info-title {
+  font-family: var(--font-pixel);
+  font-size: 14px;
+  color: var(--white);
+  margin-bottom: 6px;
+  letter-spacing: 1px;
+}
+
+.info-desc {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  color: #888;
+  margin-bottom: 8px;
+  line-height: 1.5;
+}
+
+.info-meta {
+  display: flex;
+  gap: 8px;
+  justify-content: center;
+  flex-wrap: wrap;
+}
+
+.meta-tag {
+  font-family: var(--font-pixel);
+  font-size: 6px;
+  color: var(--cyan);
+  background: rgba(0, 240, 255, 0.1);
+  border: 1px solid rgba(0, 240, 255, 0.2);
+  padding: 3px 8px;
+  border-radius: 3px;
+  letter-spacing: 1px;
+}
+
+/* Controls hint */
+.controls-hint {
+  display: flex;
+  justify-content: center;
+  gap: 24px;
+  padding: 10px 0;
+  z-index: 3;
+  position: relative;
+  border-top: 1px solid rgba(255,255,255,0.05);
+}
+
+.key-hint {
+  font-family: var(--font-pixel);
+  font-size: 6px;
+  color: #555;
+  letter-spacing: 1px;
+}
+
+kbd {
+  display: inline-block;
+  font-family: var(--font-pixel);
+  font-size: 6px;
+  background: rgba(255,255,255,0.08);
+  border: 1px solid #444;
+  padding: 2px 6px;
+  border-radius: 3px;
+  color: #888;
+  margin: 0 2px;
+  box-shadow: 0 1px 0 #333;
+}
+
+/* ============ GAME WINDOW ============ */
+
+#game-window {
+  position: fixed;
+  inset: var(--bezel-width);
+  bottom: calc(var(--bezel-width) * 2.5);
+  z-index: 850;
+  background: #000;
+  border-radius: var(--screen-radius);
+  overflow: hidden;
+  display: none;
+  flex-direction: column;
+}
+
+.gw-top-bar {
+  display: flex;
+  align-items: center;
+  padding: 8px 16px;
+  background: var(--bezel);
+  border-bottom: 2px solid #333;
+  min-height: 40px;
+}
+
+.gw-back {
+  font-family: var(--font-pixel);
+  font-size: 8px;
+  color: var(--cyan);
+  background: rgba(0, 240, 255, 0.1);
+  border: 1px solid rgba(0, 240, 255, 0.2);
+  padding: 6px 12px;
+  border-radius: 4px;
+  cursor: pointer;
+  letter-spacing: 1px;
+}
+
+.gw-back:hover {
+  background: rgba(0, 240, 255, 0.2);
+}
+
+.gw-title {
+  flex: 1;
+  text-align: center;
+  font-family: var(--font-pixel);
+  font-size: 10px;
+  color: var(--white);
+  letter-spacing: 2px;
+}
+
+.gw-spacer {
+  width: 80px;
+}
+
+.gw-body {
+  flex: 1;
+  position: relative;
+}
+
+.gw-body iframe {
+  width: 100%;
+  height: 100%;
+  border: none;
+  position: absolute;
+  inset: 0;
+}
+
+/* ============ UTILITY ============ */
+
+.screen-flash {
+  position: fixed;
+  inset: var(--bezel-width);
+  bottom: calc(var(--bezel-width) * 2.5);
+  background: #fff;
+  z-index: 1000;
+  border-radius: var(--screen-radius);
+  pointer-events: none;
+}

@@ -1,0 +1,313 @@
+/* What You Forgot — B&W Classic Mac Theme */
+
+body {
+  background: #fff;
+  overflow: auto;
+}
+
+.game-page {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 100vh;
+  padding: 40px 20px;
+}
+
+.game-window {
+  background: #fff;
+  border: 2px solid #000;
+  box-shadow: 2px 2px 0 #000;
+  max-width: 520px;
+  width: 100%;
+}
+
+.game-titlebar {
+  background: #fff;
+  border-bottom: 2px solid #000;
+  padding: 4px 8px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  background-image: repeating-linear-gradient(
+    0deg,
+    transparent,
+    transparent 1px,
+    #000 1px,
+    #000 2px
+  );
+  background-size: 100% 3px;
+}
+
+.game-titlebar-text {
+  background: #fff;
+  padding: 1px 8px;
+  font-family: 'Press Start 2P', monospace;
+  font-size: 8px;
+  margin: 0 auto;
+}
+
+.game-body {
+  padding: 24px;
+}
+
+.game-title {
+  font-family: 'Press Start 2P', monospace;
+  font-size: 12px;
+  color: #000;
+  text-align: center;
+  margin-bottom: 12px;
+}
+
+.game-subtitle {
+  font-family: 'Space Mono', monospace;
+  font-size: 11px;
+  color: #808080;
+  text-align: center;
+  margin-bottom: 20px;
+  line-height: 1.5;
+}
+
+.game-input {
+  width: 100%;
+  border: 2px solid #000;
+  background: #fff;
+  padding: 8px 10px;
+  font-family: 'Space Mono', monospace;
+  font-size: 11px;
+  color: #000;
+  outline: none;
+}
+.game-input:focus {
+  box-shadow: inset 1px 1px 0 #000;
+}
+.game-input::placeholder {
+  color: #808080;
+}
+
+.game-hint {
+  font-size: 9px;
+  color: #808080;
+  margin-top: 6px;
+  margin-bottom: 16px;
+  font-family: 'Space Mono', monospace;
+}
+
+.memory-list {
+  margin-bottom: 16px;
+  max-height: 200px;
+  overflow-y: auto;
+}
+
+.memory-item {
+  padding: 6px 10px;
+  border: 1px solid #000;
+  border-bottom: none;
+  font-family: 'Space Mono', monospace;
+  font-size: 11px;
+  color: #000;
+  background: #fff;
+}
+.memory-item:last-child {
+  border-bottom: 1px solid #000;
+}
+.memory-item:nth-child(even) {
+  background: repeating-linear-gradient(
+    90deg,
+    #fff 0px, #fff 1px,
+    #ddd 1px, #ddd 2px
+  );
+}
+
+.memory-counter {
+  font-family: 'Space Mono', monospace;
+  font-size: 10px;
+  color: #808080;
+  text-align: center;
+  margin-bottom: 16px;
+}
+
+.game-btn {
+  display: block;
+  margin: 0 auto;
+  padding: 8px 20px;
+  background: #fff;
+  border: 2px solid #000;
+  box-shadow: 2px 2px 0 #000;
+  font-family: 'Press Start 2P', monospace;
+  font-size: 8px;
+  color: #000;
+  cursor: pointer;
+  transition: none;
+}
+.game-btn:hover {
+  background: #000;
+  color: #fff;
+}
+.game-btn:active {
+  box-shadow: 0 0 0 #000;
+  transform: translate(2px, 2px);
+}
+.game-btn.disabled {
+  opacity: 0.3;
+  pointer-events: none;
+}
+
+/* Phase 2 — Reveal */
+.reveal-wrap {
+  position: fixed;
+  inset: 0;
+  background: #fff;
+  z-index: 10;
+}
+
+#reveal-canvas {
+  position: absolute;
+  top: 0; left: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.reveal-text-overlay {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  pointer-events: none;
+  z-index: 20;
+}
+
+.reveal-text {
+  text-align: center;
+  max-width: 480px;
+  padding: 0 24px;
+  font-family: 'Space Mono', monospace;
+  font-size: 14px;
+  color: #000;
+  line-height: 1.7;
+}
+
+.reveal-text .big {
+  font-family: 'Press Start 2P', monospace;
+  font-size: 24px;
+  display: block;
+  margin: 8px 0;
+}
+
+/* Phase 3 — Stats */
+.stats-overlay {
+  position: fixed;
+  inset: 0;
+  background: #fff;
+  z-index: 30;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.stats-dialog {
+  background: #fff;
+  border: 2px solid #000;
+  box-shadow: 3px 3px 0 #000;
+  max-width: 440px;
+  width: 90%;
+  text-align: center;
+}
+
+.stats-titlebar {
+  background: #fff;
+  border-bottom: 2px solid #000;
+  padding: 4px;
+  font-family: 'Press Start 2P', monospace;
+  font-size: 7px;
+  background-image: repeating-linear-gradient(
+    0deg,
+    transparent, transparent 1px,
+    #000 1px, #000 2px
+  );
+  background-size: 100% 3px;
+}
+
+.stats-titlebar span {
+  background: #fff;
+  padding: 1px 8px;
+}
+
+.stats-body {
+  padding: 28px 24px;
+}
+
+.stats-label {
+  font-family: 'Space Mono', monospace;
+  font-size: 10px;
+  color: #808080;
+  margin-bottom: 8px;
+}
+
+.stats-number {
+  font-family: 'Press Start 2P', monospace;
+  font-size: 36px;
+  color: #000;
+}
+
+.stats-out-of {
+  font-family: 'Space Mono', monospace;
+  font-size: 10px;
+  color: #808080;
+  margin-top: 6px;
+}
+
+.stats-pct {
+  font-family: 'Press Start 2P', monospace;
+  font-size: 22px;
+  color: #000;
+  margin-top: 20px;
+}
+
+.stats-quote {
+  font-family: 'Space Mono', monospace;
+  font-size: 11px;
+  color: #808080;
+  font-style: italic;
+  margin-top: 20px;
+  line-height: 1.6;
+}
+
+.stats-card {
+  border: 2px solid #000;
+  padding: 20px;
+  margin-top: 24px;
+  background: repeating-linear-gradient(
+    45deg,
+    #fff 0px, #fff 2px,
+    #f0f0f0 2px, #f0f0f0 4px
+  );
+}
+
+.stats-card-title {
+  font-family: 'Press Start 2P', monospace;
+  font-size: 7px;
+  color: #808080;
+  margin-bottom: 8px;
+}
+
+.stats-card-text {
+  font-family: 'Space Mono', monospace;
+  font-size: 11px;
+  color: #000;
+  font-weight: 600;
+}
+
+.stats-card-sub {
+  font-family: 'Space Mono', monospace;
+  font-size: 10px;
+  color: #808080;
+  margin-top: 4px;
+}
+
+.stats-actions {
+  margin-top: 20px;
+  display: flex;
+  gap: 12px;
+  justify-content: center;
+}

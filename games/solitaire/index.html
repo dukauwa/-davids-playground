@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Solitaire</title>
+    <link rel="stylesheet" href="../../css/global.css">
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <div class="scanlines"></div>
+
+    <div id="game-container">
+        <div id="top-bar">
+            <button id="reset-btn" class="retro-btn">New Game</button>
+            <div id="score">Score: 0</div>
+        </div>
+
+        <div id="table">
+            <!-- Top Row -->
+            <div class="top-row">
+                <div id="stock" class="pile placeholder"></div>
+                <div id="waste" class="pile"></div>
+                <div class="spacer"></div>
+                <div id="foundation-0" class="pile placeholder foundation" data-suit="h"></div>
+                <div id="foundation-1" class="pile placeholder foundation" data-suit="d"></div>
+                <div id="foundation-2" class="pile placeholder foundation" data-suit="c"></div>
+                <div id="foundation-3" class="pile placeholder foundation" data-suit="s"></div>
+            </div>
+
+            <!-- Tableau -->
+            <div class="tableau-row">
+                <div id="tableau-0" class="column"></div>
+                <div id="tableau-1" class="column"></div>
+                <div id="tableau-2" class="column"></div>
+                <div id="tableau-3" class="column"></div>
+                <div id="tableau-4" class="column"></div>
+                <div id="tableau-5" class="column"></div>
+                <div id="tableau-6" class="column"></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Drag ghost element -->
+    <div id="drag-ghost" class="hidden"></div>
+
+    <script src="game.js"></script>
+</body>
+
+</html>
