@@ -84,7 +84,8 @@ function handleSquareClick(r, c) {
     const piece = board[r][c];
     if (piece && isPieceTurn(piece)) {
         selectedSquare = { r, c };
-        possibleMoves = getValidMoves(r, c, piece);
+        // Get legal moves (filtered for check)
+        possibleMoves = getLegalMoves(r, c, piece);
         renderBoard();
     } else {
         // Deselect
@@ -100,19 +101,9 @@ function executeMove(move) {
     const fromC = selectedSquare.c;
     const piece = board[fromR][fromC];
 
-    // Capture?
-    if (board[r][c]) {
-        // Logic for captured pieces UI (TODO)
-    }
-
     // Move
     board[r][c] = piece;
     board[fromR][fromC] = null;
-
-    // Check Game Over (King Capture - simplified chess)
-    // Real chess checks checkmate, but for this mini-game, capturing King is win
-    // Or actually, let's just do standard check logic later. 
-    // For now: "King Capture" = Win
 
     // Switch Turn
     turn = turn === 'white' ? 'black' : 'white';
@@ -123,26 +114,110 @@ function executeMove(move) {
     renderBoard();
     updateUI();
 
-    // Check win condition (if King missing)
-    checkWin();
+    // Check for checkmate/stalemate
+    checkGameEnd();
 }
 
-function checkWin() {
-    let whiteKing = false;
-    let blackKing = false;
+// --- Check/Checkmate Logic ---
+
+function findKing(color) {
+    const kingChar = color === 'white' ? 'K' : 'k';
     for (let r = 0; r < 8; r++) {
         for (let c = 0; c < 8; c++) {
-            if (board[r][c] === 'K') whiteKing = true;
-            if (board[r][c] === 'k') blackKing = true;
+            if (board[r][c] === kingChar) return { r, c };
         }
     }
-
-    if (!whiteKing) gameOver('BLACK');
-    if (!blackKing) gameOver('WHITE');
+    return null;
 }
 
-function gameOver(winner) {
-    winnerText.textContent = `${winner} WINS!`;
+function isSquareAttacked(targetR, targetC, byColor) {
+    // Check if any piece of 'byColor' can attack the target square
+    for (let r = 0; r < 8; r++) {
+        for (let c = 0; c < 8; c++) {
+            const piece = board[r][c];
+            if (!piece) continue;
+            const pieceIsWhite = isWhite(piece);
+            if ((byColor === 'white' && !pieceIsWhite) || (byColor === 'black' && pieceIsWhite)) continue;
+
+            // Get raw moves for this piece (without check filtering)
+            const moves = getRawMoves(r, c, piece);
+            if (moves.some(m => m.r === targetR && m.c === targetC)) {
+                return true;
+            }
+        }
+    }
+    return false;
+}
+
+function isInCheck(color) {
+    const king = findKing(color);
+    if (!king) return false;
+    const enemyColor = color === 'white' ? 'black' : 'white';
+    return isSquareAttacked(king.r, king.c, enemyColor);
+}
+
+function getLegalMoves(r, c, piece) {
+    const rawMoves = getRawMoves(r, c, piece);
+    const color = isWhite(piece) ? 'white' : 'black';
+    const legalMoves = [];
+
+    for (const move of rawMoves) {
+        // Simulate the move
+        const captured = board[move.r][move.c];
+        board[move.r][move.c] = piece;
+        board[r][c] = null;
+
+        // Check if own king is in check after this move
+        if (!isInCheck(color)) {
+            legalMoves.push(move);
+        }
+
+        // Undo the move
+        board[r][c] = piece;
+        board[move.r][move.c] = captured;
+    }
+
+    return legalMoves;
+}
+
+function hasAnyLegalMoves(color) {
+    for (let r = 0; r < 8; r++) {
+        for (let c = 0; c < 8; c++) {
+            const piece = board[r][c];
+            if (!piece) continue;
+            const pieceIsWhite = isWhite(piece);
+            if ((color === 'white' && !pieceIsWhite) || (color === 'black' && pieceIsWhite)) continue;
+
+            const legalMoves = getLegalMoves(r, c, piece);
+            if (legalMoves.length > 0) return true;
+        }
+    }
+    return false;
+}
+
+function checkGameEnd() {
+    const currentColor = turn;
+    const inCheck = isInCheck(currentColor);
+    const hasLegal = hasAnyLegalMoves(currentColor);
+
+    if (!hasLegal) {
+        if (inCheck) {
+            // Checkmate - the OTHER player wins
+            const winner = currentColor === 'white' ? 'BLACK' : 'WHITE';
+            gameOver(winner, 'CHECKMATE');
+        } else {
+            // Stalemate
+            gameOver(null, 'STALEMATE');
+        }
+    }
+}
+
+function gameOver(winner, reason) {
+    if (winner) {
+        winnerText.textContent = `${reason}!\n${winner} WINS!`;
+    } else {
+        winnerText.textContent = `${reason}!\nIT'S A DRAW`;
+    }
     winnerModal.classList.remove('hidden');
 }
 
@@ -158,8 +233,8 @@ function updateUI() {
     turnEl.textContent = turn.toUpperCase();
 }
 
-// --- Move Logic (Simplified) ---
-function getValidMoves(r, c, piece) {
+// --- Move Logic (Raw moves without check filtering) ---
+function getRawMoves(r, c, piece) {
     const moves = [];
     const type = piece.toLowerCase();
     const isWhitePiece = isWhite(piece);

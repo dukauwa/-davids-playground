@@ -179,8 +179,18 @@ function gameOver(win) {
     isGameOver = true;
     clearInterval(timerInterval);
     faceBtn.textContent = win ? '😎' : '😵';
+
+    // Show modal
+    document.getElementById('result-text').textContent = win ? 'YOU WIN!' : 'GAME OVER';
+    document.getElementById('time-text').textContent = `Time: ${time}s`;
+    document.getElementById('game-over-modal').classList.remove('hidden');
 }
 
 faceBtn.addEventListener('click', initGame);
+
+document.getElementById('play-again-btn').addEventListener('click', () => {
+    document.getElementById('game-over-modal').classList.add('hidden');
+    initGame();
+});
 
 initGame();

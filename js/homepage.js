@@ -10,6 +10,8 @@
   // State flags
   let bootSkipped = false;
   let desktopInitialized = false;
+  const isTouchDevice = ('ontouchstart' in window) || (navigator.maxTouchPoints > 0);
+  if (isTouchDevice) document.body.classList.add('touch-device');
 
   // Pre-create AudioContext on first user interaction so startup chime works
   let _audioCtx = null;
@@ -115,6 +117,7 @@
   // ══════════════════════════════════════════════
 
   function initCursor() {
+    if (isTouchDevice) return; // No cursor on touch devices
     // Generate pixel-art cursors on canvas, apply as native CSS cursors (no ghosts)
     const arrowData = [
       // Classic Mac arrow cursor (12x18 grid, 2x scale = 24x36)
@@ -583,13 +586,18 @@
         icon.classList.add('selected');
         selectedIcon = icon;
 
-        // Double-click detection
-        const now = Date.now();
-        if (lastClickTarget === icon && now - lastClickTime < 400) {
+        if (isTouchDevice) {
+          // Single tap opens on mobile
           handleIconDoubleClick(projectId, icon);
+        } else {
+          // Double-click detection on desktop
+          const now = Date.now();
+          if (lastClickTarget === icon && now - lastClickTime < 400) {
+            handleIconDoubleClick(projectId, icon);
+          }
+          lastClickTime = now;
+          lastClickTarget = icon;
         }
-        lastClickTime = now;
-        lastClickTarget = icon;
       });
     });
 
@@ -606,10 +614,13 @@
     // Trash Easter Egg
     const trash = document.getElementById('trash-icon');
     if (trash) {
-      trash.addEventListener('dblclick', (e) => {
-        e.stopPropagation(); // prevent window logic if any
+      function trashEasterEgg() {
         gsap.to(trash, { scale: 1.4, duration: 0.1, yoyo: true, repeat: 3, ease: 'elastic.out(1, 0.3)' });
         gsap.to(trash, { rotation: 10, duration: 0.05, yoyo: true, repeat: 5, ease: 'none' });
+      }
+      trash.addEventListener('dblclick', (e) => {
+        e.stopPropagation();
+        trashEasterEgg();
 
         // Spawn flies
         for (let i = 0; i < 5; i++) {
@@ -633,6 +644,14 @@
             onComplete: () => fly.remove()
           });
         }
+      });
+
+      // Double-tap for mobile
+      let lastTrashTap = 0;
+      trash.addEventListener('touchend', (e) => {
+        const now = Date.now();
+        if (now - lastTrashTap < 400) { trashEasterEgg(); }
+        lastTrashTap = now;
       });
     }
 
@@ -684,9 +703,13 @@
         file.appendChild(img);
         file.appendChild(label);
 
-        // Recover action
-        file.addEventListener('dblclick', () => {
-          restoreFromTrash(index);
+        // Recover action (double-click or double-tap)
+        file.addEventListener('dblclick', () => { restoreFromTrash(index); });
+        let lastFileTap = 0;
+        file.addEventListener('touchend', () => {
+          const now = Date.now();
+          if (now - lastFileTap < 400) { restoreFromTrash(index); }
+          lastFileTap = now;
         });
 
         // Context menu for restore (right click)
@@ -723,6 +746,12 @@
 
     if (!ctxMenu) return;
 
+    // Listen for touch-based context menu target setting
+    ctxMenu.addEventListener('set-target', (e) => {
+      targetIcon = e.detail.icon;
+      ctxTrash.classList.remove('disabled');
+    });
+
     document.addEventListener('contextmenu', (e) => {
       e.preventDefault();
 
@@ -753,8 +782,15 @@
       }
     });
 
-    // Close on click elsewhere
+    // Close on click elsewhere (with delay to prevent immediate close on touch)
+    let ctxMenuOpenTime = 0;
+    const origAddOpen = ctxMenu.classList.add.bind(ctxMenu.classList);
+    new MutationObserver(() => {
+      if (ctxMenu.classList.contains('open')) ctxMenuOpenTime = Date.now();
+    }).observe(ctxMenu, { attributes: true, attributeFilter: ['class'] });
+
     document.addEventListener('click', (e) => {
+      if (Date.now() - ctxMenuOpenTime < 300) return; // prevent immediate close on touch
       if (!ctxMenu.contains(e.target)) {
         ctxMenu.classList.remove('open');
       }
@@ -809,17 +845,51 @@
 
     document.querySelectorAll('.desktop-icon').forEach(icon => {
       icon.addEventListener('mousedown', (e) => {
-        e.stopPropagation(); // Prevent deselect
-        if (e.button !== 0) return; // Only Left Click
-
+        e.stopPropagation();
+        if (e.button !== 0) return;
         draggedIcon = icon;
         startX = e.clientX;
         startY = e.clientY;
         isDragging = false;
-
         const rect = icon.getBoundingClientRect();
         offsetX = e.clientX - rect.left;
         offsetY = e.clientY - rect.top;
+      });
+
+      // Touch: drag + long-press context menu
+      let longPressTimer = null;
+      icon.addEventListener('touchstart', (e) => {
+        const touch = e.touches[0];
+        draggedIcon = icon;
+        startX = touch.clientX;
+        startY = touch.clientY;
+        isDragging = false;
+        const rect = icon.getBoundingClientRect();
+        offsetX = touch.clientX - rect.left;
+        offsetY = touch.clientY - rect.top;
+
+        // Long press for context menu
+        longPressTimer = setTimeout(() => {
+          if (!isDragging) {
+            const ctxMenu = document.getElementById('context-menu');
+            if (ctxMenu && icon.dataset.project !== 'trash') {
+              ctxMenu.style.left = touch.clientX + 'px';
+              ctxMenu.style.top = touch.clientY + 'px';
+              ctxMenu.classList.add('open');
+              // Set the closure targetIcon via a custom event
+              ctxMenu.dispatchEvent(new CustomEvent('set-target', { detail: { icon } }));
+            }
+            draggedIcon = null;
+          }
+        }, 600);
+      }, { passive: true });
+
+      icon.addEventListener('touchmove', () => {
+        if (longPressTimer) { clearTimeout(longPressTimer); longPressTimer = null; }
+      }, { passive: true });
+
+      icon.addEventListener('touchend', () => {
+        if (longPressTimer) { clearTimeout(longPressTimer); longPressTimer = null; }
       });
     });
 
@@ -833,14 +903,16 @@
         if (dx > DRAG_THRESHOLD || dy > DRAG_THRESHOLD) {
           isDragging = true;
 
-          // Initialize styles for drag
-          if (window.getComputedStyle(draggedIcon).position !== 'absolute') {
-            const rect = draggedIcon.getBoundingClientRect();
-            draggedIcon.style.left = rect.left + 'px';
-            draggedIcon.style.top = rect.top + 'px';
-            draggedIcon.style.position = 'absolute';
-            draggedIcon.style.margin = '0'; // reset flex margins if any
+          // Reparent to desktop so it escapes overflow containers
+          const rect = draggedIcon.getBoundingClientRect();
+          const desktop = document.getElementById('desktop');
+          if (draggedIcon.parentElement !== desktop) {
+            desktop.appendChild(draggedIcon);
           }
+          draggedIcon.style.left = rect.left + 'px';
+          draggedIcon.style.top = rect.top + 'px';
+          draggedIcon.style.position = 'absolute';
+          draggedIcon.style.margin = '0';
           draggedIcon.style.zIndex = 200;
         }
       }
@@ -854,6 +926,43 @@
     });
 
     document.addEventListener('mouseup', () => {
+      if (draggedIcon) {
+        draggedIcon.style.zIndex = '';
+        draggedIcon = null;
+        isDragging = false;
+      }
+    });
+
+    // Touch: drag move + end
+    document.addEventListener('touchmove', (e) => {
+      if (!draggedIcon) return;
+      const touch = e.touches[0];
+      if (!isDragging) {
+        const dx = Math.abs(touch.clientX - startX);
+        const dy = Math.abs(touch.clientY - startY);
+        if (dx > DRAG_THRESHOLD || dy > DRAG_THRESHOLD) {
+          isDragging = true;
+          const rect = draggedIcon.getBoundingClientRect();
+          // Reparent to desktop so it escapes overflow containers
+          const desktop = document.getElementById('desktop');
+          if (draggedIcon.parentElement !== desktop) {
+            desktop.appendChild(draggedIcon);
+          }
+          draggedIcon.style.left = rect.left + 'px';
+          draggedIcon.style.top = rect.top + 'px';
+          draggedIcon.style.position = 'absolute';
+          draggedIcon.style.margin = '0';
+          draggedIcon.style.zIndex = 200;
+        }
+      }
+      if (isDragging) {
+        e.preventDefault();
+        draggedIcon.style.left = (touch.clientX - offsetX) + 'px';
+        draggedIcon.style.top = (touch.clientY - offsetY) + 'px';
+      }
+    }, { passive: false });
+
+    document.addEventListener('touchend', () => {
       if (draggedIcon) {
         draggedIcon.style.zIndex = '';
         draggedIcon = null;
@@ -911,8 +1020,9 @@
 
   function initWindowManagement() {
     document.querySelectorAll('.mac-window').forEach(win => {
-      // Click to bring to front
+      // Click/tap to bring to front
       win.addEventListener('mousedown', () => bringWindowToFront(win));
+      win.addEventListener('touchstart', () => bringWindowToFront(win), { passive: true });
 
       // Close box
       const closeBox = win.querySelector('.mac-close-box');
@@ -952,6 +1062,28 @@
         });
 
         document.addEventListener('mouseup', () => { isDragging = false; });
+
+        // Touch: titlebar drag
+        titlebar.addEventListener('touchstart', (e) => {
+          if (e.target.closest('.mac-close-box')) return;
+          isDragging = true;
+          const touch = e.touches[0];
+          startX = touch.clientX;
+          startY = touch.clientY;
+          origLeft = win.offsetLeft;
+          origTop = win.offsetTop;
+          bringWindowToFront(win);
+        }, { passive: true });
+
+        document.addEventListener('touchmove', (e) => {
+          if (!isDragging) return;
+          e.preventDefault();
+          const touch = e.touches[0];
+          win.style.left = (origLeft + touch.clientX - startX) + 'px';
+          win.style.top = (origTop + touch.clientY - startY) + 'px';
+        }, { passive: false });
+
+        document.addEventListener('touchend', () => { isDragging = false; });
       }
     });
   }
@@ -1397,9 +1529,11 @@
 
     function getPos(e) {
       const rect = canvas.getBoundingClientRect();
+      const clientX = e.touches ? e.touches[0].clientX : e.clientX;
+      const clientY = e.touches ? e.touches[0].clientY : e.clientY;
       return {
-        x: (e.clientX - rect.left) * (canvas.width / rect.width),
-        y: (e.clientY - rect.top) * (canvas.height / rect.height)
+        x: (clientX - rect.left) * (canvas.width / rect.width),
+        y: (clientY - rect.top) * (canvas.height / rect.height)
       };
     }
 
@@ -1435,59 +1569,38 @@
       ctx.putImageData(imageData, 0, 0);
     }
 
-    canvas.addEventListener('mousedown', (e) => {
+    function handleDrawStart(e) {
       const pos = getPos(e);
       drawing = true;
       lastX = pos.x; lastY = pos.y;
       startX = pos.x; startY = pos.y;
-
-      if (tool === 'fill') {
-        floodFill(pos.x, pos.y, fgColor);
-        drawing = false;
-        return;
-      }
-
+      if (tool === 'fill') { floodFill(pos.x, pos.y, fgColor); drawing = false; return; }
       if (tool === 'line' || tool === 'rect' || tool === 'circle') {
         snapshot = ctx.getImageData(0, 0, canvas.width, canvas.height);
       }
-
       if (tool === 'pencil' || tool === 'brush' || tool === 'eraser') {
-        ctx.beginPath();
-        ctx.moveTo(pos.x, pos.y);
+        ctx.beginPath(); ctx.moveTo(pos.x, pos.y);
       }
-    });
+    }
 
-    canvas.addEventListener('mousemove', (e) => {
+    function handleDrawMove(e) {
       if (!drawing) return;
       const pos = getPos(e);
-
       if (tool === 'pencil' || tool === 'brush') {
         ctx.strokeStyle = fgColor;
         ctx.lineWidth = tool === 'brush' ? lineWidth * 2 : lineWidth;
-        ctx.lineCap = 'round';
-        ctx.lineJoin = 'round';
-        ctx.lineTo(pos.x, pos.y);
-        ctx.stroke();
-        ctx.beginPath();
-        ctx.moveTo(pos.x, pos.y);
+        ctx.lineCap = 'round'; ctx.lineJoin = 'round';
+        ctx.lineTo(pos.x, pos.y); ctx.stroke();
+        ctx.beginPath(); ctx.moveTo(pos.x, pos.y);
       } else if (tool === 'eraser') {
-        ctx.strokeStyle = bgColor;
-        ctx.lineWidth = lineWidth * 3;
-        ctx.lineCap = 'round';
-        ctx.lineTo(pos.x, pos.y);
-        ctx.stroke();
-        ctx.beginPath();
-        ctx.moveTo(pos.x, pos.y);
+        ctx.strokeStyle = bgColor; ctx.lineWidth = lineWidth * 3; ctx.lineCap = 'round';
+        ctx.lineTo(pos.x, pos.y); ctx.stroke();
+        ctx.beginPath(); ctx.moveTo(pos.x, pos.y);
       } else if (tool === 'line' || tool === 'rect' || tool === 'circle') {
         ctx.putImageData(snapshot, 0, 0);
-        ctx.strokeStyle = fgColor;
-        ctx.lineWidth = lineWidth;
-        ctx.lineCap = 'round';
+        ctx.strokeStyle = fgColor; ctx.lineWidth = lineWidth; ctx.lineCap = 'round';
         if (tool === 'line') {
-          ctx.beginPath();
-          ctx.moveTo(startX, startY);
-          ctx.lineTo(pos.x, pos.y);
-          ctx.stroke();
+          ctx.beginPath(); ctx.moveTo(startX, startY); ctx.lineTo(pos.x, pos.y); ctx.stroke();
         } else if (tool === 'rect') {
           ctx.strokeRect(startX, startY, pos.x - startX, pos.y - startY);
         } else if (tool === 'circle') {
@@ -1495,17 +1608,24 @@
           const ry = Math.abs(pos.y - startY) / 2;
           const cx = startX + (pos.x - startX) / 2;
           const cy = startY + (pos.y - startY) / 2;
-          ctx.beginPath();
-          ctx.ellipse(cx, cy, rx, ry, 0, 0, Math.PI * 2);
-          ctx.stroke();
+          ctx.beginPath(); ctx.ellipse(cx, cy, rx, ry, 0, 0, Math.PI * 2); ctx.stroke();
         }
       }
-
       lastX = pos.x; lastY = pos.y;
-    });
+    }
 
-    canvas.addEventListener('mouseup', () => { drawing = false; snapshot = null; });
-    canvas.addEventListener('mouseleave', () => { drawing = false; snapshot = null; });
+    function handleDrawEnd() { drawing = false; snapshot = null; }
+
+    // Mouse events
+    canvas.addEventListener('mousedown', handleDrawStart);
+    canvas.addEventListener('mousemove', handleDrawMove);
+    canvas.addEventListener('mouseup', handleDrawEnd);
+    canvas.addEventListener('mouseleave', handleDrawEnd);
+
+    // Touch events
+    canvas.addEventListener('touchstart', (e) => { e.preventDefault(); handleDrawStart(e); }, { passive: false });
+    canvas.addEventListener('touchmove', (e) => { e.preventDefault(); handleDrawMove(e); }, { passive: false });
+    canvas.addEventListener('touchend', handleDrawEnd);
   }
 
 
@@ -1638,6 +1758,16 @@
       });
       brandEl.addEventListener('mouseup', () => clearTimeout(brandTimer));
       brandEl.addEventListener('mouseleave', () => clearTimeout(brandTimer));
+      brandEl.addEventListener('touchstart', () => {
+        brandTimer = setTimeout(() => {
+          const flash = document.createElement('div');
+          flash.style.cssText = 'position:fixed;inset:0;background:rgba(0,0,0,0.8);z-index:99998;pointer-events:none;display:flex;align-items:center;justify-content:center;';
+          flash.innerHTML = '<div style="font-family:Press Start 2P,monospace;font-size:20px;color:white;">SYSTEM OVERRIDE</div>';
+          document.body.appendChild(flash);
+          gsap.to(flash, { opacity: 0, duration: 2, delay: 0.8, onComplete: () => flash.remove() });
+        }, 2000);
+      }, { passive: true });
+      brandEl.addEventListener('touchend', () => clearTimeout(brandTimer));
     }
   }
 
@@ -1747,6 +1877,8 @@
     resetIdleTimer();
     document.addEventListener('keydown', wakeFromScreensaver);
     document.addEventListener('click', wakeFromScreensaver);
+    document.addEventListener('touchstart', wakeFromScreensaver, { passive: true });
+    document.addEventListener('touchstart', () => resetIdleTimer(), { passive: true });
   }
 
   function resetIdleTimer() {
@@ -2032,21 +2164,38 @@
 
   initCursor();
 
-  // Wait for spacebar to unlock audio and start boot
+  // Prevent pinch-to-zoom on touch devices
+  if (isTouchDevice) {
+    document.addEventListener('gesturestart', (e) => e.preventDefault());
+    document.addEventListener('gesturechange', (e) => e.preventDefault());
+    document.addEventListener('touchmove', (e) => {
+      if (e.touches.length > 1) e.preventDefault();
+    }, { passive: false });
+  }
+
+  // Wait for spacebar (or tap on mobile) to unlock audio and start boot
   const startScreen = document.getElementById('start-screen');
   if (startScreen) {
+    if (isTouchDevice) {
+      const txt = startScreen.querySelector('.start-text');
+      if (txt) txt.textContent = 'TAP TO ENTER';
+    }
     function beginBoot(e) {
       if (e.type === 'keydown' && e.code !== 'Space') return;
-      e.preventDefault();
-      getAudioCtx(); // unlock audio
+      if (e.cancelable) e.preventDefault();
+      // Create and resume AudioContext synchronously within user gesture
+      if (!_audioCtx) _audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+      _audioCtx.resume().then(() => { _audioUnlocked = true; });
       _audioUnlocked = true;
       startScreen.style.display = 'none';
       document.removeEventListener('keydown', beginBoot);
       startScreen.removeEventListener('click', beginBoot);
+      startScreen.removeEventListener('touchend', beginBoot);
       startSSHBoot();
     }
     document.addEventListener('keydown', beginBoot);
-    startScreen.addEventListener('click', beginBoot); // fallback: click also works
+    startScreen.addEventListener('click', beginBoot);
+    startScreen.addEventListener('touchend', beginBoot);
   } else {
     startSSHBoot();
   }
