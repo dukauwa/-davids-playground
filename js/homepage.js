@@ -26,47 +26,132 @@
   // DATA
   // ══════════════════════════════════════════════
 
-  const PROJECTS = {
-    'what-you-forgot': { name: 'What You Forgot', url: 'games/what-you-forgot/index.html', icon: '🧠', color: '#667eea' },
-    'one-pixel': { name: 'One Pixel', url: 'games/one-pixel/index.html', icon: '🎨', color: '#f472b6' },
-    'cost-of-living': { name: 'Cost of Living', url: 'games/cost-of-living/index.html', icon: '📊', color: '#34d399' },
-    'chess': { name: 'Chess', url: 'games/chess/index.html', viewerWidth: '360px', viewerHeight: '420px', icon: '♟️', color: '#1e1e1e' },
-    'minesweeper': { name: 'Minesweeper', url: 'games/minesweeper/index.html', viewerWidth: '260px', viewerHeight: '340px', icon: '💣', color: '#6b7280' },
-    'solitaire': { name: 'Solitaire', url: 'games/solitaire/index.html', icon: '🃏', color: '#059669' },
-    'beat-breaker': { name: 'Beat Breaker', url: 'games/beat-breaker/index.html', icon: '🎵', color: '#e11d48' },
-    'gravity-doodle': { name: 'Gravity Doodle', url: 'games/gravity-doodle/index.html', icon: '🌀', color: '#7c3aed' },
-    'how-loud': { name: 'How Loud', url: 'games/how-loud/index.html', icon: '🔊', color: '#f59e0b' },
-    'pixel-fossil': { name: 'Pixel Fossil', url: 'games/pixel-fossil/index.html', icon: '🦴', color: '#92400e' },
-    'the-room': { name: 'The Room', url: 'games/the-room/index.html', icon: '🚪', color: '#374151' },
-    'voxel-splat': { name: 'Voxel Splat', url: 'games/voxel-splat/index.html', icon: '🧊', color: '#0ea5e9' },
-    'warp-mall': { name: 'Warp Mall', url: 'games/warp-mall/index.html', icon: '🛍️', color: '#c026d3' },
-    'every-dollar': { name: 'Every Dollar', url: 'games/every-dollar/index.html', icon: '💵', color: '#16a34a' },
-    'icon-maker': { name: '3D Icon Maker', url: 'https://base-lift-46646302.figma.site', newTab: true, icon: '🎲', color: '#6366f1' },
-    'book-umbrella': { name: 'My Book', url: 'https://drive.google.com/file/d/1njtSyCovGBrPpZlYHectJ0Yi6eGlYP1T/view', newTab: true, icon: '📖', color: '#b45309' },
-    'genie-studio': { name: 'Genie Studio', url: 'https://geniestudio.app', newTab: true, icon: '🧞', color: '#7c3aed' },
-    'classified': { name: 'Classified', url: null, locked: true, icon: '🔒', color: '#374151' },
+  // Design projects from commissioner.design
+  const DESIGN_PROJECTS = {
+    'grain': {
+      name: 'Grain',
+      icon: '🌾',
+      color: '#59BFCE',
+      tags: ['Design Strategy', 'UX Design', 'Visual Design', 'Motion Design'],
+      description: 'Led design strategy and crafted end-to-end UX for Grain, focusing on creating meaningful product experiences through visual and motion design.',
+      category: 'design'
+    },
+    'cpk': {
+      name: 'California Pizza Kitchen',
+      icon: '🍕',
+      color: '#e85d04',
+      tags: ['UX Design', 'Visual Design'],
+      description: 'Redesigned the digital experience for California Pizza Kitchen, delivering intuitive UX flows and polished visual design.',
+      category: 'design'
+    },
+    'saloncentric': {
+      name: 'SalonCentric',
+      icon: '💇',
+      color: '#d63384',
+      tags: ['UX Design', 'User Research', 'Visual Design', 'Motion Design'],
+      description: 'Conducted user research and designed comprehensive UX for SalonCentric, enhancing the B2B beauty supply experience.',
+      category: 'design'
+    },
   };
+
+  const GAME_PROJECTS = {
+    'what-you-forgot': { name: 'What You Forgot', url: 'games/what-you-forgot/index.html', icon: '🧠', color: '#667eea', category: 'game' },
+    'one-pixel': { name: 'One Pixel', url: 'games/one-pixel/index.html', icon: '🎨', color: '#f472b6', category: 'game' },
+    'cost-of-living': { name: 'Cost of Living', url: 'games/cost-of-living/index.html', icon: '📊', color: '#34d399', category: 'game' },
+    'chess': { name: 'Chess', url: 'games/chess/index.html', viewerWidth: '360px', viewerHeight: '420px', icon: '♟️', color: '#1e1e1e', category: 'game' },
+    'minesweeper': { name: 'Minesweeper', url: 'games/minesweeper/index.html', viewerWidth: '260px', viewerHeight: '340px', icon: '💣', color: '#6b7280', category: 'game' },
+    'solitaire': { name: 'Solitaire', url: 'games/solitaire/index.html', icon: '🃏', color: '#059669', category: 'game' },
+    'beat-breaker': { name: 'Beat Breaker', url: 'games/beat-breaker/index.html', icon: '🎵', color: '#e11d48', category: 'game' },
+    'gravity-doodle': { name: 'Gravity Doodle', url: 'games/gravity-doodle/index.html', icon: '🌀', color: '#7c3aed', category: 'game' },
+    'how-loud': { name: 'How Loud', url: 'games/how-loud/index.html', icon: '🔊', color: '#f59e0b', category: 'game' },
+    'pixel-fossil': { name: 'Pixel Fossil', url: 'games/pixel-fossil/index.html', icon: '🦴', color: '#92400e', category: 'game' },
+    'the-room': { name: 'The Room', url: 'games/the-room/index.html', icon: '🚪', color: '#374151', category: 'game' },
+    'voxel-splat': { name: 'Voxel Splat', url: 'games/voxel-splat/index.html', icon: '🧊', color: '#0ea5e9', category: 'game' },
+    'warp-mall': { name: 'Warp Mall', url: 'games/warp-mall/index.html', icon: '🛍️', color: '#c026d3', category: 'game' },
+    'every-dollar': { name: 'Every Dollar', url: 'games/every-dollar/index.html', icon: '💵', color: '#16a34a', category: 'game' },
+  };
+
+  const LINK_PROJECTS = {
+    'icon-maker': { name: '3D Icon Maker', url: 'https://base-lift-46646302.figma.site', newTab: true, icon: '🎲', color: '#6366f1', category: 'link' },
+    'book-umbrella': { name: 'My Book', url: 'https://drive.google.com/file/d/1njtSyCovGBrPpZlYHectJ0Yi6eGlYP1T/view', newTab: true, icon: '📖', color: '#b45309', category: 'link' },
+    'genie-studio': { name: 'Genie Studio', url: 'https://geniestudio.app', newTab: true, icon: '🧞', color: '#7c3aed', category: 'link' },
+    'classified': { name: 'Classified', url: null, locked: true, icon: '🔒', color: '#374151', category: 'link' },
+  };
+
+  // Combine all projects for legacy compatibility
+  const PROJECTS = { ...DESIGN_PROJECTS, ...GAME_PROJECTS, ...LINK_PROJECTS };
 
   // Map dock items to window IDs
   const DOCK_WINDOW_MAP = {
     'finder': 'win-finder',
     'about': 'win-about',
     'terminal': 'win-terminal',
-    'monitor': 'win-monitor',
     'notepad': 'win-notepad',
     'music': 'win-music',
     'photos': 'win-photos',
     'trash': 'win-trash',
+    'mail': 'win-mail',
     'paint': 'win-paint',
+    'monitor': 'win-monitor',
   };
 
   const MUSIC_TRACKS = [
-    { name: 'Jazz Cafe Vibes', url: 'https://assets.mixkit.co/music/528/528.mp3' },
-    { name: 'Romantic Jazz', url: 'https://assets.mixkit.co/music/752/752.mp3' },
-    { name: 'Upbeat Jazz', url: 'https://assets.mixkit.co/music/644/644.mp3' },
-    { name: 'Beautiful Dream', url: 'https://assets.mixkit.co/music/493/493.mp3' },
-    { name: 'Kater St. Rag (1920s)', url: 'https://archive.org/download/Free_20s_Jazz_Collection/Bennie_Moten_Kater_St._Rag.mp3' },
-    { name: 'Panama Jazz (1920s)', url: 'https://archive.org/download/Free_20s_Jazz_Collection/panama.mp3' },
+    { name: 'Jazz Cafe Vibes', artist: 'Mixkit', url: 'https://assets.mixkit.co/music/528/528.mp3' },
+    { name: 'Romantic Jazz', artist: 'Mixkit', url: 'https://assets.mixkit.co/music/752/752.mp3' },
+    { name: 'Upbeat Jazz', artist: 'Mixkit', url: 'https://assets.mixkit.co/music/644/644.mp3' },
+    { name: 'Beautiful Dream', artist: 'Mixkit', url: 'https://assets.mixkit.co/music/493/493.mp3' },
+    { name: 'Kater St. Rag', artist: 'Bennie Moten (1920s)', url: 'https://archive.org/download/Free_20s_Jazz_Collection/Bennie_Moten_Kater_St._Rag.mp3' },
+    { name: 'Panama Jazz', artist: 'Archive (1920s)', url: 'https://archive.org/download/Free_20s_Jazz_Collection/panama.mp3' },
+  ];
+
+  // Photography series from commissioner.design
+  const PHOTO_SERIES = [
+    {
+      name: 'Lost in the Aisles',
+      gradient: 'linear-gradient(135deg, #667eea 0%, #764ba2 100%)',
+      description: 'Explores solitude amidst everyday bustle. Captures a girl lost in her own world while shopping.',
+      icon: '🛒'
+    },
+    {
+      name: 'Royal Wharf Park',
+      gradient: 'linear-gradient(135deg, #11998e 0%, #38ef7d 100%)',
+      description: 'Green spaces and urban landscapes along the Thames.',
+      icon: '🌳'
+    },
+    {
+      name: 'St Michael & St Gudula',
+      gradient: 'linear-gradient(135deg, #4a1942 0%, #c850c0 100%)',
+      description: 'Awe-inspiring architecture and spiritual ambiance of a grand cathedral.',
+      icon: '⛪'
+    },
+    {
+      name: 'Tarkwa Bay',
+      gradient: 'linear-gradient(135deg, #ff9a9e 0%, #fecfef 100%)',
+      description: 'Sun, sand, and the serene beauty of Lagos coastal life.',
+      icon: '🏖️'
+    },
+    {
+      name: 'While the World Was Burning',
+      gradient: 'linear-gradient(135deg, #f12711 0%, #f5af19 100%)',
+      description: 'A visual meditation on turmoil and resilience.',
+      icon: '🔥'
+    },
+    {
+      name: 'Peace',
+      gradient: 'linear-gradient(135deg, #a8edea 0%, #fed6e3 100%)',
+      description: 'Calm and rejuvenating essence of nature. A peaceful escape from the everyday hustle.',
+      icon: '🕊️'
+    },
+  ];
+
+  // Art gradients for music tracks
+  const MUSIC_ARTS = [
+    'linear-gradient(135deg, #667eea 0%, #764ba2 100%)',
+    'linear-gradient(135deg, #f093fb 0%, #f5576c 100%)',
+    'linear-gradient(135deg, #4facfe 0%, #00f2fe 100%)',
+    'linear-gradient(135deg, #43e97b 0%, #38f9d7 100%)',
+    'linear-gradient(135deg, #fa709a 0%, #fee140 100%)',
+    'linear-gradient(135deg, #a18cd1 0%, #fbc2eb 100%)',
   ];
 
 
@@ -79,7 +164,6 @@
     const progressBar = document.getElementById('boot-progress-bar');
     if (!bootScreen || !progressBar) { revealDesktop(); return; }
 
-    // Animate progress bar
     gsap.to(progressBar, {
       width: '100%',
       duration: 2.5,
@@ -155,10 +239,13 @@
     initTerminal();
     initMonitorPanel();
     initMusicPlayer();
-    initPhotosGrid();
+    initPhotosApp();
     initPaintApp();
     initFinderWindow();
     initProjectViewer();
+    initMailApp();
+    initLaunchpad();
+    initNotes();
     initEasterEggs();
     initIdleScreensaver();
   }
@@ -193,21 +280,24 @@
 
     const items = dock.querySelectorAll('.dock-item');
 
-    // Click handler
     items.forEach(item => {
       item.addEventListener('click', () => {
         const appId = item.dataset.app;
+
+        // Special: Launchpad opens overlay
+        if (appId === 'launchpad') {
+          toggleLaunchpad();
+          return;
+        }
+
         const winId = DOCK_WINDOW_MAP[appId];
         if (winId) {
           const win = document.getElementById(winId);
           if (win) {
             bringWindowToFront(win);
-            // Bounce animation
             item.classList.add('bouncing');
             setTimeout(() => item.classList.remove('bouncing'), 700);
-            // Mark active
             item.classList.add('active');
-            // Start monitor if needed
             if (winId === 'win-monitor') startMonitorAnimations();
           }
         }
@@ -217,19 +307,16 @@
     // Magnification on mousemove (desktop only)
     if (!isTouchDevice) {
       dock.addEventListener('mousemove', (e) => {
-        const dockRect = dock.getBoundingClientRect();
         items.forEach(item => {
           if (item.classList.contains('dock-separator')) return;
           const itemRect = item.getBoundingClientRect();
           const itemCenterX = itemRect.left + itemRect.width / 2;
           const distance = Math.abs(e.clientX - itemCenterX);
           const maxDist = 120;
-          const minScale = 1;
-          const maxScale = 1.5;
 
           if (distance < maxDist) {
             const ratio = 1 - (distance / maxDist);
-            const scale = minScale + (maxScale - minScale) * Math.pow(ratio, 2);
+            const scale = 1 + 0.5 * Math.pow(ratio, 2);
             item.style.transform = `scale(${scale})`;
           } else {
             item.style.transform = 'scale(1)';
@@ -245,7 +332,6 @@
     }
   }
 
-  // Update dock indicators based on open windows
   function updateDockIndicators() {
     document.querySelectorAll('.dock-item').forEach(item => {
       const appId = item.dataset.app;
@@ -270,11 +356,9 @@
 
   function initWindowManagement() {
     document.querySelectorAll('.window').forEach(win => {
-      // Click to bring to front
       win.addEventListener('mousedown', () => bringWindowToFront(win));
       win.addEventListener('touchstart', () => bringWindowToFront(win), { passive: true });
 
-      // Traffic light buttons
       win.querySelectorAll('.window-btn').forEach(btn => {
         btn.addEventListener('click', (e) => {
           e.stopPropagation();
@@ -302,19 +386,16 @@
             const menuH = document.getElementById('menubar').offsetHeight;
             const dockH = 80;
             if (win.dataset.maximized === 'true') {
-              // Restore
               win.style.left = win.dataset.origLeft;
               win.style.top = win.dataset.origTop;
               win.style.width = win.dataset.origWidth;
               win.style.height = win.dataset.origHeight;
               win.dataset.maximized = 'false';
             } else {
-              // Save original
               win.dataset.origLeft = win.style.left;
               win.dataset.origTop = win.style.top;
               win.dataset.origWidth = win.style.width;
               win.dataset.origHeight = win.style.height;
-              // Maximize
               win.style.left = '0px';
               win.style.top = menuH + 'px';
               win.style.width = '100vw';
@@ -346,15 +427,11 @@
           if (!isDragging) return;
           win.style.left = (origLeft + e.clientX - startX) + 'px';
           win.style.top = (origTop + e.clientY - startY) + 'px';
-          // Un-maximize on drag
-          if (win.dataset.maximized === 'true') {
-            win.dataset.maximized = 'false';
-          }
+          if (win.dataset.maximized === 'true') win.dataset.maximized = 'false';
         });
 
         document.addEventListener('mouseup', () => { isDragging = false; });
 
-        // Touch drag
         titlebar.addEventListener('touchstart', (e) => {
           if (e.target.closest('.window-btn') || e.target.closest('.window-controls')) return;
           isDragging = true;
@@ -472,7 +549,7 @@
         gsap.to('#desktop', { opacity: 0, duration: 0.5, onComplete: () => location.reload() });
         break;
       case 'show-help':
-        showNotification('Click dock icons to open apps. Use the Terminal for commands.');
+        showNotification('Click dock icons to open apps. Use the Terminal for commands. Click "Apps" for Launchpad.');
         break;
       case 'terminal-help':
         bringWindowToFront(document.getElementById('win-terminal'));
@@ -484,64 +561,141 @@
 
 
   // ══════════════════════════════════════════════
-  // FINDER / PROJECTS WINDOW
+  // FINDER / PROJECTS WINDOW (with sidebar)
   // ══════════════════════════════════════════════
 
+  let currentFinderFilter = 'all';
+
   function initFinderWindow() {
+    const sidebar = document.getElementById('finder-sidebar');
     const container = document.getElementById('finder-content');
-    if (!container) return;
+    if (!sidebar || !container) return;
 
-    // Group projects
-    const games = [];
-    const tools = [];
+    // Build sidebar
+    sidebar.innerHTML = `
+      <div class="finder-sidebar-title">Favorites</div>
+      <div class="finder-sidebar-item active" data-filter="all">
+        <span class="finder-sidebar-icon">📁</span> All Projects
+      </div>
+      <div class="finder-sidebar-item" data-filter="design">
+        <span class="finder-sidebar-icon">🎨</span> Design Work
+      </div>
+      <div class="finder-sidebar-item" data-filter="game">
+        <span class="finder-sidebar-icon">🎮</span> Games
+      </div>
+      <div class="finder-sidebar-item" data-filter="link">
+        <span class="finder-sidebar-icon">🔗</span> Links
+      </div>
+      <div class="finder-sidebar-title" style="margin-top:12px;">Tags</div>
+      <div class="finder-sidebar-item" data-filter="tag-design">
+        <span class="finder-sidebar-tag" style="background:#007aff;"></span> Design
+      </div>
+      <div class="finder-sidebar-item" data-filter="tag-film">
+        <span class="finder-sidebar-tag" style="background:#ff3b30;"></span> Film
+      </div>
+      <div class="finder-sidebar-item" data-filter="tag-code">
+        <span class="finder-sidebar-tag" style="background:#34c759;"></span> Code
+      </div>
+    `;
 
-    Object.entries(PROJECTS).forEach(([id, p]) => {
-      if (p.newTab) {
-        tools.push({ id, ...p });
-      } else {
-        games.push({ id, ...p });
-      }
+    // Sidebar click handlers
+    sidebar.querySelectorAll('.finder-sidebar-item').forEach(item => {
+      item.addEventListener('click', () => {
+        sidebar.querySelectorAll('.finder-sidebar-item').forEach(i => i.classList.remove('active'));
+        item.classList.add('active');
+        currentFinderFilter = item.dataset.filter;
+        renderFinderContent();
+      });
     });
 
-    function createGrid(items, title) {
-      const section = document.createElement('div');
-      const heading = document.createElement('div');
-      heading.className = 'finder-section-title';
-      heading.textContent = title;
-      section.appendChild(heading);
+    renderFinderContent();
+  }
 
-      const grid = document.createElement('div');
-      grid.className = 'finder-grid';
+  function renderFinderContent() {
+    const container = document.getElementById('finder-content');
+    if (!container) return;
+    container.innerHTML = '';
 
-      items.forEach(item => {
-        const el = document.createElement('div');
-        el.className = 'finder-item' + (item.locked ? ' locked' : '');
-        el.innerHTML = `
-          <div class="finder-item-icon" style="background:${item.color || '#6b7280'}">${item.icon || '📁'}</div>
-          <div class="finder-item-label">${item.name}</div>
-        `;
-        el.addEventListener('click', () => {
-          // Select
-          container.querySelectorAll('.finder-item').forEach(i => i.classList.remove('selected'));
-          el.classList.add('selected');
-        });
+    let projectsToShow = [];
 
-        el.addEventListener('dblclick', () => handleProjectOpen(item));
-
-        // Touch: single tap opens on mobile
-        if (isTouchDevice) {
-          el.addEventListener('click', () => handleProjectOpen(item));
-        }
-
-        grid.appendChild(el);
-      });
-
-      section.appendChild(grid);
-      return section;
+    if (currentFinderFilter === 'all') {
+      projectsToShow = [
+        ...Object.entries(DESIGN_PROJECTS).map(([id, p]) => ({ id, ...p })),
+        ...Object.entries(GAME_PROJECTS).map(([id, p]) => ({ id, ...p })),
+        ...Object.entries(LINK_PROJECTS).map(([id, p]) => ({ id, ...p })),
+      ];
+    } else if (currentFinderFilter === 'design') {
+      projectsToShow = Object.entries(DESIGN_PROJECTS).map(([id, p]) => ({ id, ...p }));
+    } else if (currentFinderFilter === 'game') {
+      projectsToShow = Object.entries(GAME_PROJECTS).map(([id, p]) => ({ id, ...p }));
+    } else if (currentFinderFilter === 'link') {
+      projectsToShow = Object.entries(LINK_PROJECTS).map(([id, p]) => ({ id, ...p }));
+    } else if (currentFinderFilter === 'tag-design') {
+      projectsToShow = Object.entries(DESIGN_PROJECTS).map(([id, p]) => ({ id, ...p }));
+    } else if (currentFinderFilter === 'tag-film') {
+      // Show photography-related projects
+      projectsToShow = Object.entries(DESIGN_PROJECTS).map(([id, p]) => ({ id, ...p }));
+    } else if (currentFinderFilter === 'tag-code') {
+      projectsToShow = Object.entries(GAME_PROJECTS).map(([id, p]) => ({ id, ...p }));
     }
 
-    container.appendChild(createGrid(games, 'Games & Projects'));
-    container.appendChild(createGrid(tools, 'Tools & Links'));
+    // Group by category
+    const designItems = projectsToShow.filter(p => p.category === 'design');
+    const gameItems = projectsToShow.filter(p => p.category === 'game');
+    const linkItems = projectsToShow.filter(p => p.category === 'link');
+
+    if (designItems.length > 0) {
+      container.appendChild(createFinderSection('Design Projects', designItems));
+    }
+    if (gameItems.length > 0) {
+      container.appendChild(createFinderSection('Games & Experiments', gameItems));
+    }
+    if (linkItems.length > 0) {
+      container.appendChild(createFinderSection('Tools & Links', linkItems));
+    }
+  }
+
+  function createFinderSection(title, items) {
+    const section = document.createElement('div');
+    const heading = document.createElement('div');
+    heading.className = 'finder-section-title';
+    heading.textContent = title;
+    section.appendChild(heading);
+
+    const grid = document.createElement('div');
+    grid.className = 'finder-grid';
+
+    items.forEach(item => {
+      const el = document.createElement('div');
+      el.className = 'finder-item' + (item.locked ? ' locked' : '');
+
+      let tagsHTML = '';
+      if (item.tags && item.tags.length > 0) {
+        tagsHTML = `<div class="finder-item-tags">${item.tags.slice(0, 2).map(t => `<span class="finder-item-tag">${t}</span>`).join('')}</div>`;
+      }
+
+      el.innerHTML = `
+        <div class="finder-item-icon" style="background:${item.color || '#6b7280'}">${item.icon || '📁'}</div>
+        <div class="finder-item-label">${item.name}</div>
+        ${tagsHTML}
+      `;
+
+      el.addEventListener('click', () => {
+        document.querySelectorAll('.finder-item').forEach(i => i.classList.remove('selected'));
+        el.classList.add('selected');
+      });
+
+      el.addEventListener('dblclick', () => handleProjectOpen(item));
+
+      if (isTouchDevice) {
+        el.addEventListener('click', () => handleProjectOpen(item));
+      }
+
+      grid.appendChild(el);
+    });
+
+    section.appendChild(grid);
+    return section;
   }
 
   function handleProjectOpen(project) {
@@ -549,6 +703,13 @@
       showNotification('Access Denied — Classified');
       return;
     }
+
+    // Design projects open a detail modal
+    if (project.category === 'design') {
+      openProjectDetail(project);
+      return;
+    }
+
     if (project.url) {
       if (project.newTab) {
         window.open(project.url, '_blank');
@@ -556,6 +717,33 @@
         openProjectViewer(project.name, project.url, project.viewerWidth, project.viewerHeight);
       }
     }
+  }
+
+  function openProjectDetail(project) {
+    const viewer = document.getElementById('project-viewer');
+    const titleEl = document.getElementById('viewer-title');
+    const body = document.getElementById('viewer-body');
+    const chrome = viewer.querySelector('.viewer-chrome');
+
+    chrome.style.width = '500px';
+    chrome.style.height = 'auto';
+
+    titleEl.textContent = project.name;
+
+    // Replace iframe with detail content
+    body.innerHTML = `
+      <div class="project-detail">
+        <div class="project-detail-icon" style="background:${project.color || '#6b7280'}">${project.icon}</div>
+        <div class="project-detail-name">${project.name}</div>
+        <div class="project-detail-tags">
+          ${(project.tags || []).map(t => `<span class="project-detail-tag">${t}</span>`).join('')}
+        </div>
+        <div class="project-detail-desc">${project.description || ''}</div>
+      </div>
+    `;
+
+    viewer.classList.remove('hidden');
+    gsap.from('.viewer-chrome', { scale: 0.9, opacity: 0, duration: 0.3, ease: 'power2.out' });
   }
 
 
@@ -582,14 +770,19 @@
   function openProjectViewer(title, url, width, height) {
     const viewer = document.getElementById('project-viewer');
     const titleEl = document.getElementById('viewer-title');
-    const iframe = document.getElementById('viewer-iframe');
+    const body = document.getElementById('viewer-body');
     const chrome = viewer.querySelector('.viewer-chrome');
 
     chrome.style.width = width || '90vw';
     chrome.style.height = height || '85vh';
 
     titleEl.textContent = title;
+
+    // Restore iframe if needed
+    body.innerHTML = '<iframe id="viewer-iframe" src="" frameborder="0"></iframe>';
+    const iframe = document.getElementById('viewer-iframe');
     iframe.src = url;
+
     viewer.classList.remove('hidden');
     gsap.from('.viewer-chrome', { scale: 0.9, opacity: 0, duration: 0.3, ease: 'power2.out' });
   }
@@ -597,12 +790,12 @@
 
   function closeProjectViewer() {
     const viewer = document.getElementById('project-viewer');
-    const iframe = document.getElementById('viewer-iframe');
     gsap.to('.viewer-chrome', {
       scale: 0.9, opacity: 0, duration: 0.2, ease: 'power2.in',
       onComplete: () => {
         viewer.classList.add('hidden');
-        iframe.src = '';
+        const body = document.getElementById('viewer-body');
+        body.innerHTML = '<iframe id="viewer-iframe" src="" frameborder="0"></iframe>';
         gsap.set('.viewer-chrome', { scale: 1, opacity: 1 });
       }
     });
@@ -647,7 +840,7 @@
 
     switch (cmd) {
       case 'help':
-        appendOutput(output, 'Commands: help, projects, open <name>, about, clear, sudo, party, bomb');
+        appendOutput(output, 'Commands: help, projects, open <name>, about, mail, photos, music, clear, sudo, party, bomb');
         break;
       case 'projects':
         Object.entries(PROJECTS).forEach(([id, p]) => {
@@ -657,6 +850,18 @@
       case 'about':
         bringWindowToFront(document.getElementById('win-about'));
         appendOutput(output, 'Opening About...');
+        break;
+      case 'mail':
+        bringWindowToFront(document.getElementById('win-mail'));
+        appendOutput(output, 'Opening Mail...');
+        break;
+      case 'photos':
+        bringWindowToFront(document.getElementById('win-photos'));
+        appendOutput(output, 'Opening Photos...');
+        break;
+      case 'music':
+        bringWindowToFront(document.getElementById('win-music'));
+        appendOutput(output, 'Opening Music...');
         break;
       case 'clear':
         output.innerHTML = '';
@@ -684,6 +889,9 @@
               appendOutput(output, `Opening ${project.name}...`);
               if (project.newTab) window.open(project.url, '_blank');
               else openProjectViewer(project.name, project.url, project.viewerWidth, project.viewerHeight);
+            } else if (project.category === 'design') {
+              appendOutput(output, `Opening ${project.name}...`);
+              openProjectDetail(project);
             }
           } else { appendOutput(output, `Unknown project: ${name}`, 'term-error'); }
         } else {
@@ -747,7 +955,7 @@
 
 
   // ══════════════════════════════════════════════
-  // MUSIC PLAYER
+  // MUSIC PLAYER (Apple Music Style)
   // ══════════════════════════════════════════════
 
   function initMusicPlayer() {
@@ -756,36 +964,79 @@
     let audio = new Audio();
     let progressRAF = null;
 
-    const display = document.getElementById('music-display');
     const trackName = document.getElementById('music-track-name');
+    const artistEl = document.getElementById('music-artist');
     const barFill = document.getElementById('music-bar-fill');
     const playBtn = document.getElementById('music-play');
     const prevBtn = document.getElementById('music-prev');
     const nextBtn = document.getElementById('music-next');
-    if (!display || !playBtn) return;
+    const artEl = document.getElementById('music-art');
+    const timeCurrent = document.getElementById('music-time-current');
+    const timeTotal = document.getElementById('music-time-total');
+    const volumeSlider = document.getElementById('music-volume');
+    const tracklist = document.getElementById('music-tracklist');
+    if (!trackName || !playBtn) return;
 
     audio.crossOrigin = 'anonymous';
     audio.volume = 0.5;
 
+    // Build tracklist
+    if (tracklist) {
+      MUSIC_TRACKS.forEach((track, idx) => {
+        const item = document.createElement('div');
+        item.className = 'music-tracklist-item' + (idx === 0 ? ' active' : '');
+        item.innerHTML = `<span class="track-num">${idx + 1}</span> ${track.name}`;
+        item.addEventListener('click', () => {
+          trackIdx = idx;
+          barFill.style.width = '0%';
+          loadTrack();
+          if (!isPlaying) {
+            isPlaying = true;
+            playBtn.textContent = '⏸';
+          }
+          audio.play().catch(() => {});
+          updateProgress();
+        });
+        tracklist.appendChild(item);
+      });
+    }
+
+    function formatTime(s) {
+      if (!isFinite(s)) return '0:00';
+      const m = Math.floor(s / 60);
+      const sec = Math.floor(s % 60);
+      return `${m}:${sec < 10 ? '0' : ''}${sec}`;
+    }
+
     function loadTrack() {
       const track = MUSIC_TRACKS[trackIdx];
       trackName.textContent = track.name;
-      display.textContent = '♪ Loading...';
+      artistEl.textContent = track.artist || 'Unknown';
+      artEl.style.background = MUSIC_ARTS[trackIdx % MUSIC_ARTS.length];
       audio.src = track.url;
       audio.load();
+
+      // Update tracklist active state
+      if (tracklist) {
+        tracklist.querySelectorAll('.music-tracklist-item').forEach((item, idx) => {
+          item.classList.toggle('active', idx === trackIdx);
+        });
+      }
     }
 
     function updateProgress() {
       if (audio.duration && isFinite(audio.duration)) {
         const pct = (audio.currentTime / audio.duration) * 100;
         barFill.style.width = pct + '%';
+        if (timeCurrent) timeCurrent.textContent = formatTime(audio.currentTime);
+        if (timeTotal) timeTotal.textContent = formatTime(audio.duration);
       }
       if (isPlaying) progressRAF = requestAnimationFrame(updateProgress);
     }
 
     audio.addEventListener('canplay', () => {
-      display.textContent = isPlaying ? '♪ Now Playing' : '♪ Ready';
-      if (isPlaying) audio.play().catch(() => { });
+      if (timeTotal) timeTotal.textContent = formatTime(audio.duration);
+      if (isPlaying) audio.play().catch(() => {});
     });
 
     audio.addEventListener('ended', () => {
@@ -794,7 +1045,7 @@
     });
 
     audio.addEventListener('error', () => {
-      display.textContent = '✕ Could not load';
+      trackName.textContent = 'Could not load track';
     });
 
     playBtn.addEventListener('click', () => {
@@ -802,12 +1053,10 @@
       playBtn.textContent = isPlaying ? '⏸' : '▶';
       if (isPlaying) {
         if (!audio.src || audio.src === '') loadTrack();
-        audio.play().catch(() => { display.textContent = '♪ Click again'; });
-        display.textContent = '♪ Now Playing';
+        audio.play().catch(() => {});
         updateProgress();
       } else {
         audio.pause();
-        display.textContent = '♪ Paused';
         if (progressRAF) cancelAnimationFrame(progressRAF);
       }
     });
@@ -824,36 +1073,345 @@
       loadTrack();
     });
 
+    if (volumeSlider) {
+      volumeSlider.addEventListener('input', () => {
+        audio.volume = volumeSlider.value / 100;
+      });
+    }
+
     loadTrack();
   }
 
 
   // ══════════════════════════════════════════════
-  // PHOTOS GRID
+  // PHOTOS APP (with sidebar + series)
   // ══════════════════════════════════════════════
 
-  function initPhotosGrid() {
-    const grid = document.getElementById('photos-grid');
-    if (!grid) return;
+  let currentPhotoFilter = 'all';
 
-    const photoDesigns = [
-      '<svg viewBox="0 0 64 64" fill="none"><rect width="64" height="64" rx="4" fill="#e8f4fd"/><polygon points="0,64 20,20 40,64" fill="#4a90d9" opacity="0.8"/><polygon points="30,64 45,30 64,64" fill="#2d6cb4" opacity="0.6"/><circle cx="50" cy="12" r="6" fill="#fbbf24"/></svg>',
-      '<svg viewBox="0 0 64 64" fill="none"><rect width="64" height="64" rx="4" fill="#fef3c7"/><circle cx="32" cy="32" r="24" fill="#f59e0b" opacity="0.3"/><circle cx="24" cy="26" r="3" fill="#92400e"/><circle cx="40" cy="26" r="3" fill="#92400e"/><path d="M22 40 Q32 48 42 40" stroke="#92400e" stroke-width="2.5" fill="none"/></svg>',
-      '<svg viewBox="0 0 64 64" fill="none"><rect width="64" height="64" rx="4" fill="#ecfdf5"/><rect x="16" y="32" width="32" height="24" rx="2" fill="#6ee7b7"/><polygon points="8,34 32,12 56,34" fill="#34d399"/><rect x="26" y="42" width="12" height="14" fill="#065f46"/></svg>',
-      '<svg viewBox="0 0 64 64" fill="none"><rect width="64" height="64" rx="4" fill="#fdf4ff"/><polygon points="32,6 38,22 56,22 42,34 47,52 32,42 17,52 22,34 8,22 26,22" fill="#c084fc"/></svg>',
-      '<svg viewBox="0 0 64 64" fill="none"><rect width="64" height="64" rx="4" fill="#fef2f2"/><circle cx="32" cy="34" r="18" fill="#fca5a5"/><polygon points="18,20 14,6 26,18" fill="#fca5a5"/><polygon points="46,20 50,6 38,18" fill="#fca5a5"/><rect x="26" y="30" width="3" height="3" rx="1" fill="#1f2937"/><rect x="35" y="30" width="3" height="3" rx="1" fill="#1f2937"/><circle cx="32" cy="38" r="2" fill="#f87171"/></svg>',
-      '<svg viewBox="0 0 64 64" fill="none"><rect width="64" height="64" rx="4" fill="#eef2ff"/><rect x="10" y="10" width="20" height="44" rx="2" fill="#818cf8"/><rect x="34" y="10" width="20" height="20" rx="2" fill="#a78bfa"/><rect x="34" y="34" width="20" height="20" rx="2" fill="#6366f1"/></svg>',
+  function initPhotosApp() {
+    const sidebar = document.getElementById('photos-sidebar');
+    const grid = document.getElementById('photos-grid');
+    if (!sidebar || !grid) return;
+
+    // Build sidebar
+    sidebar.innerHTML = `
+      <div class="photos-sidebar-title">Library</div>
+      <div class="photos-sidebar-item active" data-photo-filter="all">
+        <span class="sidebar-icon">🖼️</span> All Photos
+      </div>
+      <div class="photos-sidebar-title" style="margin-top:12px;">Collections</div>
+    `;
+
+    PHOTO_SERIES.forEach((series, idx) => {
+      const item = document.createElement('div');
+      item.className = 'photos-sidebar-item';
+      item.dataset.photoFilter = 'series-' + idx;
+      item.innerHTML = `<span class="sidebar-icon">${series.icon}</span> ${series.name}`;
+      sidebar.appendChild(item);
+    });
+
+    // Sidebar click handlers
+    sidebar.querySelectorAll('.photos-sidebar-item').forEach(item => {
+      item.addEventListener('click', () => {
+        sidebar.querySelectorAll('.photos-sidebar-item').forEach(i => i.classList.remove('active'));
+        item.classList.add('active');
+        currentPhotoFilter = item.dataset.photoFilter;
+        renderPhotosGrid();
+      });
+    });
+
+    renderPhotosGrid();
+  }
+
+  function renderPhotosGrid() {
+    const grid = document.getElementById('photos-grid');
+    const status = document.getElementById('photos-status');
+    if (!grid) return;
+    grid.innerHTML = '';
+
+    let seriesToShow;
+
+    if (currentPhotoFilter === 'all') {
+      seriesToShow = PHOTO_SERIES;
+    } else {
+      const idx = parseInt(currentPhotoFilter.split('-')[1]);
+      seriesToShow = [PHOTO_SERIES[idx]];
+    }
+
+    seriesToShow.forEach(series => {
+      // Create 2-3 cards per series when showing all, 4-6 when showing individual
+      const count = currentPhotoFilter === 'all' ? 1 : 4;
+      for (let i = 0; i < count; i++) {
+        const card = document.createElement('div');
+        card.className = 'photo-card';
+        card.style.background = series.gradient;
+
+        card.innerHTML = `
+          <div class="photo-card-label">
+            ${series.name}${count > 1 ? ` (${i + 1})` : ''}
+            <div class="photo-card-desc">${series.description}</div>
+          </div>
+        `;
+
+        card.addEventListener('click', () => {
+          gsap.to(card, { scale: 0.96, duration: 0.1, yoyo: true, repeat: 1 });
+        });
+
+        grid.appendChild(card);
+      }
+    });
+
+    if (status) {
+      status.textContent = `${seriesToShow.length} collection${seriesToShow.length !== 1 ? 's' : ''} — Photography by David Ukauwa`;
+    }
+  }
+
+
+  // ══════════════════════════════════════════════
+  // MAIL APP
+  // ══════════════════════════════════════════════
+
+  function initMailApp() {
+    const sidebar = document.querySelector('.mail-sidebar');
+    const main = document.getElementById('mail-main');
+    if (!sidebar || !main) return;
+
+    let currentMailbox = 'inbox';
+
+    // Welcome email
+    const welcomeEmail = {
+      from: 'David Ukauwa',
+      email: 'dukauwa.du@gmail.com',
+      date: 'Today',
+      subject: 'Welcome to my Playground!',
+      body: `Hey there! 👋\n\nThanks for stopping by my corner of the internet. This is my personal playground — a macOS-inspired space where I showcase my work, share my photography, and have a bit of fun.\n\nI'm a Product Designer, Filmmaker, and Photographer. I love helping nice people build great products.\n\nFeel free to explore:\n• Finder — Check out my design projects and games\n• Photos — Browse my photography series\n• Music — Chill with some jazz while you browse\n• Terminal — Try typing some commands\n\nIf you'd like to work together, click "New Message" in the sidebar to send me a note!\n\nCheers,\nDavid\n\n"Believe in your flyness... conquer your shyness" ~YE`
+    };
+
+    function renderMailbox(mailbox) {
+      currentMailbox = mailbox;
+      sidebar.querySelectorAll('.mail-sidebar-item').forEach(item => {
+        item.classList.toggle('active', item.dataset.mailbox === mailbox);
+      });
+
+      if (mailbox === 'inbox') {
+        renderInbox();
+      } else if (mailbox === 'compose') {
+        renderCompose();
+      } else if (mailbox === 'sent') {
+        main.innerHTML = `
+          <div style="display:flex;align-items:center;justify-content:center;height:100%;color:var(--text-tertiary);font-size:13px;">
+            No sent messages
+          </div>
+        `;
+      }
+    }
+
+    function renderInbox() {
+      main.innerHTML = `
+        <div class="mail-message-preview unread" id="mail-welcome">
+          <span class="mail-message-date">${welcomeEmail.date}</span>
+          <div class="mail-message-from">${welcomeEmail.from}</div>
+          <div class="mail-message-subject">${welcomeEmail.subject}</div>
+          <div class="mail-message-snippet">Hey there! Thanks for stopping by my corner of the internet...</div>
+        </div>
+      `;
+
+      document.getElementById('mail-welcome').addEventListener('click', () => {
+        renderFullMessage(welcomeEmail);
+      });
+    }
+
+    function renderFullMessage(email) {
+      main.innerHTML = `
+        <div class="mail-full-message">
+          <div class="mail-back-btn" id="mail-back">← Back to Inbox</div>
+          <div class="mail-full-header">
+            <div class="mail-full-from">${email.from} &lt;${email.email}&gt;</div>
+            <div class="mail-full-date">${email.date}</div>
+            <div class="mail-full-subject">${email.subject}</div>
+          </div>
+          <div class="mail-full-body">${email.body.replace(/\n/g, '<br>')}</div>
+        </div>
+      `;
+
+      document.getElementById('mail-back').addEventListener('click', () => renderMailbox('inbox'));
+    }
+
+    function renderCompose() {
+      main.innerHTML = `
+        <div class="mail-compose">
+          <div class="mail-compose-field">
+            <span class="mail-compose-label">To:</span>
+            <input class="mail-compose-input" type="email" value="dukauwa.du@gmail.com" id="mail-to">
+          </div>
+          <div class="mail-compose-field">
+            <span class="mail-compose-label">Subject:</span>
+            <input class="mail-compose-input" type="text" placeholder="Let's work together" id="mail-subject">
+          </div>
+          <textarea class="mail-compose-body" placeholder="Write your message here..." id="mail-body"></textarea>
+          <div class="mail-compose-actions">
+            <button class="mail-send-btn" id="mail-send">Send</button>
+          </div>
+        </div>
+      `;
+
+      document.getElementById('mail-send').addEventListener('click', () => {
+        const to = document.getElementById('mail-to').value;
+        const subject = document.getElementById('mail-subject').value || "Let's work together";
+        const body = document.getElementById('mail-body').value;
+        const mailto = `mailto:${to}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+        window.open(mailto);
+        showNotification('Opening your email client...');
+      });
+    }
+
+    // Sidebar clicks
+    sidebar.querySelectorAll('.mail-sidebar-item').forEach(item => {
+      item.addEventListener('click', () => {
+        renderMailbox(item.dataset.mailbox);
+      });
+    });
+
+    // Initial render
+    renderMailbox('inbox');
+  }
+
+
+  // ══════════════════════════════════════════════
+  // LAUNCHPAD
+  // ══════════════════════════════════════════════
+
+  let launchpadOpen = false;
+
+  function initLaunchpad() {
+    const overlay = document.getElementById('launchpad');
+    const grid = document.getElementById('launchpad-grid');
+    if (!overlay || !grid) return;
+
+    const apps = [
+      { name: 'Finder', icon: '📁', color: '#2196f3', app: 'finder' },
+      { name: 'Mail', icon: '✉️', color: '#007aff', app: 'mail' },
+      { name: 'Notes', icon: '📝', color: '#f59e0b', app: 'notepad' },
+      { name: 'Photos', icon: '🖼️', color: '#a855f7', app: 'photos' },
+      { name: 'Music', icon: '🎵', color: '#e11d48', app: 'music' },
+      { name: 'Terminal', icon: '⬛', color: '#1e1e1e', app: 'terminal' },
+      { name: 'About', icon: '👤', color: '#7c3aed', app: 'about' },
+      { name: 'Paint', icon: '🎨', color: '#60a5fa', app: 'paint' },
+      { name: 'Activity', icon: '📊', color: '#059669', app: 'monitor' },
+      { name: 'Trash', icon: '🗑️', color: '#8e8e93', app: 'trash' },
+      // Game shortcuts
+      { name: 'Chess', icon: '♟️', color: '#1e1e1e', game: 'chess' },
+      { name: 'Minesweeper', icon: '💣', color: '#6b7280', game: 'minesweeper' },
+      { name: 'Solitaire', icon: '🃏', color: '#059669', game: 'solitaire' },
+      { name: 'What You Forgot', icon: '🧠', color: '#667eea', game: 'what-you-forgot' },
+      { name: 'One Pixel', icon: '🎨', color: '#f472b6', game: 'one-pixel' },
     ];
 
-    photoDesigns.forEach((svg) => {
-      const thumb = document.createElement('div');
-      thumb.className = 'photo-thumb';
-      thumb.innerHTML = svg;
-      thumb.addEventListener('click', () => {
-        gsap.to(thumb, { scale: 0.95, duration: 0.1, yoyo: true, repeat: 1 });
+    apps.forEach(app => {
+      const item = document.createElement('div');
+      item.className = 'launchpad-item';
+      item.innerHTML = `
+        <div class="launchpad-item-icon" style="background:${app.color}">${app.icon}</div>
+        <div class="launchpad-item-label">${app.name}</div>
+      `;
+
+      item.addEventListener('click', (e) => {
+        e.stopPropagation();
+        closeLaunchpad();
+
+        if (app.app) {
+          const winId = DOCK_WINDOW_MAP[app.app];
+          if (winId) {
+            const win = document.getElementById(winId);
+            if (win) {
+              bringWindowToFront(win);
+              if (app.app === 'monitor') startMonitorAnimations();
+            }
+          }
+        } else if (app.game) {
+          const project = GAME_PROJECTS[app.game];
+          if (project) {
+            openProjectViewer(project.name, project.url, project.viewerWidth, project.viewerHeight);
+          }
+        }
       });
-      grid.appendChild(thumb);
+
+      grid.appendChild(item);
     });
+
+    // Click overlay background to close
+    overlay.addEventListener('click', (e) => {
+      if (e.target === overlay) closeLaunchpad();
+    });
+
+    // Escape key to close
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && launchpadOpen) closeLaunchpad();
+    });
+  }
+
+  function toggleLaunchpad() {
+    if (launchpadOpen) {
+      closeLaunchpad();
+    } else {
+      openLaunchpad();
+    }
+  }
+
+  function openLaunchpad() {
+    const overlay = document.getElementById('launchpad');
+    if (!overlay) return;
+    overlay.classList.add('visible');
+    gsap.to(overlay, { opacity: 1, duration: 0.3, ease: 'power2.out' });
+    gsap.from('.launchpad-item', {
+      scale: 0.5, opacity: 0, duration: 0.3, stagger: 0.02, ease: 'back.out(1.2)'
+    });
+    launchpadOpen = true;
+  }
+
+  function closeLaunchpad() {
+    const overlay = document.getElementById('launchpad');
+    if (!overlay) return;
+    gsap.to(overlay, {
+      opacity: 0, duration: 0.2, ease: 'power2.in',
+      onComplete: () => overlay.classList.remove('visible')
+    });
+    launchpadOpen = false;
+  }
+
+
+  // ══════════════════════════════════════════════
+  // NOTES (Pre-fill)
+  // ══════════════════════════════════════════════
+
+  function initNotes() {
+    const textarea = document.getElementById('notepad-text');
+    if (!textarea) return;
+
+    textarea.value = `Design Philosophy
+─────────────────────────────────
+Design is life. I'm driven by a passion for creating
+meaningful experiences that solve real-world problems.
+
+My work is guided by empathy, creativity, and
+functionality. Great design comes from understanding
+people's needs and pushing the boundaries of
+what's possible.
+
+The 3 C's
+──────────
+Cars. Cats. Cinematography.
+
+"Believe in your flyness...
+ conquer your shyness" ~YE
+
+─────────────────────────────────
+Beyond being a seasoned product designer, I am
+also deeply passionate about photography and
+filmmaking. Capturing moments and crafting visual
+stories allows me to explore and express creativity
+in unique ways.`;
   }
 
 
@@ -1023,7 +1581,6 @@
   // ══════════════════════════════════════════════
 
   function initEasterEggs() {
-    // Konami code
     const konami = [38, 38, 40, 40, 37, 39, 37, 39, 66, 65];
     let konamiIdx = 0;
     document.addEventListener('keydown', (e) => {
@@ -1160,13 +1717,11 @@
       ctx.fillStyle = '#000';
       ctx.fillRect(0, 0, canvas.width, canvas.height);
 
-      // Move clock
       clockX += vx;
       clockY += vy;
       if (clockX < 100 || clockX > canvas.width - 100) vx *= -1;
       if (clockY < 40 || clockY > canvas.height - 40) vy *= -1;
 
-      // Draw time
       const now = new Date();
       const timeStr = now.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
 
@@ -1176,7 +1731,6 @@
       ctx.textBaseline = 'middle';
       ctx.fillText(timeStr, clockX, clockY);
 
-      // Date below
       const dateStr = now.toLocaleDateString('en-US', { weekday: 'long', month: 'long', day: 'numeric' });
       ctx.font = '16px -apple-system, BlinkMacSystemFont, Inter, sans-serif';
       ctx.fillStyle = 'rgba(255, 255, 255, 0.4)';
@@ -1203,7 +1757,6 @@
   // INIT
   // ══════════════════════════════════════════════
 
-  // Prevent pinch-to-zoom on touch devices
   if (isTouchDevice) {
     document.addEventListener('gesturestart', (e) => e.preventDefault());
     document.addEventListener('gesturechange', (e) => e.preventDefault());
@@ -1212,7 +1765,6 @@
     }, { passive: false });
   }
 
-  // Start boot sequence
   startBoot();
 
 })();

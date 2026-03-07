@@ -21,6 +21,7 @@
   --bg-window: rgba(246, 246, 246, 0.95);
   --bg-window-title: rgba(236, 236, 236, 0.92);
   --bg-dropdown: rgba(255, 255, 255, 0.88);
+  --bg-sidebar: rgba(242, 242, 247, 0.95);
 
   --border-light: rgba(255, 255, 255, 0.2);
   --border-subtle: rgba(0, 0, 0, 0.08);
@@ -75,18 +76,26 @@ body {
   position: fixed;
   inset: 0;
   z-index: 0;
-  /* macOS Sonoma inspired gradient */
+  /* macOS Sonoma inspired gradient — warm sunrise tones */
   background:
-    radial-gradient(ellipse at 20% 80%, #1a0533 0%, transparent 50%),
-    radial-gradient(ellipse at 80% 20%, #0c2340 0%, transparent 50%),
-    radial-gradient(ellipse at 50% 50%, #1b1464 0%, transparent 60%),
-    radial-gradient(ellipse at 30% 30%, #2d1b69 0%, transparent 40%),
-    radial-gradient(ellipse at 70% 70%, #0f3460 0%, transparent 45%),
-    radial-gradient(ellipse at 10% 40%, #533483 0%, transparent 35%),
-    radial-gradient(ellipse at 90% 50%, #0d47a1 0%, transparent 40%),
-    radial-gradient(ellipse at 50% 100%, #4a148c 0%, transparent 50%),
-    radial-gradient(ellipse at 50% 0%, #01579b 0%, transparent 50%),
-    linear-gradient(135deg, #0d1b2a 0%, #1b2838 25%, #16213e 50%, #0a1628 75%, #0d1b2a 100%);
+    radial-gradient(ellipse at 20% 80%, #2d1b4e 0%, transparent 50%),
+    radial-gradient(ellipse at 80% 20%, #1a3a5c 0%, transparent 50%),
+    radial-gradient(ellipse at 50% 40%, #6b2fa0 0%, transparent 55%),
+    radial-gradient(ellipse at 25% 25%, #c2185b 0%, transparent 35%),
+    radial-gradient(ellipse at 75% 75%, #e65100 0%, transparent 40%),
+    radial-gradient(ellipse at 10% 50%, #4a148c 0%, transparent 35%),
+    radial-gradient(ellipse at 90% 40%, #0d47a1 0%, transparent 40%),
+    radial-gradient(ellipse at 50% 100%, #311b92 0%, transparent 50%),
+    radial-gradient(ellipse at 60% 10%, #ff6f00 0%, transparent 35%),
+    radial-gradient(ellipse at 40% 60%, #1565c0 0%, transparent 40%),
+    linear-gradient(135deg, #0d1b2a 0%, #1b1033 25%, #2a1545 50%, #0f2040 75%, #0d1b2a 100%);
+  animation: wallpaper-shift 30s ease-in-out infinite alternate;
+}
+
+@keyframes wallpaper-shift {
+  0% { filter: hue-rotate(0deg) brightness(1); }
+  50% { filter: hue-rotate(8deg) brightness(1.05); }
+  100% { filter: hue-rotate(-5deg) brightness(0.95); }
 }
 
 .wallpaper::after {
@@ -94,9 +103,9 @@ body {
   position: absolute;
   inset: 0;
   background:
-    radial-gradient(ellipse at 25% 85%, rgba(255, 107, 107, 0.15) 0%, transparent 40%),
-    radial-gradient(ellipse at 75% 15%, rgba(78, 205, 196, 0.12) 0%, transparent 40%),
-    radial-gradient(ellipse at 50% 50%, rgba(69, 104, 220, 0.1) 0%, transparent 50%);
+    radial-gradient(ellipse at 25% 85%, rgba(255, 107, 107, 0.2) 0%, transparent 40%),
+    radial-gradient(ellipse at 75% 15%, rgba(78, 205, 196, 0.15) 0%, transparent 40%),
+    radial-gradient(ellipse at 50% 50%, rgba(255, 152, 0, 0.1) 0%, transparent 50%);
 }
 
 
@@ -115,18 +124,9 @@ body {
 }
 
 .boot-logo {
-  font-family: var(--font-system);
-  font-size: 28px;
-  font-weight: 600;
-  color: rgba(255, 255, 255, 0.9);
-  letter-spacing: -0.5px;
-}
-
-.boot-logo-sub {
-  font-size: 13px;
-  font-weight: 400;
-  color: rgba(255, 255, 255, 0.4);
-  margin-top: 4px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
 }
 
 .boot-progress {
@@ -334,7 +334,6 @@ body {
   border-radius: var(--radius-icon);
   transition: filter 0.15s ease;
   pointer-events: none;
-  /* macOS icon rendering */
   image-rendering: auto;
 }
 
@@ -522,7 +521,7 @@ body {
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
-  padding-right: 52px; /* balance the traffic lights */
+  padding-right: 52px;
 }
 
 .window.inactive .window-title {
@@ -555,8 +554,8 @@ body {
   justify-content: center;
   min-height: 100%;
   text-align: center;
-  gap: 12px;
-  padding: 32px 24px;
+  gap: 10px;
+  padding: 28px 24px;
 }
 
 .about-avatar {
@@ -567,7 +566,7 @@ body {
   display: flex;
   align-items: center;
   justify-content: center;
-  font-size: 32px;
+  font-size: 28px;
   color: white;
   font-weight: 700;
 }
@@ -587,8 +586,8 @@ body {
 
 .about-tagline {
   font-size: 13px;
-  color: var(--text-secondary);
-  font-style: italic;
+  color: var(--accent);
+  font-weight: 600;
 }
 
 .about-info {
@@ -598,22 +597,35 @@ body {
   line-height: 1.6;
 }
 
-.about-tech {
+.about-3cs {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 13px;
+  color: var(--text-primary);
+  font-weight: 600;
+}
+
+.about-3c-dot {
+  color: var(--text-tertiary);
+}
+
+.about-quote {
   font-size: 12px;
   color: var(--text-tertiary);
-  line-height: 1.5;
-  margin-top: 8px;
+  font-style: italic;
+  max-width: 300px;
 }
 
 .about-links {
   display: flex;
   flex-direction: column;
   gap: 10px;
-  margin-top: 16px;
+  margin-top: 8px;
   align-items: center;
 }
 
-.about-links a {
+.about-links > a {
   color: var(--accent);
   text-decoration: none;
   font-weight: 500;
@@ -621,13 +633,13 @@ body {
   transition: opacity 0.15s;
 }
 
-.about-links a:hover {
+.about-links > a:hover {
   opacity: 0.7;
 }
 
 .about-social {
   display: flex;
-  gap: 12px;
+  gap: 8px;
   flex-wrap: wrap;
   justify-content: center;
 }
@@ -648,6 +660,25 @@ body {
 
 .about-social a:hover {
   background: rgba(0, 122, 255, 0.16);
+}
+
+.about-speaking {
+  margin-top: 8px;
+  text-align: center;
+}
+
+.about-speaking-title {
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--text-tertiary);
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  margin-bottom: 4px;
+}
+
+.about-speaking-list {
+  font-size: 12px;
+  color: var(--text-secondary);
 }
 
 
@@ -791,49 +822,73 @@ body {
 }
 
 
-/* ============ MUSIC PLAYER ============ */
+/* ============ MUSIC PLAYER (Apple Music Style) ============ */
 
 .music-content {
   display: flex;
   flex-direction: column;
-  gap: 12px;
+  gap: 14px;
   align-items: center;
-  padding: 20px 16px;
-  background: #1e1e1e;
+  padding: 24px 20px 16px;
+  background: linear-gradient(180deg, #1a1a2e 0%, #16213e 50%, #0f3460 100%);
   color: white;
   min-height: 100%;
 }
 
 .music-art {
-  width: 120px;
-  height: 120px;
-  border-radius: 8px;
-  background: linear-gradient(135deg, #667eea, #764ba2);
+  width: 180px;
+  height: 180px;
+  border-radius: 12px;
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 50%, #f093fb 100%);
   display: flex;
   align-items: center;
   justify-content: center;
-  font-size: 40px;
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.4);
+  position: relative;
+  overflow: hidden;
 }
 
-.music-display {
-  font-size: 14px;
-  font-weight: 600;
-  color: white;
+.music-art-note {
+  font-size: 56px;
+  opacity: 0.8;
+}
+
+.music-info {
   text-align: center;
 }
 
 .music-track-name {
-  font-size: 12px;
+  font-size: 15px;
+  font-weight: 600;
+  color: white;
+}
+
+.music-artist {
+  font-size: 13px;
   color: rgba(255, 255, 255, 0.5);
-  text-align: center;
+  margin-top: 2px;
 }
 
 .music-progress {
   width: 100%;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.music-time {
+  font-size: 10px;
+  color: rgba(255, 255, 255, 0.4);
+  font-variant-numeric: tabular-nums;
+  min-width: 30px;
+}
+
+.music-time:last-child {
+  text-align: right;
 }
 
 .music-bar {
-  width: 100%;
+  flex: 1;
   height: 4px;
   background: rgba(255, 255, 255, 0.15);
   border-radius: 2px;
@@ -850,7 +905,7 @@ body {
 
 .music-controls {
   display: flex;
-  gap: 16px;
+  gap: 12px;
   align-items: center;
 }
 
@@ -871,53 +926,204 @@ body {
 }
 
 .music-btn.play-btn {
-  font-size: 24px;
+  font-size: 28px;
+  width: 52px;
+  height: 52px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.15);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.music-btn.play-btn:hover {
+  background: rgba(255, 255, 255, 0.25);
+}
+
+.music-btn-sm {
+  font-size: 14px !important;
+  color: rgba(255, 255, 255, 0.4) !important;
+}
+
+.music-btn-sm:hover {
+  color: white !important;
+}
+
+.music-volume {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  width: 100%;
+  padding: 0 8px;
+}
+
+.music-volume-slider {
+  flex: 1;
+  height: 3px;
+  -webkit-appearance: none;
+  appearance: none;
+  background: rgba(255, 255, 255, 0.2);
+  border-radius: 2px;
+  outline: none;
+}
+
+.music-volume-slider::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background: white;
+  cursor: pointer;
+}
+
+.music-tracklist {
+  width: 100%;
+  margin-top: 4px;
+  max-height: 120px;
+  overflow-y: auto;
+}
+
+.music-tracklist-item {
+  padding: 6px 8px;
+  font-size: 12px;
+  color: rgba(255, 255, 255, 0.5);
+  border-radius: 4px;
+  cursor: default;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.music-tracklist-item:hover {
+  background: rgba(255, 255, 255, 0.08);
+  color: white;
+}
+
+.music-tracklist-item.active {
+  color: var(--accent);
+}
+
+.music-tracklist-item .track-num {
+  width: 16px;
+  text-align: right;
+  font-variant-numeric: tabular-nums;
 }
 
 
-/* ============ PHOTOS ============ */
+/* ============ PHOTOS (with sidebar) ============ */
 
-.photos-content {
+.photos-layout {
+  display: flex;
+  height: 100%;
+}
+
+.photos-sidebar {
+  width: 160px;
+  background: var(--bg-sidebar);
+  border-right: 0.5px solid rgba(0, 0, 0, 0.08);
+  padding: 12px 8px;
+  overflow-y: auto;
+  flex-shrink: 0;
+}
+
+.photos-sidebar-title {
+  font-size: 10px;
+  font-weight: 600;
+  color: var(--text-tertiary);
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  padding: 4px 8px;
+  margin-bottom: 4px;
+}
+
+.photos-sidebar-item {
+  padding: 5px 8px;
+  font-size: 12px;
+  color: var(--text-primary);
+  border-radius: 6px;
+  cursor: default;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.photos-sidebar-item:hover {
+  background: rgba(0, 0, 0, 0.04);
+}
+
+.photos-sidebar-item.active {
+  background: var(--accent);
+  color: white;
+}
+
+.photos-sidebar-item .sidebar-icon {
+  font-size: 14px;
+}
+
+.photos-main {
+  flex: 1;
   display: flex;
   flex-direction: column;
-  height: 100%;
+  overflow: hidden;
 }
 
 .photos-grid {
   flex: 1;
   display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 4px;
-  padding: 4px;
+  grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
+  gap: 8px;
+  padding: 12px;
+  overflow-y: auto;
 }
 
-.photo-thumb {
-  aspect-ratio: 1;
-  border-radius: 4px;
-  background: #f0f0f0;
+.photo-card {
+  aspect-ratio: 4/3;
+  border-radius: 8px;
   display: flex;
-  align-items: center;
-  justify-content: center;
+  align-items: flex-end;
+  justify-content: flex-start;
   overflow: hidden;
   cursor: default;
-  transition: transform 0.15s ease;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+  position: relative;
 }
 
-.photo-thumb:hover {
-  transform: scale(1.02);
+.photo-card:hover {
+  transform: scale(1.03);
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.15);
 }
 
-.photo-thumb svg {
-  width: 80%;
-  height: 80%;
+.photo-card-label {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  padding: 8px 10px;
+  background: linear-gradient(transparent, rgba(0,0,0,0.6));
+  color: white;
+  font-size: 11px;
+  font-weight: 600;
+}
+
+.photo-card-desc {
+  display: none;
+  font-weight: 400;
+  font-size: 10px;
+  color: rgba(255,255,255,0.7);
+  margin-top: 2px;
+}
+
+.photo-card:hover .photo-card-desc {
+  display: block;
 }
 
 .photos-status {
   font-size: 11px;
   color: var(--text-tertiary);
-  padding: 6px;
+  padding: 6px 12px;
   border-top: 0.5px solid rgba(0, 0, 0, 0.06);
   text-align: center;
+  flex-shrink: 0;
 }
 
 
@@ -1026,9 +1232,305 @@ body {
 }
 
 
-/* ============ FINDER / PROJECTS WINDOW ============ */
+/* ============ MAIL APP ============ */
 
-.finder-content {
+.mail-layout {
+  display: flex;
+  height: 100%;
+}
+
+.mail-sidebar {
+  width: 180px;
+  background: var(--bg-sidebar);
+  border-right: 0.5px solid rgba(0, 0, 0, 0.08);
+  padding: 12px 8px;
+  flex-shrink: 0;
+}
+
+.mail-sidebar-section {
+  margin-bottom: 12px;
+}
+
+.mail-sidebar-title {
+  font-size: 10px;
+  font-weight: 600;
+  color: var(--text-tertiary);
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  padding: 4px 8px;
+  margin-bottom: 4px;
+}
+
+.mail-sidebar-item {
+  padding: 6px 8px;
+  font-size: 12px;
+  color: var(--text-primary);
+  border-radius: 6px;
+  cursor: default;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.mail-sidebar-item:hover {
+  background: rgba(0, 0, 0, 0.04);
+}
+
+.mail-sidebar-item.active {
+  background: var(--accent);
+  color: white;
+}
+
+.mail-sidebar-item.active .mail-badge {
+  background: white;
+  color: var(--accent);
+}
+
+.mail-sidebar-icon {
+  font-size: 14px;
+}
+
+.mail-badge {
+  margin-left: auto;
+  background: var(--accent);
+  color: white;
+  font-size: 10px;
+  font-weight: 600;
+  padding: 1px 6px;
+  border-radius: 10px;
+}
+
+.mail-main {
+  flex: 1;
+  overflow-y: auto;
+}
+
+/* Mail inbox view */
+.mail-message-preview {
+  padding: 12px 16px;
+  border-bottom: 0.5px solid rgba(0, 0, 0, 0.06);
+  cursor: default;
+}
+
+.mail-message-preview:hover {
+  background: rgba(0, 122, 255, 0.04);
+}
+
+.mail-message-preview.unread {
+  background: rgba(0, 122, 255, 0.06);
+}
+
+.mail-message-from {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--text-primary);
+  margin-bottom: 2px;
+}
+
+.mail-message-subject {
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--text-primary);
+}
+
+.mail-message-snippet {
+  font-size: 12px;
+  color: var(--text-secondary);
+  margin-top: 2px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.mail-message-date {
+  font-size: 11px;
+  color: var(--text-tertiary);
+  float: right;
+}
+
+/* Mail compose view */
+.mail-compose {
+  padding: 16px;
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+}
+
+.mail-compose-field {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 0;
+  border-bottom: 0.5px solid rgba(0, 0, 0, 0.06);
+  font-size: 13px;
+}
+
+.mail-compose-label {
+  color: var(--text-secondary);
+  font-weight: 500;
+  min-width: 56px;
+}
+
+.mail-compose-input {
+  flex: 1;
+  border: none;
+  outline: none;
+  font-size: 13px;
+  font-family: var(--font-system);
+  color: var(--text-primary);
+  background: transparent;
+}
+
+.mail-compose-body {
+  flex: 1;
+  border: none;
+  outline: none;
+  font-size: 13px;
+  font-family: var(--font-system);
+  color: var(--text-primary);
+  resize: none;
+  padding: 12px 0;
+  line-height: 1.6;
+  background: transparent;
+}
+
+.mail-compose-actions {
+  display: flex;
+  gap: 8px;
+  padding-top: 8px;
+  border-top: 0.5px solid rgba(0, 0, 0, 0.06);
+}
+
+.mail-send-btn {
+  padding: 6px 20px;
+  background: var(--accent);
+  color: white;
+  border: none;
+  border-radius: 6px;
+  font-size: 13px;
+  font-weight: 500;
+  font-family: var(--font-system);
+  cursor: default;
+  transition: background 0.15s;
+}
+
+.mail-send-btn:hover {
+  background: var(--accent-hover);
+}
+
+/* Mail full message view */
+.mail-full-message {
+  padding: 20px;
+}
+
+.mail-full-header {
+  margin-bottom: 16px;
+  padding-bottom: 12px;
+  border-bottom: 0.5px solid rgba(0, 0, 0, 0.06);
+}
+
+.mail-full-from {
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--text-primary);
+}
+
+.mail-full-date {
+  font-size: 11px;
+  color: var(--text-tertiary);
+  margin-top: 2px;
+}
+
+.mail-full-subject {
+  font-size: 16px;
+  font-weight: 700;
+  color: var(--text-primary);
+  margin-top: 6px;
+}
+
+.mail-full-body {
+  font-size: 13px;
+  color: var(--text-primary);
+  line-height: 1.7;
+}
+
+.mail-back-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 12px;
+  color: var(--accent);
+  cursor: default;
+  margin-bottom: 12px;
+  padding: 4px 8px;
+  border-radius: 4px;
+}
+
+.mail-back-btn:hover {
+  background: rgba(0, 122, 255, 0.08);
+}
+
+
+/* ============ FINDER / PROJECTS WINDOW (with sidebar) ============ */
+
+.finder-layout {
+  display: flex;
+  height: 100%;
+}
+
+.finder-sidebar {
+  width: 180px;
+  background: var(--bg-sidebar);
+  border-right: 0.5px solid rgba(0, 0, 0, 0.08);
+  padding: 12px 8px;
+  overflow-y: auto;
+  flex-shrink: 0;
+}
+
+.finder-sidebar-title {
+  font-size: 10px;
+  font-weight: 600;
+  color: var(--text-tertiary);
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  padding: 4px 8px;
+  margin-bottom: 4px;
+}
+
+.finder-sidebar-item {
+  padding: 5px 8px;
+  font-size: 12px;
+  color: var(--text-primary);
+  border-radius: 6px;
+  cursor: default;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.finder-sidebar-item:hover {
+  background: rgba(0, 0, 0, 0.04);
+}
+
+.finder-sidebar-item.active {
+  background: var(--accent);
+  color: white;
+}
+
+.finder-sidebar-icon {
+  font-size: 14px;
+}
+
+.finder-sidebar-tag {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  flex-shrink: 0;
+}
+
+.finder-main {
+  flex: 1;
+  overflow-y: auto;
   padding: 16px;
 }
 
@@ -1076,6 +1578,21 @@ body {
   word-break: break-word;
 }
 
+.finder-item-tags {
+  display: flex;
+  gap: 3px;
+  flex-wrap: wrap;
+  justify-content: center;
+}
+
+.finder-item-tag {
+  font-size: 9px;
+  padding: 1px 5px;
+  border-radius: 3px;
+  background: rgba(0, 0, 0, 0.06);
+  color: var(--text-secondary);
+}
+
 .finder-item.locked {
   opacity: 0.5;
 }
@@ -1089,6 +1606,71 @@ body {
   margin: 8px 0;
   padding-bottom: 4px;
   border-bottom: 0.5px solid rgba(0, 0, 0, 0.06);
+}
+
+
+/* ============ LAUNCHPAD ============ */
+
+.launchpad-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 800;
+  background: rgba(0, 0, 0, 0.5);
+  backdrop-filter: blur(30px) saturate(180%);
+  -webkit-backdrop-filter: blur(30px) saturate(180%);
+  display: none;
+  align-items: center;
+  justify-content: center;
+  opacity: 0;
+}
+
+.launchpad-overlay.visible {
+  display: flex;
+}
+
+.launchpad-grid {
+  display: grid;
+  grid-template-columns: repeat(5, 90px);
+  gap: 24px 32px;
+  padding: 40px;
+}
+
+.launchpad-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  cursor: default;
+  transition: transform 0.15s ease;
+}
+
+.launchpad-item:hover {
+  transform: scale(1.1);
+}
+
+.launchpad-item:active {
+  transform: scale(0.95);
+}
+
+.launchpad-item-icon {
+  width: 64px;
+  height: 64px;
+  border-radius: 14px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 32px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+}
+
+.launchpad-item-label {
+  font-size: 11px;
+  color: white;
+  text-align: center;
+  max-width: 80px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
 }
 
 
@@ -1139,6 +1721,53 @@ body {
   height: 100%;
   border: none;
   background: white;
+}
+
+/* Project detail view (non-iframe) */
+.project-detail {
+  padding: 32px;
+  max-width: 600px;
+  margin: 0 auto;
+}
+
+.project-detail-icon {
+  width: 72px;
+  height: 72px;
+  border-radius: 16px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 36px;
+  margin-bottom: 16px;
+}
+
+.project-detail-name {
+  font-size: 24px;
+  font-weight: 700;
+  color: var(--text-primary);
+  margin-bottom: 8px;
+}
+
+.project-detail-tags {
+  display: flex;
+  gap: 6px;
+  flex-wrap: wrap;
+  margin-bottom: 16px;
+}
+
+.project-detail-tag {
+  font-size: 11px;
+  padding: 3px 10px;
+  border-radius: 12px;
+  background: rgba(0, 122, 255, 0.1);
+  color: var(--accent);
+  font-weight: 500;
+}
+
+.project-detail-desc {
+  font-size: 14px;
+  line-height: 1.7;
+  color: var(--text-secondary);
 }
 
 
@@ -1389,7 +2018,7 @@ body {
 
   /* Terminal */
   .prompt-input {
-    font-size: 16px; /* prevent iOS auto-zoom */
+    font-size: 16px;
   }
 
   /* Paint: bigger touch targets */
@@ -1409,15 +2038,29 @@ body {
     grid-template-columns: repeat(2, 1fr) !important;
   }
 
+  .photos-sidebar,
+  .finder-sidebar,
+  .mail-sidebar {
+    display: none;
+  }
+
   /* Finder */
   .finder-grid {
     grid-template-columns: repeat(3, 1fr);
     gap: 8px;
   }
 
+  /* Launchpad */
+  .launchpad-grid {
+    grid-template-columns: repeat(3, 80px);
+    gap: 16px 24px;
+    padding: 24px;
+  }
+
   /* Boot */
-  #boot-screen .boot-logo {
-    font-size: 22px;
+  #boot-screen .boot-logo svg {
+    width: 30px;
+    height: 36px;
   }
 }
 
@@ -1430,6 +2073,11 @@ body {
   .finder-grid {
     grid-template-columns: repeat(3, 1fr);
   }
+
+  .launchpad-grid {
+    grid-template-columns: repeat(3, 70px);
+    gap: 12px 20px;
+  }
 }
 
 /* Disable sticky hover on touch devices */
@@ -1439,7 +2087,8 @@ body {
   .dock-item:hover .dock-tooltip { display: none; }
   .menu-dd-item:hover:not(.disabled) { background: transparent; color: var(--text-primary); }
   .paint-tool:hover { background: transparent; }
-  .photo-thumb:hover { transform: none; }
+  .photo-card:hover { transform: none; }
   .finder-item:hover { background: transparent; }
   .music-btn:hover { background: transparent; }
+  .launchpad-item:hover { transform: none; }
 }

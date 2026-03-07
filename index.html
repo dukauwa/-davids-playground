@@ -5,6 +5,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no, viewport-fit=cover">
   <title>David's Playground</title>
+  <meta name="description" content="David Ukauwa — Product Designer, Filmmaker, Photographer. A macOS desktop rebuilt as a personal portfolio.">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link
@@ -18,8 +19,9 @@
   <!-- Boot Screen -->
   <div id="boot-screen">
     <div class="boot-logo">
-      David's Playground
-      <div class="boot-logo-sub">Loading your workspace...</div>
+      <svg width="40" height="48" viewBox="0 0 14 17" fill="rgba(255,255,255,0.85)">
+        <path d="M13.2 12.6c-.3.7-.7 1.3-1.1 1.9-.6.8-1.1 1.4-1.5 1.6-.6.4-1.3.6-1.9.6-.5 0-1-.1-1.6-.4-.5-.3-1-.4-1.5-.4s-1.1.1-1.6.4c-.5.3-1 .4-1.4.4-.7 0-1.3-.2-1.9-.7-.5-.3-1-1-1.5-1.8C.4 13.2.1 12.1 0 11c0-1.2.3-2.2.8-3 .5-.7 1-1.2 1.7-1.6.7-.4 1.4-.6 2.2-.6.5 0 1.2.2 2 .5.8.3 1.3.5 1.5.5.2 0 .7-.2 1.7-.6.9-.4 1.6-.5 2.2-.4 1.6.1 2.8.8 3.6 2-1.5.9-2.2 2.1-2.1 3.7 0 1.2.5 2.2 1.3 3 .4.4.8.7 1.3.9l-.3.8-.7-.6zM10.2 0c0 1-.4 1.9-1 2.6-.8.9-1.8 1.4-2.8 1.3 0-.1 0-.2 0-.3 0-.9.4-1.9 1.1-2.6.3-.4.8-.7 1.3-1 .5-.2 1-.4 1.4-.4 0 .1 0 .3 0 .4z"/>
+      </svg>
     </div>
     <div class="boot-progress">
       <div class="boot-progress-bar" id="boot-progress-bar"></div>
@@ -115,29 +117,149 @@
     <!-- ═══ DOCK ═══ -->
     <div id="dock-container">
       <div id="dock">
+        <!-- 1. Finder — Classic macOS Finder face -->
         <div class="dock-item" data-app="finder">
           <span class="dock-tooltip">Finder</span>
           <svg class="dock-icon" viewBox="0 0 120 120">
             <defs>
               <linearGradient id="finderGrad" x1="0%" y1="0%" x2="0%" y2="100%">
                 <stop offset="0%" style="stop-color:#6ec6ff"/>
-                <stop offset="100%" style="stop-color:#2196f3"/>
+                <stop offset="100%" style="stop-color:#1b7fcc"/>
               </linearGradient>
             </defs>
             <rect width="120" height="120" rx="26" fill="url(#finderGrad)"/>
-            <rect x="25" y="20" width="70" height="80" rx="4" fill="white" opacity="0.9"/>
-            <rect x="25" y="20" width="70" height="16" rx="4" fill="rgba(0,0,0,0.1)"/>
-            <circle cx="34" cy="28" r="3" fill="#ff5f57"/>
-            <circle cx="44" cy="28" r="3" fill="#febc2e"/>
-            <circle cx="54" cy="28" r="3" fill="#28c840"/>
-            <rect x="30" y="44" width="60" height="6" rx="2" fill="#e0e0e0"/>
-            <rect x="30" y="56" width="45" height="6" rx="2" fill="#e0e0e0"/>
-            <rect x="30" y="68" width="55" height="6" rx="2" fill="#e0e0e0"/>
-            <rect x="30" y="80" width="35" height="6" rx="2" fill="#e0e0e0"/>
+            <!-- Finder face -->
+            <rect x="25" y="16" width="70" height="88" rx="14" fill="white" opacity="0.95"/>
+            <rect x="25" y="16" width="35" height="88" rx="14" fill="#a0d8f1" opacity="0.5"/>
+            <!-- Eyes -->
+            <ellipse cx="46" cy="50" rx="6" ry="8" fill="#1d1d1f"/>
+            <ellipse cx="74" cy="50" rx="6" ry="8" fill="#1d1d1f"/>
+            <!-- Nose line -->
+            <line x1="60" y1="44" x2="60" y2="68" stroke="#1d1d1f" stroke-width="2.5" stroke-linecap="round"/>
+            <!-- Mouth -->
+            <path d="M42 76 Q52 86 60 80 Q68 86 78 76" stroke="#1d1d1f" stroke-width="2.5" fill="none" stroke-linecap="round"/>
           </svg>
           <div class="dock-indicator"></div>
         </div>
 
+        <!-- 2. Mail -->
+        <div class="dock-item" data-app="mail">
+          <span class="dock-tooltip">Mail</span>
+          <svg class="dock-icon" viewBox="0 0 120 120">
+            <defs>
+              <linearGradient id="mailGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+                <stop offset="0%" style="stop-color:#5ac8fa"/>
+                <stop offset="100%" style="stop-color:#007aff"/>
+              </linearGradient>
+            </defs>
+            <rect width="120" height="120" rx="26" fill="url(#mailGrad)"/>
+            <!-- Envelope -->
+            <rect x="18" y="34" width="84" height="56" rx="6" fill="white" opacity="0.95"/>
+            <!-- Flap -->
+            <path d="M18 38 L60 68 L102 38" stroke="white" stroke-width="4" fill="none"/>
+            <path d="M20 36 L60 64 L100 36" fill="rgba(0,122,255,0.15)"/>
+            <!-- Bottom lines -->
+            <path d="M18 88 L42 66" stroke="rgba(0,0,0,0.08)" stroke-width="1.5"/>
+            <path d="M102 88 L78 66" stroke="rgba(0,0,0,0.08)" stroke-width="1.5"/>
+          </svg>
+          <div class="dock-indicator"></div>
+        </div>
+
+        <!-- 3. Notes -->
+        <div class="dock-item" data-app="notepad">
+          <span class="dock-tooltip">Notes</span>
+          <svg class="dock-icon" viewBox="0 0 120 120">
+            <defs>
+              <linearGradient id="notesGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+                <stop offset="0%" style="stop-color:#fde68a"/>
+                <stop offset="100%" style="stop-color:#f59e0b"/>
+              </linearGradient>
+            </defs>
+            <rect width="120" height="120" rx="26" fill="url(#notesGrad)"/>
+            <rect x="22" y="16" width="76" height="88" rx="8" fill="white" opacity="0.95"/>
+            <!-- Header bar -->
+            <rect x="22" y="16" width="76" height="22" rx="8" fill="rgba(245,158,11,0.15)"/>
+            <text x="60" y="32" text-anchor="middle" font-family="sans-serif" font-size="12" font-weight="700" fill="rgba(0,0,0,0.4)">Notes</text>
+            <!-- Lines -->
+            <line x1="32" y1="50" x2="88" y2="50" stroke="#e5e7eb" stroke-width="1"/>
+            <line x1="32" y1="62" x2="82" y2="62" stroke="#e5e7eb" stroke-width="1"/>
+            <line x1="32" y1="74" x2="78" y2="74" stroke="#e5e7eb" stroke-width="1"/>
+            <line x1="32" y1="86" x2="70" y2="86" stroke="#e5e7eb" stroke-width="1"/>
+            <!-- Pencil strokes to suggest writing -->
+            <text x="34" y="48" font-family="sans-serif" font-size="9" fill="rgba(0,0,0,0.35)">Design is life...</text>
+          </svg>
+          <div class="dock-indicator"></div>
+        </div>
+
+        <!-- 4. Photos — macOS Photos flower/pinwheel -->
+        <div class="dock-item" data-app="photos">
+          <span class="dock-tooltip">Photos</span>
+          <svg class="dock-icon" viewBox="0 0 120 120">
+            <defs>
+              <linearGradient id="photosGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                <stop offset="0%" style="stop-color:#f472b6"/>
+                <stop offset="33%" style="stop-color:#fb923c"/>
+                <stop offset="66%" style="stop-color:#a855f7"/>
+                <stop offset="100%" style="stop-color:#6366f1"/>
+              </linearGradient>
+            </defs>
+            <rect width="120" height="120" rx="26" fill="url(#photosGrad)"/>
+            <!-- Flower petals (8 petals) -->
+            <g transform="translate(60,60)">
+              <ellipse cx="0" cy="-18" rx="10" ry="16" fill="white" opacity="0.9"/>
+              <ellipse cx="13" cy="-13" rx="10" ry="16" fill="white" opacity="0.85" transform="rotate(45)"/>
+              <ellipse cx="18" cy="0" rx="10" ry="16" fill="white" opacity="0.8" transform="rotate(90)"/>
+              <ellipse cx="13" cy="13" rx="10" ry="16" fill="white" opacity="0.75" transform="rotate(135)"/>
+              <ellipse cx="0" cy="18" rx="10" ry="16" fill="white" opacity="0.7" transform="rotate(180)"/>
+              <ellipse cx="-13" cy="13" rx="10" ry="16" fill="white" opacity="0.75" transform="rotate(225)"/>
+              <ellipse cx="-18" cy="0" rx="10" ry="16" fill="white" opacity="0.8" transform="rotate(270)"/>
+              <ellipse cx="-13" cy="-13" rx="10" ry="16" fill="white" opacity="0.85" transform="rotate(315)"/>
+              <circle cx="0" cy="0" r="8" fill="white" opacity="0.95"/>
+            </g>
+          </svg>
+          <div class="dock-indicator"></div>
+        </div>
+
+        <!-- 5. Music — Apple Music style -->
+        <div class="dock-item" data-app="music">
+          <span class="dock-tooltip">Music</span>
+          <svg class="dock-icon" viewBox="0 0 120 120">
+            <defs>
+              <linearGradient id="musicGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+                <stop offset="0%" style="stop-color:#fa4f70"/>
+                <stop offset="100%" style="stop-color:#e11d48"/>
+              </linearGradient>
+            </defs>
+            <rect width="120" height="120" rx="26" fill="url(#musicGrad)"/>
+            <!-- Music note -->
+            <path d="M48 82 L48 36 Q48 30 54 28 L82 20 Q86 19 86 23 L86 70" stroke="none" fill="white" opacity="0.95"/>
+            <circle cx="42" cy="82" r="12" fill="white" opacity="0.95"/>
+            <circle cx="80" cy="70" r="12" fill="white" opacity="0.95"/>
+            <rect x="46" y="28" width="4" height="54" fill="white" opacity="0.95"/>
+            <rect x="84" y="20" width="4" height="50" fill="white" opacity="0.95"/>
+            <rect x="46" y="28" width="42" height="5" rx="2" fill="white" opacity="0.95"/>
+          </svg>
+          <div class="dock-indicator"></div>
+        </div>
+
+        <!-- 6. Terminal -->
+        <div class="dock-item" data-app="terminal">
+          <span class="dock-tooltip">Terminal</span>
+          <svg class="dock-icon" viewBox="0 0 120 120">
+            <rect width="120" height="120" rx="26" fill="#1e1e1e"/>
+            <rect x="12" y="12" width="96" height="96" rx="16" fill="#2d2d2d"/>
+            <!-- Top bar -->
+            <circle cx="28" cy="24" r="4" fill="#ff5f57"/>
+            <circle cx="40" cy="24" r="4" fill="#febc2e"/>
+            <circle cx="52" cy="24" r="4" fill="#28c840"/>
+            <!-- Prompt -->
+            <path d="M28 52 L44 64 L28 76" stroke="#28c840" stroke-width="4" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+            <line x1="52" y1="76" x2="88" y2="76" stroke="rgba(255,255,255,0.5)" stroke-width="3" stroke-linecap="round"/>
+          </svg>
+          <div class="dock-indicator"></div>
+        </div>
+
+        <!-- 7. Projects (Finder-style folder) -->
         <div class="dock-item" data-app="about">
           <span class="dock-tooltip">About</span>
           <svg class="dock-icon" viewBox="0 0 120 120">
@@ -154,102 +276,27 @@
           <div class="dock-indicator"></div>
         </div>
 
-        <div class="dock-item" data-app="notepad">
-          <span class="dock-tooltip">Notes</span>
+        <!-- 8. Apps / Launchpad -->
+        <div class="dock-item" data-app="launchpad">
+          <span class="dock-tooltip">Apps</span>
           <svg class="dock-icon" viewBox="0 0 120 120">
             <defs>
-              <linearGradient id="notesGrad" x1="0%" y1="0%" x2="0%" y2="100%">
-                <stop offset="0%" style="stop-color:#fde68a"/>
-                <stop offset="100%" style="stop-color:#f59e0b"/>
+              <linearGradient id="launchGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+                <stop offset="0%" style="stop-color:#6b7280"/>
+                <stop offset="100%" style="stop-color:#374151"/>
               </linearGradient>
             </defs>
-            <rect width="120" height="120" rx="26" fill="url(#notesGrad)"/>
-            <rect x="25" y="20" width="70" height="80" rx="6" fill="white" opacity="0.92"/>
-            <line x1="35" y1="42" x2="85" y2="42" stroke="#d4d4d4" stroke-width="1.5"/>
-            <line x1="35" y1="54" x2="80" y2="54" stroke="#d4d4d4" stroke-width="1.5"/>
-            <line x1="35" y1="66" x2="75" y2="66" stroke="#d4d4d4" stroke-width="1.5"/>
-            <line x1="35" y1="78" x2="65" y2="78" stroke="#d4d4d4" stroke-width="1.5"/>
-            <text x="35" y="38" font-family="sans-serif" font-size="14" font-weight="600" fill="#333">Notes</text>
-          </svg>
-          <div class="dock-indicator"></div>
-        </div>
-
-        <div class="dock-item" data-app="photos">
-          <span class="dock-tooltip">Photos</span>
-          <svg class="dock-icon" viewBox="0 0 120 120">
-            <defs>
-              <linearGradient id="photosGrad" x1="0%" y1="0%" x2="100%" y2="100%">
-                <stop offset="0%" style="stop-color:#f472b6"/>
-                <stop offset="50%" style="stop-color:#a855f7"/>
-                <stop offset="100%" style="stop-color:#6366f1"/>
-              </linearGradient>
-            </defs>
-            <rect width="120" height="120" rx="26" fill="url(#photosGrad)"/>
-            <circle cx="60" cy="54" r="22" fill="none" stroke="white" stroke-width="6" opacity="0.9"/>
-            <circle cx="60" cy="54" r="14" fill="none" stroke="white" stroke-width="4" opacity="0.6"/>
-            <path d="M40 82 L60 62 L80 82" fill="white" opacity="0.4"/>
-          </svg>
-          <div class="dock-indicator"></div>
-        </div>
-
-        <div class="dock-item" data-app="music">
-          <span class="dock-tooltip">Music</span>
-          <svg class="dock-icon" viewBox="0 0 120 120">
-            <defs>
-              <linearGradient id="musicGrad" x1="0%" y1="0%" x2="0%" y2="100%">
-                <stop offset="0%" style="stop-color:#fb7185"/>
-                <stop offset="100%" style="stop-color:#e11d48"/>
-              </linearGradient>
-            </defs>
-            <rect width="120" height="120" rx="26" fill="url(#musicGrad)"/>
-            <text x="60" y="72" text-anchor="middle" font-size="52" fill="white" opacity="0.95">♫</text>
-          </svg>
-          <div class="dock-indicator"></div>
-        </div>
-
-        <div class="dock-item" data-app="terminal">
-          <span class="dock-tooltip">Terminal</span>
-          <svg class="dock-icon" viewBox="0 0 120 120">
-            <rect width="120" height="120" rx="26" fill="#1e1e1e"/>
-            <rect x="15" y="15" width="90" height="90" rx="10" fill="#282828"/>
-            <text x="30" y="58" font-family="monospace" font-size="26" font-weight="700" fill="#28c840">>&gt;_</text>
-            <rect x="30" y="70" width="40" height="3" rx="1" fill="#555"/>
-          </svg>
-          <div class="dock-indicator"></div>
-        </div>
-
-        <div class="dock-item" data-app="monitor">
-          <span class="dock-tooltip">Activity Monitor</span>
-          <svg class="dock-icon" viewBox="0 0 120 120">
-            <defs>
-              <linearGradient id="monitorGrad" x1="0%" y1="0%" x2="0%" y2="100%">
-                <stop offset="0%" style="stop-color:#34d399"/>
-                <stop offset="100%" style="stop-color:#059669"/>
-              </linearGradient>
-            </defs>
-            <rect width="120" height="120" rx="26" fill="url(#monitorGrad)"/>
-            <polyline points="20,80 35,60 50,70 65,35 80,55 95,25" fill="none" stroke="white" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" opacity="0.9"/>
-            <rect x="20" y="85" width="80" height="2" fill="white" opacity="0.3"/>
-          </svg>
-          <div class="dock-indicator"></div>
-        </div>
-
-        <div class="dock-item" data-app="paint">
-          <span class="dock-tooltip">Paint</span>
-          <svg class="dock-icon" viewBox="0 0 120 120">
-            <defs>
-              <linearGradient id="paintGrad" x1="0%" y1="0%" x2="100%" y2="100%">
-                <stop offset="0%" style="stop-color:#60a5fa"/>
-                <stop offset="50%" style="stop-color:#a78bfa"/>
-                <stop offset="100%" style="stop-color:#f472b6"/>
-              </linearGradient>
-            </defs>
-            <rect width="120" height="120" rx="26" fill="url(#paintGrad)"/>
-            <circle cx="40" cy="40" r="10" fill="#ff6b6b"/>
-            <circle cx="75" cy="35" r="10" fill="#ffd93d"/>
-            <circle cx="55" cy="70" r="10" fill="#6bcb77"/>
-            <circle cx="80" cy="70" r="10" fill="#4d96ff"/>
-            <path d="M55 85 L60 45 L65 85" fill="white" opacity="0.8"/>
+            <rect width="120" height="120" rx="26" fill="url(#launchGrad)"/>
+            <!-- 4x4 colored dots grid -->
+            <circle cx="34" cy="34" r="8" fill="#ff5f57"/>
+            <circle cx="56" cy="34" r="8" fill="#febc2e"/>
+            <circle cx="78" cy="34" r="8" fill="#28c840"/>
+            <circle cx="34" cy="56" r="8" fill="#007aff"/>
+            <circle cx="56" cy="56" r="8" fill="#af52de"/>
+            <circle cx="78" cy="56" r="8" fill="#ff9500"/>
+            <circle cx="34" cy="78" r="8" fill="#5ac8fa"/>
+            <circle cx="56" cy="78" r="8" fill="#ff2d55"/>
+            <circle cx="78" cy="78" r="8" fill="#34c759"/>
           </svg>
           <div class="dock-indicator"></div>
         </div>
@@ -277,7 +324,7 @@
 
     <!-- About Window -->
     <div class="window" id="win-about" data-win="about"
-      style="left:calc(50% - 220px);top:60px;width:440px;height:520px;">
+      style="left:calc(50% - 240px);top:60px;width:480px;height:580px;">
       <div class="window-titlebar" data-draggable>
         <div class="window-controls">
           <button class="window-btn close" data-action="close"></button>
@@ -288,24 +335,36 @@
       </div>
       <div class="window-body">
         <div class="about-content">
-          <div class="about-avatar">D</div>
-          <div class="about-title">David's Playground</div>
-          <div class="about-subtitle">Entertainment System v2.0</div>
-          <div class="about-tagline">"Building cool things."</div>
+          <div class="about-avatar">DU</div>
+          <div class="about-title">David Ukauwa</div>
+          <div class="about-subtitle">Product Designer, Filmmaker, Photographer</div>
+          <div class="about-tagline">"Helping nice people build Great products"</div>
           <div class="about-info">
-            David is a cool guy who just loves to work on cool things.
+            Design is life. I'm driven by a passion for creating meaningful experiences that solve real-world problems.
+            My work is guided by empathy, creativity, and functionality. I believe great design comes from understanding
+            people's needs and pushing the boundaries of what's possible.
           </div>
-          <div class="about-tech">
-            Built with Vanilla HTML, CSS &amp; JavaScript<br>
-            Web Audio API &bull; Canvas API &bull; GSAP<br>
+          <div class="about-3cs">
+            <span class="about-3c-item">Cars</span>
+            <span class="about-3c-dot">&bull;</span>
+            <span class="about-3c-item">Cats</span>
+            <span class="about-3c-dot">&bull;</span>
+            <span class="about-3c-item">Cinematography</span>
           </div>
+          <div class="about-quote">"Believe in your flyness... conquer your shyness" ~YE</div>
           <div class="about-links">
             <a href="https://commissioner.design" target="_blank">commissioner.design</a>
             <div class="about-social">
-              <a href="https://x.com/ukauwa_david" target="_blank">Twitter</a>
+              <a href="https://dribbble.com/ukauwa_david" target="_blank">Dribbble</a>
+              <a href="https://medium.com/@dukauwa.du" target="_blank">Medium</a>
+              <a href="https://x.com/ukauwa_david" target="_blank">X / Twitter</a>
               <a href="https://www.instagram.com/ukauwa_david" target="_blank">Instagram</a>
               <a href="https://github.com/dukauwa" target="_blank">GitHub</a>
             </div>
+          </div>
+          <div class="about-speaking">
+            <div class="about-speaking-title">Speaking</div>
+            <div class="about-speaking-list">Lagos Startup Week &bull; Figma Africa Bootcamp &bull; Perxels</div>
           </div>
         </div>
       </div>
@@ -334,7 +393,7 @@
       <div class="window-resize"></div>
     </div>
 
-    <!-- System Monitor Window -->
+    <!-- System Monitor Window (hidden from dock, accessible via menu/terminal/launchpad) -->
     <div class="window" id="win-monitor" data-win="monitor"
       style="left:80px;top:440px;width:400px;height:220px;">
       <div class="window-titlebar" data-draggable>
@@ -384,15 +443,14 @@
         <span class="window-title">Notes</span>
       </div>
       <div class="window-body notepad-body">
-        <textarea id="notepad-text" class="notepad-textarea" spellcheck="false"
-          placeholder="Start typing your notes..."></textarea>
+        <textarea id="notepad-text" class="notepad-textarea" spellcheck="false"></textarea>
       </div>
       <div class="window-resize"></div>
     </div>
 
     <!-- Music Player Window -->
     <div class="window" id="win-music" data-win="music"
-      style="left:200px;top:150px;width:320px;height:340px;">
+      style="left:200px;top:150px;width:380px;height:420px;">
       <div class="window-titlebar" data-draggable style="background:rgba(30,30,30,0.95);">
         <div class="window-controls">
           <button class="window-btn close" data-action="close"></button>
@@ -403,18 +461,34 @@
       </div>
       <div class="window-body" style="padding:0;">
         <div class="music-content">
-          <div class="music-art">♪</div>
-          <div class="music-display" id="music-display">♪ No track loaded</div>
-          <div class="music-track-name" id="music-track-name">Track 1 — Ambient Loop</div>
+          <div class="music-art" id="music-art">
+            <div class="music-art-note">♫</div>
+          </div>
+          <div class="music-info">
+            <div class="music-track-name" id="music-track-name">Track 1 — Ambient Loop</div>
+            <div class="music-artist" id="music-artist">David's Playlist</div>
+          </div>
           <div class="music-progress">
+            <span class="music-time" id="music-time-current">0:00</span>
             <div class="music-bar">
               <div class="music-bar-fill" id="music-bar-fill"></div>
             </div>
+            <span class="music-time" id="music-time-total">0:00</span>
           </div>
           <div class="music-controls">
+            <button class="music-btn music-btn-sm" id="music-shuffle" title="Shuffle">⇄</button>
             <button class="music-btn" id="music-prev">⏮</button>
             <button class="music-btn play-btn" id="music-play">▶</button>
             <button class="music-btn" id="music-next">⏭</button>
+            <button class="music-btn music-btn-sm" id="music-repeat" title="Repeat">⟳</button>
+          </div>
+          <div class="music-volume">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="white" opacity="0.5"><path d="M3 9v6h4l5 5V4L7 9H3z"/></svg>
+            <input type="range" class="music-volume-slider" id="music-volume" min="0" max="100" value="50">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="white" opacity="0.5"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3c0-1.77-1.02-3.29-2.5-4.03v8.05c1.48-.73 2.5-2.25 2.5-4.02zM14 3.23v2.06c2.89.86 5 3.54 5 6.71s-2.11 5.85-5 6.71v2.06c4.01-.91 7-4.49 7-8.77s-2.99-7.86-7-8.77z"/></svg>
+          </div>
+          <div class="music-tracklist" id="music-tracklist">
+            <!-- Populated by JS -->
           </div>
         </div>
       </div>
@@ -423,7 +497,7 @@
 
     <!-- Photos Window -->
     <div class="window" id="win-photos" data-win="photos"
-      style="left:140px;top:100px;width:440px;height:360px;">
+      style="left:140px;top:100px;width:560px;height:420px;">
       <div class="window-titlebar" data-draggable>
         <div class="window-controls">
           <button class="window-btn close" data-action="close"></button>
@@ -432,16 +506,21 @@
         </div>
         <span class="window-title">Photos</span>
       </div>
-      <div class="window-body">
-        <div class="photos-content">
-          <div class="photos-grid" id="photos-grid"></div>
-          <div class="photos-status">6 items — 2.4 MB available</div>
+      <div class="window-body" style="padding:0;">
+        <div class="photos-layout">
+          <div class="photos-sidebar" id="photos-sidebar">
+            <!-- Populated by JS -->
+          </div>
+          <div class="photos-main">
+            <div class="photos-grid" id="photos-grid"></div>
+            <div class="photos-status" id="photos-status">7 collections</div>
+          </div>
         </div>
       </div>
       <div class="window-resize"></div>
     </div>
 
-    <!-- Paint Window -->
+    <!-- Paint Window (hidden from dock, accessible via Launchpad) -->
     <div class="window" id="win-paint" data-win="paint"
       style="left:80px;top:60px;width:520px;height:440px;">
       <div class="window-titlebar" data-draggable>
@@ -498,9 +577,45 @@
       <div class="window-resize"></div>
     </div>
 
+    <!-- Mail / Contact Window -->
+    <div class="window" id="win-mail" data-win="mail"
+      style="left:calc(50% - 280px);top:80px;width:560px;height:440px;">
+      <div class="window-titlebar" data-draggable>
+        <div class="window-controls">
+          <button class="window-btn close" data-action="close"></button>
+          <button class="window-btn minimize" data-action="minimize"></button>
+          <button class="window-btn maximize" data-action="maximize"></button>
+        </div>
+        <span class="window-title">Mail</span>
+      </div>
+      <div class="window-body" style="padding:0;">
+        <div class="mail-layout">
+          <div class="mail-sidebar">
+            <div class="mail-sidebar-section">
+              <div class="mail-sidebar-title">Mailboxes</div>
+              <div class="mail-sidebar-item active" data-mailbox="inbox">
+                <span class="mail-sidebar-icon">📥</span> Inbox
+                <span class="mail-badge">1</span>
+              </div>
+              <div class="mail-sidebar-item" data-mailbox="compose">
+                <span class="mail-sidebar-icon">✏️</span> New Message
+              </div>
+              <div class="mail-sidebar-item" data-mailbox="sent">
+                <span class="mail-sidebar-icon">📤</span> Sent
+              </div>
+            </div>
+          </div>
+          <div class="mail-main" id="mail-main">
+            <!-- Populated by JS -->
+          </div>
+        </div>
+      </div>
+      <div class="window-resize"></div>
+    </div>
+
     <!-- Finder / Projects Window -->
     <div class="window" id="win-finder" data-win="finder"
-      style="left:calc(50% - 300px);top:60px;width:600px;height:480px;">
+      style="left:calc(50% - 320px);top:60px;width:640px;height:480px;">
       <div class="window-titlebar" data-draggable>
         <div class="window-controls">
           <button class="window-btn close" data-action="close"></button>
@@ -509,9 +624,14 @@
         </div>
         <span class="window-title">Finder — Projects</span>
       </div>
-      <div class="window-body">
-        <div class="finder-content" id="finder-content">
-          <!-- Populated by JS -->
+      <div class="window-body" style="padding:0;">
+        <div class="finder-layout">
+          <div class="finder-sidebar" id="finder-sidebar">
+            <!-- Populated by JS -->
+          </div>
+          <div class="finder-main" id="finder-content">
+            <!-- Populated by JS -->
+          </div>
         </div>
       </div>
       <div class="window-resize"></div>
@@ -530,9 +650,16 @@
         </div>
         <span class="window-title" id="viewer-title">Loading...</span>
       </div>
-      <div class="viewer-body">
+      <div class="viewer-body" id="viewer-body">
         <iframe id="viewer-iframe" src="" frameborder="0"></iframe>
       </div>
+    </div>
+  </div>
+
+  <!-- LAUNCHPAD (overlay) -->
+  <div id="launchpad" class="launchpad-overlay">
+    <div class="launchpad-grid" id="launchpad-grid">
+      <!-- Populated by JS -->
     </div>
   </div>
 
