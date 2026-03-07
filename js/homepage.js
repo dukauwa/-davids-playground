@@ -1,19 +1,16 @@
 /* ============================================
    DAVID'S PLAYGROUND
-   Terminal Boot → ASCII Art → Classic Mac OS Desktop
-   B&W Dither Theme + GSAP animations
+   Modern macOS Desktop Theme
+   Boot → Desktop with Dock, Windows, Apps
    ============================================ */
 
 (function () {
   'use strict';
 
-  // State flags
-  let bootSkipped = false;
-  let desktopInitialized = false;
   const isTouchDevice = ('ontouchstart' in window) || (navigator.maxTouchPoints > 0);
   if (isTouchDevice) document.body.classList.add('touch-device');
 
-  // Pre-create AudioContext on first user interaction so startup chime works
+  // Audio context
   let _audioCtx = null;
   function getAudioCtx() {
     if (!_audioCtx) _audioCtx = new (window.AudioContext || window.webkitAudioContext)();
@@ -25,81 +22,42 @@
   document.addEventListener('keydown', _unlockAudio, { once: true });
   document.addEventListener('touchstart', _unlockAudio, { once: true });
 
-  const ASCII_ART = [
-    '██████╗  ██████╗ ',
-    '██╔══██╗ ██╔══██╗',
-    '██║  ██║ ██████╔╝',
-    '██║  ██║ ██╔═══╝ ',
-    // ... (lines 11-197 omitted for brevity in prompt match, but I need to match exact context)
-    // Wait, I can't put the vars inside 'const ASCII_ART'. 
-    // I will split this into chunks.
-
-    // CHUNK 1: Add flags at top
-    // CHUNK 2: Update startASCIIFormation
-    // CHUNK 3: Update skip
-    // CHUNK 4: Update initDesktop
-
-    // Let's use multi_replace for this.
-
-    '██████╔╝ ██║     ',
-    '╚═════╝  ╚═╝     ',
-  ];
-
-  const SSH_LINES = [
-    { text: '$ ssh david@playground.dev', color: 'white', delay: 0, typed: true },
-    { text: '', delay: 0.3 },
-    { text: 'Connecting to playground.dev (192.168.1.337)...', color: 'dim', delay: 0.5 },
-    { text: 'Connection established.', color: 'dim', delay: 0.3 },
-    { text: '', delay: 0.1 },
-    { text: '╔══════════════════════════════════════════════╗', delay: 0.05 },
-    { text: '║                                              ║', delay: 0.03 },
-    { text: '║   DAVID\'S PLAYGROUND ENTERTAINMENT SYSTEM    ║', color: 'cyan', delay: 0.03 },
-    { text: '║                                              ║', delay: 0.03 },
-    { text: '║   v2.0  |  "Every pixel is a person"         ║', color: 'yellow', delay: 0.03 },
-    { text: '║                                              ║', delay: 0.03 },
-    { text: '╚══════════════════════════════════════════════╝', delay: 0.05 },
-    { text: '', delay: 0.15 },
-    { text: 'Last login: Today from your imagination', color: 'dim', delay: 0.2 },
-    { text: '', delay: 0.1 },
-    { text: '[SYS] Loading game modules...', color: 'orange', delay: 0.3 },
-    { text: '  ├── what-you-forgot      [OK]', delay: 0.12 },
-    { text: '  ├── one-pixel-per-person  [OK]', delay: 0.12 },
-    { text: '  ├── about-david           [OK]', delay: 0.12 },
-    { text: '  └── classified            [LOCKED]', color: 'yellow', delay: 0.12 },
-    { text: '', delay: 0.15 },
-    { text: '[SYS] All systems operational.', color: 'cyan', delay: 0.25 },
-    { text: '[SYS] Booting Finder...', color: 'orange', delay: 0.3 },
-    { text: '', delay: 0.2 },
-    { text: 'Welcome to David\'s Playground.', color: 'white', delay: 0.4 },
-  ];
+  // ══════════════════════════════════════════════
+  // DATA
+  // ══════════════════════════════════════════════
 
   const PROJECTS = {
-    'what-you-forgot': { name: 'What You Forgot', url: 'games/what-you-forgot/index.html' },
-    'one-pixel': { name: 'One Pixel', url: 'games/one-pixel/index.html' },
-    'cost-of-living': { name: 'Cost of Living', url: 'games/cost-of-living/index.html' },
-    'chess': { name: 'Chess', url: 'games/chess/index.html', viewerWidth: '360px', viewerHeight: '420px' },
-    'minesweeper': { name: 'Minesweeper', url: 'games/minesweeper/index.html', viewerWidth: '260px', viewerHeight: '340px' },
-    'solitaire': { name: 'Solitaire', url: 'games/solitaire/index.html' },
-    'icon-maker': { name: '3D Icon Maker', url: 'https://base-lift-46646302.figma.site', newTab: true },
-    'book-umbrella': { name: 'My Book', url: 'https://drive.google.com/file/d/1njtSyCovGBrPpZlYHectJ0Yi6eGlYP1T/view', newTab: true },
-    'genie-studio': { name: 'Genie Studio', url: 'https://geniestudio.app', newTab: true },
-    'about': { name: 'About David', url: null },
-    'classified': { name: 'Classified', url: null, locked: true },
+    'what-you-forgot': { name: 'What You Forgot', url: 'games/what-you-forgot/index.html', icon: '🧠', color: '#667eea' },
+    'one-pixel': { name: 'One Pixel', url: 'games/one-pixel/index.html', icon: '🎨', color: '#f472b6' },
+    'cost-of-living': { name: 'Cost of Living', url: 'games/cost-of-living/index.html', icon: '📊', color: '#34d399' },
+    'chess': { name: 'Chess', url: 'games/chess/index.html', viewerWidth: '360px', viewerHeight: '420px', icon: '♟️', color: '#1e1e1e' },
+    'minesweeper': { name: 'Minesweeper', url: 'games/minesweeper/index.html', viewerWidth: '260px', viewerHeight: '340px', icon: '💣', color: '#6b7280' },
+    'solitaire': { name: 'Solitaire', url: 'games/solitaire/index.html', icon: '🃏', color: '#059669' },
+    'beat-breaker': { name: 'Beat Breaker', url: 'games/beat-breaker/index.html', icon: '🎵', color: '#e11d48' },
+    'gravity-doodle': { name: 'Gravity Doodle', url: 'games/gravity-doodle/index.html', icon: '🌀', color: '#7c3aed' },
+    'how-loud': { name: 'How Loud', url: 'games/how-loud/index.html', icon: '🔊', color: '#f59e0b' },
+    'pixel-fossil': { name: 'Pixel Fossil', url: 'games/pixel-fossil/index.html', icon: '🦴', color: '#92400e' },
+    'the-room': { name: 'The Room', url: 'games/the-room/index.html', icon: '🚪', color: '#374151' },
+    'voxel-splat': { name: 'Voxel Splat', url: 'games/voxel-splat/index.html', icon: '🧊', color: '#0ea5e9' },
+    'warp-mall': { name: 'Warp Mall', url: 'games/warp-mall/index.html', icon: '🛍️', color: '#c026d3' },
+    'every-dollar': { name: 'Every Dollar', url: 'games/every-dollar/index.html', icon: '💵', color: '#16a34a' },
+    'icon-maker': { name: '3D Icon Maker', url: 'https://base-lift-46646302.figma.site', newTab: true, icon: '🎲', color: '#6366f1' },
+    'book-umbrella': { name: 'My Book', url: 'https://drive.google.com/file/d/1njtSyCovGBrPpZlYHectJ0Yi6eGlYP1T/view', newTab: true, icon: '📖', color: '#b45309' },
+    'genie-studio': { name: 'Genie Studio', url: 'https://geniestudio.app', newTab: true, icon: '🧞', color: '#7c3aed' },
+    'classified': { name: 'Classified', url: null, locked: true, icon: '🔒', color: '#374151' },
   };
 
-  // Map icon data-project to window IDs
-  const ICON_WINDOW_MAP = {
+  // Map dock items to window IDs
+  const DOCK_WINDOW_MAP = {
+    'finder': 'win-finder',
     'about': 'win-about',
     'terminal': 'win-terminal',
     'monitor': 'win-monitor',
-
     'notepad': 'win-notepad',
     'music': 'win-music',
     'photos': 'win-photos',
     'trash': 'win-trash',
     'paint': 'win-paint',
-    'chess': 'win-chess',
-    'minesweeper': 'win-minesweeper',
   };
 
   const MUSIC_TRACKS = [
@@ -113,246 +71,42 @@
 
 
   // ══════════════════════════════════════════════
-  // CUSTOM CURSOR
+  // BOOT SEQUENCE
   // ══════════════════════════════════════════════
 
-  function initCursor() {
-    if (isTouchDevice) return; // No cursor on touch devices
-    // Generate pixel-art cursors on canvas, apply as native CSS cursors (no ghosts)
-    const arrowData = [
-      // Classic Mac arrow cursor (12x18 grid, 2x scale = 24x36)
-      // 0=transparent, 1=black, 2=white
-      [1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0],
-      [1, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0],
-      [1, 2, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0],
-      [1, 2, 2, 1, 0, 0, 0, 0, 0, 0, 0, 0],
-      [1, 2, 2, 2, 1, 0, 0, 0, 0, 0, 0, 0],
-      [1, 2, 2, 2, 2, 1, 0, 0, 0, 0, 0, 0],
-      [1, 2, 2, 2, 2, 2, 1, 0, 0, 0, 0, 0],
-      [1, 2, 2, 2, 2, 2, 2, 1, 0, 0, 0, 0],
-      [1, 2, 2, 2, 2, 2, 2, 2, 1, 0, 0, 0],
-      [1, 2, 2, 2, 2, 2, 2, 2, 2, 1, 0, 0],
-      [1, 2, 2, 2, 2, 2, 1, 1, 1, 1, 1, 0],
-      [1, 2, 2, 1, 2, 2, 1, 0, 0, 0, 0, 0],
-      [1, 2, 1, 0, 1, 2, 2, 1, 0, 0, 0, 0],
-      [1, 1, 0, 0, 1, 2, 2, 1, 0, 0, 0, 0],
-      [1, 0, 0, 0, 0, 1, 2, 2, 1, 0, 0, 0],
-      [0, 0, 0, 0, 0, 1, 2, 2, 1, 0, 0, 0],
-      [0, 0, 0, 0, 0, 0, 1, 1, 0, 0, 0, 0],
-    ];
-    const handData = [
-      // Classic Mac pointing hand (14x20 grid)
-      [0, 0, 0, 0, 0, 1, 1, 0, 0, 0, 0, 0, 0, 0],
-      [0, 0, 0, 0, 1, 2, 2, 1, 0, 0, 0, 0, 0, 0],
-      [0, 0, 0, 0, 1, 2, 2, 1, 0, 0, 0, 0, 0, 0],
-      [0, 0, 0, 0, 1, 2, 2, 1, 0, 0, 0, 0, 0, 0],
-      [0, 0, 0, 0, 1, 2, 2, 1, 1, 0, 0, 0, 0, 0],
-      [0, 0, 0, 0, 1, 2, 2, 1, 2, 1, 0, 0, 0, 0],
-      [0, 1, 1, 0, 1, 2, 2, 1, 2, 1, 1, 0, 0, 0],
-      [1, 2, 2, 1, 1, 2, 2, 1, 2, 1, 2, 1, 0, 0],
-      [1, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 1, 0, 0],
-      [0, 1, 2, 2, 2, 2, 2, 2, 2, 2, 2, 1, 0, 0],
-      [0, 0, 1, 2, 2, 2, 2, 2, 2, 2, 2, 1, 0, 0],
-      [0, 0, 1, 2, 2, 2, 2, 2, 2, 2, 1, 0, 0, 0],
-      [0, 0, 0, 1, 2, 2, 2, 2, 2, 2, 1, 0, 0, 0],
-      [0, 0, 0, 1, 2, 2, 2, 2, 2, 1, 0, 0, 0, 0],
-      [0, 0, 0, 0, 1, 2, 2, 2, 2, 1, 0, 0, 0, 0],
-      [0, 0, 0, 0, 1, 2, 2, 2, 1, 0, 0, 0, 0, 0],
-      [0, 0, 0, 0, 0, 1, 1, 1, 0, 0, 0, 0, 0, 0],
-    ];
+  function startBoot() {
+    const bootScreen = document.getElementById('boot-screen');
+    const progressBar = document.getElementById('boot-progress-bar');
+    if (!bootScreen || !progressBar) { revealDesktop(); return; }
 
-    function renderCursor(data, scale) {
-      const h = data.length, w = data[0].length;
-      const c = document.createElement('canvas');
-      c.width = w * scale; c.height = h * scale;
-      const ctx = c.getContext('2d');
-      for (let y = 0; y < h; y++) {
-        for (let x = 0; x < w; x++) {
-          const v = data[y][x];
-          if (v === 0) continue;
-          ctx.fillStyle = v === 1 ? '#000' : '#fff';
-          ctx.fillRect(x * scale, y * scale, scale, scale);
-        }
-      }
-      return c.toDataURL();
-    }
-
-    const scale = 2;
-    const arrowUrl = renderCursor(arrowData, scale);
-    const handUrl = renderCursor(handData, scale);
-
-    // Apply native arrow cursor globally
-    const style = document.createElement('style');
-    style.textContent = `
-      * { cursor: url('${arrowUrl}') 0 0, auto !important; }
-      a, button, [onclick], .desktop-icon, .menu-item, .menu-dd-item, .mac-close-box, .mac-btn, .paint-tool, .music-btn, .photo-thumb, .paint-color-btn, .mac-resize-handle {
-        cursor: url('${handUrl}') 10 0, pointer !important;
-      }
-    `;
-    document.head.appendChild(style);
-
-    // Remove the old cursor div if present
-    const oldCursor = document.getElementById('cursor-retro');
-    if (oldCursor) oldCursor.remove();
-
-    // Idle timer on mousemove
-    let lastIdleReset = 0;
-    document.addEventListener('mousemove', () => {
-      const now = Date.now();
-      if (now - lastIdleReset > 1000) {
-        resetIdleTimer();
-        lastIdleReset = now;
-      }
-    });
-  }
-
-
-  // ══════════════════════════════════════════════
-  // SSH BOOT SEQUENCE
-  // ══════════════════════════════════════════════
-
-  function startSSHBoot() {
-    const content = document.getElementById('ssh-content');
-    const cursor = document.getElementById('ssh-cursor');
-    let totalDelay = 0.3;
-
-    // Start hacker typing sounds
-    startTypingSounds();
-
-    SSH_LINES.forEach((line) => {
-      totalDelay += line.delay;
-      gsap.delayedCall(totalDelay, () => {
-        const lineEl = document.createElement('div');
-        if (line.color && line.color !== 'green') lineEl.className = `line-${line.color}`;
-        if (line.typed) { typeTextEl(lineEl, line.text, 35); }
-        else { lineEl.textContent = line.text; gsap.from(lineEl, { opacity: 0, x: -3, duration: 0.12 }); }
-        content.appendChild(lineEl);
-        content.appendChild(cursor);
-        content.scrollTop = content.scrollHeight;
-      });
-    });
-
-    gsap.delayedCall(totalDelay + 1, () => startASCIIFormation(content));
-
-    // Hidden skip (The '\' key)
-    function skip(e) {
-      if (e.key === '\\') {
-        e.preventDefault();
-        // Stop all GSAP animations
-        gsap.globalTimeline.clear();
-        gsap.killTweensOf('*');
-        skipToDesktop();
-        document.removeEventListener('keydown', skip);
-      }
-    }
-    document.addEventListener('keydown', skip);
-  }
-
-  function typeTextEl(el, text, speed) {
-    let i = 0;
-    const interval = setInterval(() => {
-      el.textContent = text.substring(0, i + 1);
-      i++;
-      if (i >= text.length) clearInterval(interval);
-    }, speed);
-  }
-
-
-  // ══════════════════════════════════════════════
-  // ASCII ART FORMATION
-  // ══════════════════════════════════════════════
-
-  function startASCIIFormation(sshContent) {
-    stopTypingSounds();
-    if (bootSkipped) return;
-    const sshScreen = document.getElementById('ssh-screen');
-    const stage = document.getElementById('ascii-stage');
-    const allText = sshContent.textContent || '';
-    const chars = allText.split('').filter(c => c.trim().length > 0);
-    const artChars = [];
-    const charW = 8.4, charH = 14;
-    const artW = ASCII_ART[0].length * charW;
-    const artH = ASCII_ART.length * charH;
-    const offsetX = (window.innerWidth - artW) / 2;
-    const offsetY = (window.innerHeight - artH) / 2;
-
-    ASCII_ART.forEach((row, r) => {
-      for (let c = 0; c < row.length; c++) {
-        if (row[c] !== ' ') artChars.push({ char: row[c], x: offsetX + c * charW, y: offsetY + r * charH });
-      }
-    });
-    while (chars.length < artChars.length) chars.push('█');
-
-    const tl = gsap.timeline();
-    tl.to(sshScreen, { opacity: 0, duration: 0.2 })
-      .call(() => {
-        sshScreen.style.display = 'none';
-        stage.style.display = 'flex';
-        gsap.set(stage, { opacity: 1 });
-
-        const spans = [];
-        for (let i = 0; i < artChars.length; i++) {
-          const span = document.createElement('span');
-          span.className = 'ascii-char';
-          span.textContent = chars[i % chars.length];
-          span.style.left = (Math.random() * window.innerWidth) + 'px';
-          span.style.top = (Math.random() * window.innerHeight) + 'px';
-          span.style.opacity = '0';
-          stage.appendChild(span);
-          spans.push(span);
-        }
-
-        playSwoosh();
-        spans.forEach((span, i) => {
-          const target = artChars[i];
-          gsap.to(span, { opacity: 1, duration: 0.2, delay: i * 0.003 });
-          gsap.delayedCall(0.3 + i * 0.003, () => { span.textContent = target.char; });
-          gsap.to(span, { left: target.x + 'px', top: target.y + 'px', duration: 0.8, delay: 0.1 + i * 0.003, ease: 'back.out(1.2)' });
+    // Animate progress bar
+    gsap.to(progressBar, {
+      width: '100%',
+      duration: 2.5,
+      ease: 'power2.inOut',
+      onComplete: () => {
+        playStartupChime();
+        gsap.to(bootScreen, {
+          opacity: 0,
+          duration: 0.5,
+          delay: 0.3,
+          onComplete: () => {
+            bootScreen.style.display = 'none';
+            revealDesktop();
+          }
         });
-
-        gsap.delayedCall(1.5, () => {
-          // B&W glow effect REMOVED per user request
-          // gsap.to('.ascii-char', { textShadow: '0 0 8px #000, 0 0 16px rgba(0,0,0,0.5)', duration: 0.3, stagger: 0.002 });
-
-          gsap.delayedCall(0.8, () => {
-            playStartupChime();
-            spans.forEach((span) => {
-              gsap.to(span, { x: (Math.random() - 0.5) * window.innerWidth * 1.5, y: (Math.random() - 0.5) * window.innerHeight * 1.5, opacity: 0, rotation: Math.random() * 720 - 360, scale: 0, duration: 0.6, ease: 'power3.in' });
-            });
-            gsap.delayedCall(0.4, () => {
-              const flash = document.createElement('div');
-              flash.style.cssText = 'position:fixed;inset:0;background:#000;z-index:99999;pointer-events:none;';
-              document.body.appendChild(flash);
-              gsap.fromTo(flash, { opacity: 0.8 }, { opacity: 0, duration: 0.4, onComplete: () => flash.remove() });
-              stage.style.display = 'none';
-              revealDesktop();
-            });
-          });
-        });
-      });
+      }
+    });
   }
-
-  function skipToDesktop() {
-    stopTypingSounds();
-    document.getElementById('ssh-screen').style.display = 'none';
-    document.getElementById('ascii-stage').style.display = 'none';
-    playStartupChime();
-    revealDesktop();
-  }
-
-
-  // ══════════════════════════════════════════════
-  // DESKTOP REVEAL
-  // ══════════════════════════════════════════════
 
   function playStartupChime() {
     try {
       const ctx = getAudioCtx();
       const notes = [
-        { freq: 523.25, start: 0, dur: 0.4 },    // C5
-        { freq: 659.25, start: 0.08, dur: 0.35 }, // E5
-        { freq: 783.99, start: 0.16, dur: 0.5 },  // G5
-        { freq: 1046.5, start: 0.24, dur: 0.8 },  // C6
+        { freq: 523.25, start: 0, dur: 0.4 },
+        { freq: 659.25, start: 0.08, dur: 0.35 },
+        { freq: 783.99, start: 0.16, dur: 0.5 },
+        { freq: 1046.5, start: 0.24, dur: 0.8 },
       ];
       notes.forEach(n => {
         const osc = ctx.createOscillator();
@@ -370,89 +124,16 @@
     } catch (e) { /* audio not available */ }
   }
 
-  // Soft terminal tick sounds during boot
-  let _typingSoundInterval = null;
-  let _audioUnlocked = false;
-  function startTypingSounds() {
-    try {
-      const ctx = getAudioCtx();
-      // Try to resume on any interaction during boot
-      function unlockAndStart() {
-        ctx.resume().then(() => { _audioUnlocked = true; });
-      }
-      document.addEventListener('click', unlockAndStart, { once: true });
-      document.addEventListener('keydown', unlockAndStart, { once: true });
-      document.addEventListener('touchstart', unlockAndStart, { once: true });
-      // Also try immediately in case already unlocked
-      ctx.resume().then(() => { _audioUnlocked = true; });
 
-      _typingSoundInterval = setInterval(() => {
-        if (!_audioUnlocked || ctx.state === 'suspended') return;
-        const osc = ctx.createOscillator();
-        const gain = ctx.createGain();
-        osc.type = 'square';
-        osc.frequency.value = 800 + Math.random() * 400;
-        gain.gain.setValueAtTime(0.015, ctx.currentTime);
-        gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + 0.02);
-        osc.connect(gain);
-        gain.connect(ctx.destination);
-        osc.start();
-        osc.stop(ctx.currentTime + 0.025);
-      }, 60 + Math.random() * 40);
-    } catch (e) { /* audio not available */ }
-  }
-
-  function playSwoosh() {
-    try {
-      const ctx = getAudioCtx();
-      if (ctx.state === 'suspended') return;
-      // Low frequency sweep upward
-      const osc = ctx.createOscillator();
-      const gain = ctx.createGain();
-      osc.type = 'sine';
-      osc.frequency.setValueAtTime(80, ctx.currentTime);
-      osc.frequency.exponentialRampToValueAtTime(300, ctx.currentTime + 0.6);
-      osc.frequency.exponentialRampToValueAtTime(120, ctx.currentTime + 1.0);
-      gain.gain.setValueAtTime(0, ctx.currentTime);
-      gain.gain.linearRampToValueAtTime(0.06, ctx.currentTime + 0.15);
-      gain.gain.linearRampToValueAtTime(0.04, ctx.currentTime + 0.5);
-      gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + 1.0);
-      osc.connect(gain);
-      gain.connect(ctx.destination);
-      osc.start();
-      osc.stop(ctx.currentTime + 1.0);
-      // Add a breathy noise layer
-      const noise = ctx.createBufferSource();
-      const buf = ctx.createBuffer(1, ctx.sampleRate * 1, ctx.sampleRate);
-      const data = buf.getChannelData(0);
-      for (let i = 0; i < data.length; i++) data[i] = (Math.random() * 2 - 1);
-      noise.buffer = buf;
-      const filter = ctx.createBiquadFilter();
-      filter.type = 'bandpass';
-      filter.frequency.setValueAtTime(200, ctx.currentTime);
-      filter.frequency.exponentialRampToValueAtTime(800, ctx.currentTime + 0.6);
-      filter.Q.value = 1;
-      const nGain = ctx.createGain();
-      nGain.gain.setValueAtTime(0, ctx.currentTime);
-      nGain.gain.linearRampToValueAtTime(0.03, ctx.currentTime + 0.1);
-      nGain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + 0.8);
-      noise.connect(filter);
-      filter.connect(nGain);
-      nGain.connect(ctx.destination);
-      noise.start();
-      noise.stop(ctx.currentTime + 1.0);
-    } catch (e) { /* audio not available */ }
-  }
-
-  function stopTypingSounds() {
-    if (_typingSoundInterval) { clearInterval(_typingSoundInterval); _typingSoundInterval = null; }
-  }
+  // ══════════════════════════════════════════════
+  // DESKTOP REVEAL
+  // ══════════════════════════════════════════════
 
   function revealDesktop() {
     const tl = gsap.timeline();
-    tl.to('#desktop', { opacity: 1, duration: 0.5 })
-      .from('#menubar', { y: -24, opacity: 0, duration: 0.3, ease: 'back.out(1.5)' }, '-=0.3')
-      .from('.desktop-icon', { x: 60, opacity: 0, duration: 0.4, stagger: { each: 0.04, from: 'start' }, ease: 'back.out(1.5)' }, '-=0.2')
+    tl.to('#desktop', { opacity: 1, duration: 0.6 })
+      .from('#menubar', { y: -28, opacity: 0, duration: 0.4, ease: 'power2.out' }, '-=0.3')
+      .from('#dock-container', { y: 80, opacity: 0, duration: 0.5, ease: 'back.out(1.4)' }, '-=0.2')
       .call(initDesktop);
   }
 
@@ -461,24 +142,23 @@
   // DESKTOP INIT
   // ══════════════════════════════════════════════
 
+  let desktopInitialized = false;
+
   function initDesktop() {
     if (desktopInitialized) return;
     desktopInitialized = true;
 
     startClock();
-    initMatrixRain();
-    initNoiseGrain();
-    initAboutWindow();
-    initMonitorPanel();
-    initTerminal();
-    initDesktopIcons();
-    initProjectViewer();
-
-    initMenuBar();
+    initDock();
     initWindowManagement();
+    initMenuBar();
+    initTerminal();
+    initMonitorPanel();
     initMusicPlayer();
     initPhotosGrid();
     initPaintApp();
+    initFinderWindow();
+    initProjectViewer();
     initEasterEggs();
     initIdleScreensaver();
   }
@@ -494,8 +174,9 @@
     function tick() {
       const d = new Date();
       const day = d.toLocaleDateString('en-US', { weekday: 'short' });
+      const date = d.toLocaleDateString('en-US', { month: 'short', day: 'numeric' });
       const time = d.toLocaleTimeString([], { hour: 'numeric', minute: '2-digit' });
-      el.textContent = `${day} ${time}`;
+      el.textContent = `${day} ${date} ${time}`;
     }
     tick();
     setInterval(tick, 10000);
@@ -503,540 +184,146 @@
 
 
   // ══════════════════════════════════════════════
-  // ABOUT WINDOW
+  // DOCK
   // ══════════════════════════════════════════════
 
-  function initAboutWindow() {
-    const el = document.getElementById('about-ascii');
-    if (!el) return;
-    el.textContent = ASCII_ART.join('\n');
-  }
+  function initDock() {
+    const dock = document.getElementById('dock');
+    if (!dock) return;
 
+    const items = dock.querySelectorAll('.dock-item');
 
-  // ══════════════════════════════════════════════
-  // SYSTEM MONITOR
-  // ══════════════════════════════════════════════
-
-  function initMonitorPanel() {
-    const metrics = [
-      { id: 'cpu', target: 70 + Math.random() * 25 },
-      { id: 'mem', target: 50 + Math.random() * 30 },
-      { id: 'net', target: 20 + Math.random() * 40 },
-      { id: 'dsk', target: 40 + Math.random() * 35 },
-    ];
-
-    // Store for later activation
-    window._monitorMetrics = metrics;
-    window._monitorStarted = false;
-  }
-
-  function startMonitorAnimations() {
-    if (window._monitorStarted) return;
-    window._monitorStarted = true;
-    const metrics = window._monitorMetrics;
-    if (!metrics) return;
-
-    metrics.forEach((m, i) => {
-      const bar = document.getElementById(`mon-${m.id}`);
-      const val = document.getElementById(`mon-${m.id}-val`);
-      if (!bar || !val) return;
-      gsap.to({ v: 0 }, {
-        v: m.target, duration: 1.5, delay: 0.2 + i * 0.15, ease: 'power2.out',
-        onUpdate: function () {
-          const v = this.targets()[0].v;
-          bar.style.width = v + '%';
-          val.textContent = Math.round(v) + '%';
+    // Click handler
+    items.forEach(item => {
+      item.addEventListener('click', () => {
+        const appId = item.dataset.app;
+        const winId = DOCK_WINDOW_MAP[appId];
+        if (winId) {
+          const win = document.getElementById(winId);
+          if (win) {
+            bringWindowToFront(win);
+            // Bounce animation
+            item.classList.add('bouncing');
+            setTimeout(() => item.classList.remove('bouncing'), 700);
+            // Mark active
+            item.classList.add('active');
+            // Start monitor if needed
+            if (winId === 'win-monitor') startMonitorAnimations();
+          }
         }
       });
     });
 
-    gsap.delayedCall(2.5, () => {
-      metrics.forEach(m => {
-        const bar = document.getElementById(`mon-${m.id}`);
-        const val = document.getElementById(`mon-${m.id}-val`);
-        if (!bar || !val) return;
-        gsap.to({ v: m.target }, {
-          v: m.target + (Math.random() - 0.5) * 10, duration: 3 + Math.random() * 2, repeat: -1, yoyo: true, ease: 'sine.inOut',
-          onUpdate: function () {
-            const v = this.targets()[0].v;
-            bar.style.width = Math.max(0, Math.min(100, v)) + '%';
-            val.textContent = Math.round(v) + '%';
+    // Magnification on mousemove (desktop only)
+    if (!isTouchDevice) {
+      dock.addEventListener('mousemove', (e) => {
+        const dockRect = dock.getBoundingClientRect();
+        items.forEach(item => {
+          if (item.classList.contains('dock-separator')) return;
+          const itemRect = item.getBoundingClientRect();
+          const itemCenterX = itemRect.left + itemRect.width / 2;
+          const distance = Math.abs(e.clientX - itemCenterX);
+          const maxDist = 120;
+          const minScale = 1;
+          const maxScale = 1.5;
+
+          if (distance < maxDist) {
+            const ratio = 1 - (distance / maxDist);
+            const scale = minScale + (maxScale - minScale) * Math.pow(ratio, 2);
+            item.style.transform = `scale(${scale})`;
+          } else {
+            item.style.transform = 'scale(1)';
           }
         });
       });
-    });
+
+      dock.addEventListener('mouseleave', () => {
+        items.forEach(item => {
+          item.style.transform = 'scale(1)';
+        });
+      });
+    }
   }
 
-
-  // ══════════════════════════════════════════════
-  // DESKTOP ICONS
-  // ══════════════════════════════════════════════
-
-  function initDesktopIcons() {
-    let selectedIcon = null;
-    let lastClickTime = 0;
-    let lastClickTarget = null;
-
-    document.querySelectorAll('.desktop-icon').forEach(icon => {
-      const projectId = icon.dataset.project;
-
-      icon.addEventListener('click', (e) => {
-        // Select
-        if (selectedIcon) selectedIcon.classList.remove('selected');
-        icon.classList.add('selected');
-        selectedIcon = icon;
-
-        if (isTouchDevice) {
-          // Single tap opens on mobile
-          handleIconDoubleClick(projectId, icon);
+  // Update dock indicators based on open windows
+  function updateDockIndicators() {
+    document.querySelectorAll('.dock-item').forEach(item => {
+      const appId = item.dataset.app;
+      const winId = DOCK_WINDOW_MAP[appId];
+      if (winId) {
+        const win = document.getElementById(winId);
+        if (win && win.classList.contains('visible')) {
+          item.classList.add('active');
         } else {
-          // Double-click detection on desktop
-          const now = Date.now();
-          if (lastClickTarget === icon && now - lastClickTime < 400) {
-            handleIconDoubleClick(projectId, icon);
-          }
-          lastClickTime = now;
-          lastClickTarget = icon;
-        }
-      });
-    });
-
-    // Click desktop to deselect
-    document.getElementById('desktop').addEventListener('click', (e) => {
-      if (!e.target.closest('.desktop-icon') && !e.target.closest('.mac-window') && !e.target.closest('#menubar') && !e.target.closest('.menu-dropdown')) {
-        if (selectedIcon) { selectedIcon.classList.remove('selected'); selectedIcon = null; }
-      }
-    });
-
-    // Initialize dragging
-    initIconDragging();
-
-    // Trash Easter Egg
-    const trash = document.getElementById('trash-icon');
-    if (trash) {
-      function trashEasterEgg() {
-        gsap.to(trash, { scale: 1.4, duration: 0.1, yoyo: true, repeat: 3, ease: 'elastic.out(1, 0.3)' });
-        gsap.to(trash, { rotation: 10, duration: 0.05, yoyo: true, repeat: 5, ease: 'none' });
-      }
-      trash.addEventListener('dblclick', (e) => {
-        e.stopPropagation();
-        trashEasterEgg();
-
-        // Spawn flies
-        for (let i = 0; i < 5; i++) {
-          const fly = document.createElement('div');
-          fly.textContent = '.';
-          fly.style.position = 'absolute';
-          fly.style.color = '#000';
-          fly.style.fontSize = '12px';
-          fly.style.fontWeight = 'bold';
-          fly.style.left = (trash.offsetLeft + 20) + 'px';
-          fly.style.top = (trash.offsetTop + 10) + 'px';
-          fly.style.pointerEvents = 'none';
-          document.getElementById('desktop').appendChild(fly);
-
-          gsap.to(fly, {
-            x: (Math.random() - 0.5) * 100,
-            y: -Math.random() * 80,
-            opacity: 0,
-            duration: 1 + Math.random(),
-            ease: 'power1.out',
-            onComplete: () => fly.remove()
-          });
-        }
-      });
-
-      // Double-tap for mobile
-      let lastTrashTap = 0;
-      trash.addEventListener('touchend', (e) => {
-        const now = Date.now();
-        if (now - lastTrashTap < 400) { trashEasterEgg(); }
-        lastTrashTap = now;
-      });
-    }
-
-    // Initialize Context Menu
-    initContextMenu();
-  }
-
-  // Global Trash Storage
-  const TRASHED_ITEMS = [];
-
-  function updateTrashWindow() {
-    const trashWin = document.getElementById('win-trash');
-    const content = trashWin.querySelector('.trash-content');
-    if (!content) return;
-
-    content.innerHTML = '';
-
-    if (TRASHED_ITEMS.length === 0) {
-      const emptyMsg = document.createElement('div');
-      emptyMsg.className = 'trash-empty';
-      emptyMsg.textContent = 'Trash is empty';
-      content.appendChild(emptyMsg);
-    } else {
-      // Grid style for trash content
-      content.style.display = 'flex';
-      content.style.flexWrap = 'wrap';
-      content.style.gap = '8px';
-      content.style.alignContent = 'flex-start';
-      content.style.padding = '8px';
-
-      TRASHED_ITEMS.forEach((item, index) => {
-        // Clone the icon for the trash window view
-        const file = document.createElement('div');
-        file.className = 'desktop-icon'; // Reuse style
-        file.style.position = 'relative'; // In flow
-        file.style.left = 'auto';
-        file.style.top = 'auto';
-
-        // Icon visual
-        const img = document.createElement('div');
-        img.className = 'icon-img';
-        img.innerHTML = item.querySelector('.icon-img').innerHTML;
-
-        // Label
-        const label = document.createElement('span');
-        label.className = 'icon-label';
-        label.textContent = item.querySelector('.icon-label').textContent;
-
-        file.appendChild(img);
-        file.appendChild(label);
-
-        // Recover action (double-click or double-tap)
-        file.addEventListener('dblclick', () => { restoreFromTrash(index); });
-        let lastFileTap = 0;
-        file.addEventListener('touchend', () => {
-          const now = Date.now();
-          if (now - lastFileTap < 400) { restoreFromTrash(index); }
-          lastFileTap = now;
-        });
-
-        // Context menu for restore (right click)
-        file.addEventListener('contextmenu', (e) => {
-          e.preventDefault();
-          e.stopPropagation();
-          restoreFromTrash(index);
-        });
-
-        content.appendChild(file);
-      });
-    }
-  }
-
-  function restoreFromTrash(index) {
-    const item = TRASHED_ITEMS[index];
-    TRASHED_ITEMS.splice(index, 1);
-
-    // Animate back? or just appear
-    item.style.display = 'flex';
-    gsap.to(item, { opacity: 1, scale: 1, rotation: 0, duration: 0.3, clearProps: 'transform' });
-
-    updateTrashWindow();
-
-    // Visual feedback
-    showNotification('Item put back');
-  }
-
-  function initContextMenu() {
-    const ctxMenu = document.getElementById('context-menu');
-    const ctxTrash = document.getElementById('ctx-trash');
-    const trashIcon = document.getElementById('trash-icon');
-    let targetIcon = null;
-
-    if (!ctxMenu) return;
-
-    // Listen for touch-based context menu target setting
-    ctxMenu.addEventListener('set-target', (e) => {
-      targetIcon = e.detail.icon;
-      ctxTrash.classList.remove('disabled');
-    });
-
-    document.addEventListener('contextmenu', (e) => {
-      e.preventDefault();
-
-      const icon = e.target.closest('.desktop-icon');
-
-      // If clicking Trash or non-icons, show default or simple menu?
-      if (icon) {
-        const pid = icon.dataset.project;
-        if (pid === 'trash') {
-          // Right clicked trash - open it?
-          const trashWin = document.getElementById('win-trash');
-          if (trashWin) bringWindowToFront(trashWin);
-          ctxMenu.classList.remove('open');
-          return;
-        }
-
-        targetIcon = icon;
-        ctxTrash.classList.remove('disabled');
-
-        // Show menu
-        ctxMenu.style.left = e.clientX + 'px';
-        ctxMenu.style.top = e.clientY + 'px';
-        ctxMenu.classList.add('open');
-      } else {
-        // Desktop right click
-        ctxMenu.classList.remove('open');
-        targetIcon = null;
-      }
-    });
-
-    // Close on click elsewhere (with delay to prevent immediate close on touch)
-    let ctxMenuOpenTime = 0;
-    const origAddOpen = ctxMenu.classList.add.bind(ctxMenu.classList);
-    new MutationObserver(() => {
-      if (ctxMenu.classList.contains('open')) ctxMenuOpenTime = Date.now();
-    }).observe(ctxMenu, { attributes: true, attributeFilter: ['class'] });
-
-    document.addEventListener('click', (e) => {
-      if (Date.now() - ctxMenuOpenTime < 300) return; // prevent immediate close on touch
-      if (!ctxMenu.contains(e.target)) {
-        ctxMenu.classList.remove('open');
-      }
-    });
-
-    // Handle "Move to Trash"
-    if (ctxTrash) {
-      ctxTrash.addEventListener('click', () => {
-        if (!targetIcon || !trashIcon) return;
-
-        ctxMenu.classList.remove('open');
-        const icon = targetIcon;
-        targetIcon = null; // Clear ref
-
-        // Animate to trash
-        const rect = icon.getBoundingClientRect();
-        const trashRect = trashIcon.getBoundingClientRect();
-
-        // Calculate center-to-center delta
-        const dx = (trashRect.left + trashRect.width / 2) - (rect.left + rect.width / 2);
-        const dy = (trashRect.top + trashRect.height / 2) - (rect.top + rect.height / 2);
-
-        gsap.to(icon, {
-          x: dx,
-          y: dy,
-          scale: 0.1,
-          opacity: 0,
-          rotation: 720,
-          duration: 0.6,
-          ease: 'power3.in',
-          onComplete: () => {
-            icon.style.display = 'none';
-
-            // Add to trash list
-            TRASHED_ITEMS.push(icon);
-            updateTrashWindow();
-
-            // Trash gulp animation
-            gsap.to(trashIcon, { scale: 1.2, duration: 0.1, yoyo: true, repeat: 1 });
-          }
-        });
-      });
-    }
-  }
-
-  function initIconDragging() {
-    let draggedIcon = null;
-    let startX = 0, startY = 0;
-    let offsetX = 0, offsetY = 0;
-    let isDragging = false;
-    const DRAG_THRESHOLD = 5;
-
-    document.querySelectorAll('.desktop-icon').forEach(icon => {
-      icon.addEventListener('mousedown', (e) => {
-        e.stopPropagation();
-        if (e.button !== 0) return;
-        draggedIcon = icon;
-        startX = e.clientX;
-        startY = e.clientY;
-        isDragging = false;
-        const rect = icon.getBoundingClientRect();
-        offsetX = e.clientX - rect.left;
-        offsetY = e.clientY - rect.top;
-      });
-
-      // Touch: drag + long-press context menu
-      let longPressTimer = null;
-      icon.addEventListener('touchstart', (e) => {
-        const touch = e.touches[0];
-        draggedIcon = icon;
-        startX = touch.clientX;
-        startY = touch.clientY;
-        isDragging = false;
-        const rect = icon.getBoundingClientRect();
-        offsetX = touch.clientX - rect.left;
-        offsetY = touch.clientY - rect.top;
-
-        // Long press for context menu
-        longPressTimer = setTimeout(() => {
-          if (!isDragging) {
-            const ctxMenu = document.getElementById('context-menu');
-            if (ctxMenu && icon.dataset.project !== 'trash') {
-              ctxMenu.style.left = touch.clientX + 'px';
-              ctxMenu.style.top = touch.clientY + 'px';
-              ctxMenu.classList.add('open');
-              // Set the closure targetIcon via a custom event
-              ctxMenu.dispatchEvent(new CustomEvent('set-target', { detail: { icon } }));
-            }
-            draggedIcon = null;
-          }
-        }, 600);
-      }, { passive: true });
-
-      icon.addEventListener('touchmove', () => {
-        if (longPressTimer) { clearTimeout(longPressTimer); longPressTimer = null; }
-      }, { passive: true });
-
-      icon.addEventListener('touchend', () => {
-        if (longPressTimer) { clearTimeout(longPressTimer); longPressTimer = null; }
-      });
-    });
-
-    document.addEventListener('mousemove', (e) => {
-      if (!draggedIcon) return;
-
-      if (!isDragging) {
-        // Check threshold
-        const dx = Math.abs(e.clientX - startX);
-        const dy = Math.abs(e.clientY - startY);
-        if (dx > DRAG_THRESHOLD || dy > DRAG_THRESHOLD) {
-          isDragging = true;
-
-          // Reparent to desktop so it escapes overflow containers
-          const rect = draggedIcon.getBoundingClientRect();
-          const desktop = document.getElementById('desktop');
-          if (draggedIcon.parentElement !== desktop) {
-            desktop.appendChild(draggedIcon);
-          }
-          draggedIcon.style.left = rect.left + 'px';
-          draggedIcon.style.top = rect.top + 'px';
-          draggedIcon.style.position = 'absolute';
-          draggedIcon.style.margin = '0';
-          draggedIcon.style.zIndex = 200;
+          item.classList.remove('active');
         }
       }
-
-      if (isDragging) {
-        const x = e.clientX - offsetX;
-        const y = e.clientY - offsetY;
-        draggedIcon.style.left = x + 'px';
-        draggedIcon.style.top = y + 'px';
-      }
     });
-
-    document.addEventListener('mouseup', () => {
-      if (draggedIcon) {
-        draggedIcon.style.zIndex = '';
-        draggedIcon = null;
-        isDragging = false;
-      }
-    });
-
-    // Touch: drag move + end
-    document.addEventListener('touchmove', (e) => {
-      if (!draggedIcon) return;
-      const touch = e.touches[0];
-      if (!isDragging) {
-        const dx = Math.abs(touch.clientX - startX);
-        const dy = Math.abs(touch.clientY - startY);
-        if (dx > DRAG_THRESHOLD || dy > DRAG_THRESHOLD) {
-          isDragging = true;
-          const rect = draggedIcon.getBoundingClientRect();
-          // Reparent to desktop so it escapes overflow containers
-          const desktop = document.getElementById('desktop');
-          if (draggedIcon.parentElement !== desktop) {
-            desktop.appendChild(draggedIcon);
-          }
-          draggedIcon.style.left = rect.left + 'px';
-          draggedIcon.style.top = rect.top + 'px';
-          draggedIcon.style.position = 'absolute';
-          draggedIcon.style.margin = '0';
-          draggedIcon.style.zIndex = 200;
-        }
-      }
-      if (isDragging) {
-        e.preventDefault();
-        draggedIcon.style.left = (touch.clientX - offsetX) + 'px';
-        draggedIcon.style.top = (touch.clientY - offsetY) + 'px';
-      }
-    }, { passive: false });
-
-    document.addEventListener('touchend', () => {
-      if (draggedIcon) {
-        draggedIcon.style.zIndex = '';
-        draggedIcon = null;
-        isDragging = false;
-      }
-    });
-  }
-
-  function handleIconDoubleClick(projectId, icon) {
-    const project = PROJECTS[projectId];
-
-    // Check if it maps to a window
-    const winId = ICON_WINDOW_MAP[projectId];
-    if (winId) {
-      const win = document.getElementById(winId);
-      if (win) {
-        bringWindowToFront(win);
-        // Start monitor animations when first opened
-        if (winId === 'win-monitor') startMonitorAnimations();
-        return;
-      }
-    }
-
-    // Check if it's a game project
-    if (project) {
-      if (project.locked) {
-        gsap.to(icon, { x: 3, duration: 0.04, repeat: 5, yoyo: true, ease: 'none', onComplete: () => gsap.set(icon, { x: 0 }) });
-        showNotification('Access Denied — Classified');
-        return;
-      }
-      gsap.to(icon, { scale: 0.9, duration: 0.1, yoyo: true, repeat: 1 });
-      if (project.url) {
-        if (project.newTab) {
-          window.open(project.url, '_blank');
-        } else {
-          openProjectViewer(project.name, project.url, project.viewerWidth, project.viewerHeight);
-        }
-      }
-      return;
-    }
-
-    // Empty folders
-    if (projectId === 'game-4' || projectId === 'game-5') {
-      gsap.to(icon, { x: 3, duration: 0.04, repeat: 3, yoyo: true, ease: 'none', onComplete: () => gsap.set(icon, { x: 0 }) });
-      showNotification('Coming soon...');
-    }
   }
 
 
   // ══════════════════════════════════════════════
-  // WINDOW MANAGEMENT (drag, z-order, close)
+  // WINDOW MANAGEMENT
   // ══════════════════════════════════════════════
 
   let topZ = 200;
 
   function initWindowManagement() {
-    document.querySelectorAll('.mac-window').forEach(win => {
-      // Click/tap to bring to front
+    document.querySelectorAll('.window').forEach(win => {
+      // Click to bring to front
       win.addEventListener('mousedown', () => bringWindowToFront(win));
       win.addEventListener('touchstart', () => bringWindowToFront(win), { passive: true });
 
-      // Close box
-      const closeBox = win.querySelector('.mac-close-box');
-      if (closeBox) {
-        closeBox.addEventListener('click', (e) => {
+      // Traffic light buttons
+      win.querySelectorAll('.window-btn').forEach(btn => {
+        btn.addEventListener('click', (e) => {
           e.stopPropagation();
-          gsap.to(win, {
-            scale: 0.9, opacity: 0, duration: 0.2, ease: 'power2.in', onComplete: () => {
-              win.style.display = 'none';
-              gsap.set(win, { scale: 1, opacity: 1 });
+          const action = btn.dataset.action;
+
+          if (action === 'close') {
+            gsap.to(win, {
+              scale: 0.95, opacity: 0, duration: 0.2, ease: 'power2.in',
+              onComplete: () => {
+                win.classList.remove('visible');
+                gsap.set(win, { scale: 1, opacity: 1 });
+                updateDockIndicators();
+              }
+            });
+          } else if (action === 'minimize') {
+            gsap.to(win, {
+              scale: 0.5, opacity: 0, y: window.innerHeight, duration: 0.35, ease: 'power3.in',
+              onComplete: () => {
+                win.classList.remove('visible');
+                gsap.set(win, { scale: 1, opacity: 1, y: 0 });
+                updateDockIndicators();
+              }
+            });
+          } else if (action === 'maximize') {
+            const menuH = document.getElementById('menubar').offsetHeight;
+            const dockH = 80;
+            if (win.dataset.maximized === 'true') {
+              // Restore
+              win.style.left = win.dataset.origLeft;
+              win.style.top = win.dataset.origTop;
+              win.style.width = win.dataset.origWidth;
+              win.style.height = win.dataset.origHeight;
+              win.dataset.maximized = 'false';
+            } else {
+              // Save original
+              win.dataset.origLeft = win.style.left;
+              win.dataset.origTop = win.style.top;
+              win.dataset.origWidth = win.style.width;
+              win.dataset.origHeight = win.style.height;
+              // Maximize
+              win.style.left = '0px';
+              win.style.top = menuH + 'px';
+              win.style.width = '100vw';
+              win.style.height = `calc(100vh - ${menuH + dockH}px)`;
+              win.dataset.maximized = 'true';
             }
-          });
+          }
         });
-      }
+      });
 
       // Drag via titlebar
       const titlebar = win.querySelector('[data-draggable]');
@@ -1045,7 +332,7 @@
         let startX, startY, origLeft, origTop;
 
         titlebar.addEventListener('mousedown', (e) => {
-          if (e.target.closest('.mac-close-box')) return;
+          if (e.target.closest('.window-btn') || e.target.closest('.window-controls')) return;
           isDragging = true;
           startX = e.clientX;
           startY = e.clientY;
@@ -1059,13 +346,17 @@
           if (!isDragging) return;
           win.style.left = (origLeft + e.clientX - startX) + 'px';
           win.style.top = (origTop + e.clientY - startY) + 'px';
+          // Un-maximize on drag
+          if (win.dataset.maximized === 'true') {
+            win.dataset.maximized = 'false';
+          }
         });
 
         document.addEventListener('mouseup', () => { isDragging = false; });
 
-        // Touch: titlebar drag
+        // Touch drag
         titlebar.addEventListener('touchstart', (e) => {
-          if (e.target.closest('.mac-close-box')) return;
+          if (e.target.closest('.window-btn') || e.target.closest('.window-controls')) return;
           isDragging = true;
           const touch = e.touches[0];
           startX = touch.clientX;
@@ -1090,13 +381,14 @@
 
   function bringWindowToFront(win) {
     if (!win) return;
-    if (win.style.display === 'none') {
-      win.style.display = 'flex';
-      gsap.from(win, { scale: 0.9, opacity: 0, duration: 0.2, ease: 'back.out(1.5)' });
+    if (!win.classList.contains('visible')) {
+      win.classList.add('visible');
+      gsap.from(win, { scale: 0.92, opacity: 0, duration: 0.25, ease: 'power2.out' });
     }
     topZ++;
     win.style.zIndex = topZ;
-    document.querySelectorAll('.mac-window').forEach(w => w.classList.toggle('inactive', w !== win));
+    document.querySelectorAll('.window').forEach(w => w.classList.toggle('inactive', w !== win));
+    updateDockIndicators();
   }
   window.bringWindowToFront = bringWindowToFront;
 
@@ -1115,10 +407,7 @@
 
       item.addEventListener('click', (e) => {
         e.stopPropagation();
-        if (openMenu === dropdown) {
-          closeAllMenus();
-          return;
-        }
+        if (openMenu === dropdown) { closeAllMenus(); return; }
         closeAllMenus();
         const rect = item.getBoundingClientRect();
         dropdown.style.left = rect.left + 'px';
@@ -1163,13 +452,8 @@
   function handleMenuAction(action) {
     switch (action) {
       case 'about':
+      case 'about-system':
         bringWindowToFront(document.getElementById('win-about'));
-        break;
-      case 'open-whatyouforgot':
-        openProjectViewer('What You Forgot', 'games/what-you-forgot/index.html');
-        break;
-      case 'open-onepixel':
-        openProjectViewer('One Pixel', 'games/one-pixel/index.html');
         break;
       case 'toggle-terminal':
         bringWindowToFront(document.getElementById('win-terminal'));
@@ -1184,35 +468,99 @@
       case 'window-bomb':
         windowBomb();
         break;
-      case 'crt-toggle':
-        document.body.classList.toggle('crt-enabled');
-        break;
-      case 'matrix-boost': {
-        const mc = window._matrixCanvas;
-        if (mc) { gsap.to(mc, { opacity: 0.4, duration: 0.5 }); setTimeout(() => gsap.to(mc, { opacity: 0.06, duration: 1 }), 5000); }
-        break;
-      }
       case 'restart':
-        gsap.to('#desktop', {
-          opacity: 0, duration: 0.5, onComplete: () => {
-            location.reload();
-          }
-        });
+        gsap.to('#desktop', { opacity: 0, duration: 0.5, onComplete: () => location.reload() });
         break;
       case 'show-help':
-        showNotification('Double-click folders to open projects. Use the Terminal for commands.');
+        showNotification('Click dock icons to open apps. Use the Terminal for commands.');
         break;
       case 'terminal-help':
         bringWindowToFront(document.getElementById('win-terminal'));
         const output = document.getElementById('terminal-output');
-        if (output) appendOutput(output, 'Commands: help, projects, open <name>, about, clear, sudo, party, bomb, matrix');
+        if (output) appendOutput(output, 'Commands: help, projects, open <name>, about, clear, sudo, party, bomb');
         break;
     }
   }
 
 
   // ══════════════════════════════════════════════
-  // PROJECT VIEWER (iframe overlay)
+  // FINDER / PROJECTS WINDOW
+  // ══════════════════════════════════════════════
+
+  function initFinderWindow() {
+    const container = document.getElementById('finder-content');
+    if (!container) return;
+
+    // Group projects
+    const games = [];
+    const tools = [];
+
+    Object.entries(PROJECTS).forEach(([id, p]) => {
+      if (p.newTab) {
+        tools.push({ id, ...p });
+      } else {
+        games.push({ id, ...p });
+      }
+    });
+
+    function createGrid(items, title) {
+      const section = document.createElement('div');
+      const heading = document.createElement('div');
+      heading.className = 'finder-section-title';
+      heading.textContent = title;
+      section.appendChild(heading);
+
+      const grid = document.createElement('div');
+      grid.className = 'finder-grid';
+
+      items.forEach(item => {
+        const el = document.createElement('div');
+        el.className = 'finder-item' + (item.locked ? ' locked' : '');
+        el.innerHTML = `
+          <div class="finder-item-icon" style="background:${item.color || '#6b7280'}">${item.icon || '📁'}</div>
+          <div class="finder-item-label">${item.name}</div>
+        `;
+        el.addEventListener('click', () => {
+          // Select
+          container.querySelectorAll('.finder-item').forEach(i => i.classList.remove('selected'));
+          el.classList.add('selected');
+        });
+
+        el.addEventListener('dblclick', () => handleProjectOpen(item));
+
+        // Touch: single tap opens on mobile
+        if (isTouchDevice) {
+          el.addEventListener('click', () => handleProjectOpen(item));
+        }
+
+        grid.appendChild(el);
+      });
+
+      section.appendChild(grid);
+      return section;
+    }
+
+    container.appendChild(createGrid(games, 'Games & Projects'));
+    container.appendChild(createGrid(tools, 'Tools & Links'));
+  }
+
+  function handleProjectOpen(project) {
+    if (project.locked) {
+      showNotification('Access Denied — Classified');
+      return;
+    }
+    if (project.url) {
+      if (project.newTab) {
+        window.open(project.url, '_blank');
+      } else {
+        openProjectViewer(project.name, project.url, project.viewerWidth, project.viewerHeight);
+      }
+    }
+  }
+
+
+  // ══════════════════════════════════════════════
+  // PROJECT VIEWER
   // ══════════════════════════════════════════════
 
   function initProjectViewer() {
@@ -1226,7 +574,6 @@
       }
     });
 
-    // Listen for back-button messages from iframes
     window.addEventListener('message', (e) => {
       if (e.data === 'close-viewer') closeProjectViewer();
     });
@@ -1236,33 +583,34 @@
     const viewer = document.getElementById('project-viewer');
     const titleEl = document.getElementById('viewer-title');
     const iframe = document.getElementById('viewer-iframe');
-    const overlay = viewer.querySelector('.mac-window-overlay');
+    const chrome = viewer.querySelector('.viewer-chrome');
 
-    overlay.style.width = width || '90vw';
-    overlay.style.height = height || '85vh';
+    chrome.style.width = width || '90vw';
+    chrome.style.height = height || '85vh';
 
     titleEl.textContent = title;
     iframe.src = url;
     viewer.classList.remove('hidden');
-    gsap.from('.mac-window-overlay', { scale: 0.85, opacity: 0, duration: 0.3, ease: 'back.out(1.5)' });
+    gsap.from('.viewer-chrome', { scale: 0.9, opacity: 0, duration: 0.3, ease: 'power2.out' });
   }
+  window.openProjectViewer = openProjectViewer;
 
   function closeProjectViewer() {
     const viewer = document.getElementById('project-viewer');
     const iframe = document.getElementById('viewer-iframe');
-    gsap.to('.mac-window-overlay', {
-      scale: 0.85, opacity: 0, duration: 0.2, ease: 'power2.in',
+    gsap.to('.viewer-chrome', {
+      scale: 0.9, opacity: 0, duration: 0.2, ease: 'power2.in',
       onComplete: () => {
         viewer.classList.add('hidden');
         iframe.src = '';
-        gsap.set('.mac-window-overlay', { scale: 1, opacity: 1 });
+        gsap.set('.viewer-chrome', { scale: 1, opacity: 1 });
       }
     });
   }
 
 
   // ══════════════════════════════════════════════
-  // COMMAND TERMINAL
+  // TERMINAL
   // ══════════════════════════════════════════════
 
   function initTerminal() {
@@ -1278,11 +626,11 @@
       }
     });
 
-    const panel = input.closest('.mac-window');
+    const panel = input.closest('.window');
     if (panel) {
-      panel.querySelector('.mac-body').addEventListener('click', () => input.focus());
+      panel.querySelector('.window-body').addEventListener('click', () => input.focus());
     }
-    appendOutput(output, 'Type "help" for available commands.');
+    appendOutput(output, 'Welcome to David\'s Playground. Type "help" for commands.');
   }
 
   function appendOutput(container, text, className) {
@@ -1295,55 +643,48 @@
   }
 
   function processCommand(cmd, output) {
-    appendOutput(output, '> ' + cmd, 'term-cmd');
+    appendOutput(output, '~ % ' + cmd, 'term-cmd');
 
     switch (cmd) {
       case 'help':
-        appendOutput(output, 'Commands: help, projects, open <name>, about, clear, sudo, party, bomb, matrix');
+        appendOutput(output, 'Commands: help, projects, open <name>, about, clear, sudo, party, bomb');
         break;
       case 'projects':
         Object.entries(PROJECTS).forEach(([id, p]) => {
-          appendOutput(output, `  ${p.name} — ${p.locked ? '[LOCKED]' : '[ACTIVE]'}`);
+          appendOutput(output, `  ${p.icon || '📁'} ${p.name} — ${p.locked ? '[LOCKED]' : '[ACTIVE]'}`);
         });
         break;
       case 'about':
         bringWindowToFront(document.getElementById('win-about'));
-        appendOutput(output, 'Opening About window...');
+        appendOutput(output, 'Opening About...');
         break;
       case 'clear':
         output.innerHTML = '';
         break;
       case 'sudo': case 'sudo su': case 'sudo rm -rf /': {
-        appendOutput(output, 'ACCESS DENIED', 'term-error');
-        const redFlash = document.createElement('div');
-        redFlash.style.cssText = 'position:fixed;inset:0;background:rgba(0,0,0,0.5);z-index:99998;pointer-events:none;';
-        document.body.appendChild(redFlash);
-        gsap.to(redFlash, { opacity: 0, duration: 1, onComplete: () => redFlash.remove() });
+        appendOutput(output, 'Permission denied', 'term-error');
         break;
       }
       case 'party':
         activatePartyMode();
-        appendOutput(output, 'PARTY MODE ACTIVATED');
+        appendOutput(output, 'Party mode activated!');
         break;
       case 'bomb':
         windowBomb();
-        appendOutput(output, 'WINDOW BOMB DEPLOYED');
+        appendOutput(output, 'Window bomb deployed!');
         break;
-      case 'matrix': {
-        const mc = window._matrixCanvas;
-        if (mc) { gsap.to(mc, { opacity: 0.4, duration: 0.5 }); setTimeout(() => gsap.to(mc, { opacity: 0.06, duration: 1 }), 5000); }
-        appendOutput(output, 'Matrix rain intensified...');
-        break;
-      }
       default:
         if (cmd.startsWith('open ')) {
           const name = cmd.slice(5).trim();
           const match = Object.entries(PROJECTS).find(([id, p]) => id === name || p.name.toLowerCase() === name);
           if (match) {
             const [id, project] = match;
-            if (project.locked) { appendOutput(output, 'ACCESS DENIED — CLASSIFIED', 'term-error'); }
-            else if (project.url) { appendOutput(output, `Opening ${project.name}...`); openProjectViewer(project.name, project.url, project.viewerWidth, project.viewerHeight); }
-            else if (id === 'about') { bringWindowToFront(document.getElementById('win-about')); appendOutput(output, 'Opening About window...'); }
+            if (project.locked) { appendOutput(output, 'Access denied — classified', 'term-error'); }
+            else if (project.url) {
+              appendOutput(output, `Opening ${project.name}...`);
+              if (project.newTab) window.open(project.url, '_blank');
+              else openProjectViewer(project.name, project.url, project.viewerWidth, project.viewerHeight);
+            }
           } else { appendOutput(output, `Unknown project: ${name}`, 'term-error'); }
         } else {
           appendOutput(output, `command not found: ${cmd}`, 'term-error');
@@ -1354,7 +695,59 @@
 
 
   // ══════════════════════════════════════════════
-  // MUSIC PLAYER (fake, no actual audio)
+  // SYSTEM MONITOR
+  // ══════════════════════════════════════════════
+
+  function initMonitorPanel() {
+    window._monitorMetrics = [
+      { id: 'cpu', target: 70 + Math.random() * 25 },
+      { id: 'mem', target: 50 + Math.random() * 30 },
+      { id: 'net', target: 20 + Math.random() * 40 },
+      { id: 'dsk', target: 40 + Math.random() * 35 },
+    ];
+    window._monitorStarted = false;
+  }
+
+  function startMonitorAnimations() {
+    if (window._monitorStarted) return;
+    window._monitorStarted = true;
+    const metrics = window._monitorMetrics;
+    if (!metrics) return;
+
+    metrics.forEach((m, i) => {
+      const bar = document.getElementById(`mon-${m.id}`);
+      const val = document.getElementById(`mon-${m.id}-val`);
+      if (!bar || !val) return;
+      gsap.to({ v: 0 }, {
+        v: m.target, duration: 1.5, delay: 0.2 + i * 0.15, ease: 'power2.out',
+        onUpdate: function () {
+          const v = this.targets()[0].v;
+          bar.style.width = v + '%';
+          val.textContent = Math.round(v) + '%';
+        }
+      });
+    });
+
+    gsap.delayedCall(2.5, () => {
+      metrics.forEach(m => {
+        const bar = document.getElementById(`mon-${m.id}`);
+        const val = document.getElementById(`mon-${m.id}-val`);
+        if (!bar || !val) return;
+        gsap.to({ v: m.target }, {
+          v: m.target + (Math.random() - 0.5) * 10, duration: 3 + Math.random() * 2, repeat: -1, yoyo: true, ease: 'sine.inOut',
+          onUpdate: function () {
+            const v = this.targets()[0].v;
+            bar.style.width = Math.max(0, Math.min(100, v)) + '%';
+            val.textContent = Math.round(v) + '%';
+          }
+        });
+      });
+    });
+  }
+
+
+  // ══════════════════════════════════════════════
+  // MUSIC PLAYER
   // ══════════════════════════════════════════════
 
   function initMusicPlayer() {
@@ -1391,7 +784,7 @@
     }
 
     audio.addEventListener('canplay', () => {
-      display.textContent = isPlaying ? '♪♫ Now Playing ♫♪' : '♪ Ready';
+      display.textContent = isPlaying ? '♪ Now Playing' : '♪ Ready';
       if (isPlaying) audio.play().catch(() => { });
     });
 
@@ -1406,11 +799,11 @@
 
     playBtn.addEventListener('click', () => {
       isPlaying = !isPlaying;
-      playBtn.textContent = isPlaying ? '║║' : '▶';
+      playBtn.textContent = isPlaying ? '⏸' : '▶';
       if (isPlaying) {
         if (!audio.src || audio.src === '') loadTrack();
         audio.play().catch(() => { display.textContent = '♪ Click again'; });
-        display.textContent = '♪♫ Now Playing ♫♪';
+        display.textContent = '♪ Now Playing';
         updateProgress();
       } else {
         audio.pause();
@@ -1436,7 +829,7 @@
 
 
   // ══════════════════════════════════════════════
-  // PHOTOS GRID (dithered placeholder art)
+  // PHOTOS GRID
   // ══════════════════════════════════════════════
 
   function initPhotosGrid() {
@@ -1444,21 +837,15 @@
     if (!grid) return;
 
     const photoDesigns = [
-      // Mountain landscape
-      '<svg viewBox="0 0 64 64" fill="none"><rect width="64" height="64" fill="white"/><polygon points="0,64 20,20 40,64" fill="black"/><polygon points="30,64 45,30 64,64" fill="black" opacity="0.5"/><circle cx="50" cy="12" r="6" fill="black"/></svg>',
-      // Smiley
-      '<svg viewBox="0 0 64 64" fill="none"><circle cx="32" cy="32" r="28" fill="white" stroke="black" stroke-width="3"/><rect x="20" y="24" width="6" height="6" fill="black"/><rect x="38" y="24" width="6" height="6" fill="black"/><path d="M20 42 Q32 52 44 42" stroke="black" stroke-width="3" fill="none"/></svg>',
-      // House
-      '<svg viewBox="0 0 64 64" fill="none"><rect x="16" y="32" width="32" height="28" fill="white" stroke="black" stroke-width="2"/><polygon points="8,34 32,10 56,34" fill="white" stroke="black" stroke-width="2"/><rect x="26" y="42" width="12" height="18" fill="black"/><rect x="20" y="36" width="8" height="8" fill="white" stroke="black" stroke-width="2"/></svg>',
-      // Star
-      '<svg viewBox="0 0 64 64" fill="none"><polygon points="32,4 40,24 62,24 44,38 50,58 32,46 14,58 20,38 2,24 24,24" fill="black"/></svg>',
-      // Cat
-      '<svg viewBox="0 0 64 64" fill="none"><circle cx="32" cy="36" r="20" fill="white" stroke="black" stroke-width="2"/><polygon points="16,20 12,4 24,16" fill="white" stroke="black" stroke-width="2"/><polygon points="48,20 52,4 40,16" fill="white" stroke="black" stroke-width="2"/><rect x="24" y="32" width="4" height="4" fill="black"/><rect x="36" y="32" width="4" height="4" fill="black"/><circle cx="32" cy="40" r="2" fill="black"/><line x1="12" y1="36" x2="22" y2="34" stroke="black" stroke-width="1"/><line x1="12" y1="40" x2="22" y2="38" stroke="black" stroke-width="1"/><line x1="52" y1="36" x2="42" y2="34" stroke="black" stroke-width="1"/><line x1="52" y1="40" x2="42" y2="38" stroke="black" stroke-width="1"/></svg>',
-      // Pixel art DP logo
-      '<svg viewBox="0 0 64 64" fill="none"><rect width="64" height="64" fill="white"/><rect x="8" y="8" width="4" height="48" fill="black"/><rect x="12" y="8" width="16" height="4" fill="black"/><rect x="28" y="8" width="4" height="24" fill="black"/><rect x="12" y="28" width="16" height="4" fill="black"/><rect x="36" y="8" width="4" height="48" fill="black"/><rect x="40" y="8" width="16" height="4" fill="black"/><rect x="56" y="8" width="4" height="24" fill="black"/><rect x="40" y="28" width="16" height="4" fill="black"/></svg>',
+      '<svg viewBox="0 0 64 64" fill="none"><rect width="64" height="64" rx="4" fill="#e8f4fd"/><polygon points="0,64 20,20 40,64" fill="#4a90d9" opacity="0.8"/><polygon points="30,64 45,30 64,64" fill="#2d6cb4" opacity="0.6"/><circle cx="50" cy="12" r="6" fill="#fbbf24"/></svg>',
+      '<svg viewBox="0 0 64 64" fill="none"><rect width="64" height="64" rx="4" fill="#fef3c7"/><circle cx="32" cy="32" r="24" fill="#f59e0b" opacity="0.3"/><circle cx="24" cy="26" r="3" fill="#92400e"/><circle cx="40" cy="26" r="3" fill="#92400e"/><path d="M22 40 Q32 48 42 40" stroke="#92400e" stroke-width="2.5" fill="none"/></svg>',
+      '<svg viewBox="0 0 64 64" fill="none"><rect width="64" height="64" rx="4" fill="#ecfdf5"/><rect x="16" y="32" width="32" height="24" rx="2" fill="#6ee7b7"/><polygon points="8,34 32,12 56,34" fill="#34d399"/><rect x="26" y="42" width="12" height="14" fill="#065f46"/></svg>',
+      '<svg viewBox="0 0 64 64" fill="none"><rect width="64" height="64" rx="4" fill="#fdf4ff"/><polygon points="32,6 38,22 56,22 42,34 47,52 32,42 17,52 22,34 8,22 26,22" fill="#c084fc"/></svg>',
+      '<svg viewBox="0 0 64 64" fill="none"><rect width="64" height="64" rx="4" fill="#fef2f2"/><circle cx="32" cy="34" r="18" fill="#fca5a5"/><polygon points="18,20 14,6 26,18" fill="#fca5a5"/><polygon points="46,20 50,6 38,18" fill="#fca5a5"/><rect x="26" y="30" width="3" height="3" rx="1" fill="#1f2937"/><rect x="35" y="30" width="3" height="3" rx="1" fill="#1f2937"/><circle cx="32" cy="38" r="2" fill="#f87171"/></svg>',
+      '<svg viewBox="0 0 64 64" fill="none"><rect width="64" height="64" rx="4" fill="#eef2ff"/><rect x="10" y="10" width="20" height="44" rx="2" fill="#818cf8"/><rect x="34" y="10" width="20" height="20" rx="2" fill="#a78bfa"/><rect x="34" y="34" width="20" height="20" rx="2" fill="#6366f1"/></svg>',
     ];
 
-    photoDesigns.forEach((svg, i) => {
+    photoDesigns.forEach((svg) => {
       const thumb = document.createElement('div');
       thumb.className = 'photo-thumb';
       thumb.innerHTML = svg;
@@ -1479,7 +866,6 @@
     if (!canvas) return;
     const ctx = canvas.getContext('2d');
 
-    // Fill white
     ctx.fillStyle = '#fff';
     ctx.fillRect(0, 0, canvas.width, canvas.height);
 
@@ -1492,7 +878,6 @@
     let startX = 0, startY = 0;
     let snapshot = null;
 
-    // Tool buttons
     document.querySelectorAll('.paint-tool[data-tool]').forEach(btn => {
       btn.addEventListener('click', () => {
         document.querySelectorAll('.paint-tool[data-tool]').forEach(b => b.classList.remove('active'));
@@ -1501,7 +886,6 @@
       });
     });
 
-    // Size buttons
     document.querySelectorAll('.paint-tool[data-size]').forEach(btn => {
       btn.addEventListener('click', () => {
         document.querySelectorAll('.paint-size').forEach(b => b.classList.remove('active'));
@@ -1510,7 +894,6 @@
       });
     });
 
-    // Color swap
     const fgBtn = document.getElementById('paint-fg');
     const bgBtn = document.getElementById('paint-bg');
     if (fgBtn) fgBtn.addEventListener('click', () => {
@@ -1519,7 +902,6 @@
       bgBtn.style.background = bgColor;
     });
 
-    // Clear
     document.querySelectorAll('.paint-tool[data-action="clear"]').forEach(btn => {
       btn.addEventListener('click', () => {
         ctx.fillStyle = bgColor;
@@ -1537,21 +919,17 @@
       };
     }
 
-    // Flood fill
     function floodFill(sx, sy, fillColor) {
       const imageData = ctx.getImageData(0, 0, canvas.width, canvas.height);
       const data = imageData.data;
       const w = canvas.width;
       const idx = (Math.floor(sy) * w + Math.floor(sx)) * 4;
       const targetR = data[idx], targetG = data[idx + 1], targetB = data[idx + 2];
-
-      // Parse fill color
       const tc = document.createElement('canvas').getContext('2d');
       tc.fillStyle = fillColor;
       tc.fillRect(0, 0, 1, 1);
       const fc = tc.getImageData(0, 0, 1, 1).data;
       if (targetR === fc[0] && targetG === fc[1] && targetB === fc[2]) return;
-
       const stack = [[Math.floor(sx), Math.floor(sy)]];
       const visited = new Set();
       while (stack.length > 0) {
@@ -1564,7 +942,7 @@
         visited.add(key);
         data[i] = fc[0]; data[i + 1] = fc[1]; data[i + 2] = fc[2]; data[i + 3] = 255;
         stack.push([x + 1, y], [x - 1, y], [x, y + 1], [x, y - 1]);
-        if (visited.size > 200000) break; // safety limit
+        if (visited.size > 200000) break;
       }
       ctx.putImageData(imageData, 0, 0);
     }
@@ -1616,81 +994,13 @@
 
     function handleDrawEnd() { drawing = false; snapshot = null; }
 
-    // Mouse events
     canvas.addEventListener('mousedown', handleDrawStart);
     canvas.addEventListener('mousemove', handleDrawMove);
     canvas.addEventListener('mouseup', handleDrawEnd);
     canvas.addEventListener('mouseleave', handleDrawEnd);
-
-    // Touch events
     canvas.addEventListener('touchstart', (e) => { e.preventDefault(); handleDrawStart(e); }, { passive: false });
     canvas.addEventListener('touchmove', (e) => { e.preventDefault(); handleDrawMove(e); }, { passive: false });
     canvas.addEventListener('touchend', handleDrawEnd);
-  }
-
-
-  // ══════════════════════════════════════════════
-  // MATRIX RAIN (B&W version)
-  // ══════════════════════════════════════════════
-
-  function initMatrixRain() {
-    const canvas = document.getElementById('matrix-rain');
-    if (!canvas) return;
-    const ctx = canvas.getContext('2d');
-    function resize() { canvas.width = window.innerWidth; canvas.height = window.innerHeight; }
-    resize();
-    window.addEventListener('resize', resize);
-
-    const chars = 'ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789@#$%&*+=<>{}[]|~';
-    const fontSize = 14;
-    const columns = Math.floor(canvas.width / fontSize);
-    const drops = Array.from({ length: columns }, () => Math.random() * canvas.height / fontSize);
-
-    function draw() {
-      ctx.fillStyle = 'rgba(255, 255, 255, 0.1)';
-      ctx.fillRect(0, 0, canvas.width, canvas.height);
-      ctx.fillStyle = '#000000';
-      ctx.font = `${fontSize}px monospace`;
-      for (let i = 0; i < drops.length; i++) {
-        const char = chars[Math.floor(Math.random() * chars.length)];
-        ctx.globalAlpha = Math.random() * 0.3 + 0.05;
-        ctx.fillText(char, i * fontSize, drops[i] * fontSize);
-        ctx.globalAlpha = 1;
-        if (drops[i] * fontSize > canvas.height && Math.random() > 0.975) drops[i] = 0;
-        drops[i] += 0.5;
-      }
-      requestAnimationFrame(draw);
-    }
-    draw();
-    window._matrixCanvas = canvas;
-  }
-
-
-  // ══════════════════════════════════════════════
-  // NOISE GRAIN
-  // ══════════════════════════════════════════════
-
-  function initNoiseGrain() {
-    const canvas = document.getElementById('noise-grain');
-    if (!canvas) return;
-    const ctx = canvas.getContext('2d');
-    function resize() { canvas.width = Math.floor(window.innerWidth / 3); canvas.height = Math.floor(window.innerHeight / 3); }
-    resize();
-    window.addEventListener('resize', resize);
-
-    function drawNoise() {
-      const imageData = ctx.createImageData(canvas.width, canvas.height);
-      const data = imageData.data;
-      for (let i = 0; i < data.length; i += 4) {
-        // B&W dither: pure black or white pixels
-        const v = Math.random() > 0.5 ? 255 : 0;
-        data[i] = v; data[i + 1] = v; data[i + 2] = v; data[i + 3] = 255;
-      }
-      ctx.putImageData(imageData, 0, 0);
-    }
-    let frameCount = 0;
-    gsap.ticker.add(() => { frameCount++; if (frameCount % 6 === 0) drawNoise(); });
-    drawNoise();
   }
 
 
@@ -1700,10 +1010,10 @@
 
   function showNotification(text) {
     const notif = document.createElement('div');
-    notif.className = 'mac-notification';
+    notif.className = 'notification';
     notif.textContent = text;
     document.body.appendChild(notif);
-    gsap.from(notif, { opacity: 0, y: 10, duration: 0.3 });
+    gsap.from(notif, { opacity: 0, y: -10, x: 20, duration: 0.3 });
     gsap.to(notif, { opacity: 0, y: -10, duration: 0.3, delay: 3, onComplete: () => notif.remove() });
   }
 
@@ -1718,157 +1028,97 @@
     let konamiIdx = 0;
     document.addEventListener('keydown', (e) => {
       if (document.getElementById('prompt-input') === document.activeElement) return;
-      if (e.keyCode === konami[konamiIdx]) { konamiIdx++; if (konamiIdx === konami.length) { konamiIdx = 0; activatePartyMode(); } } else { konamiIdx = 0; }
+      if (e.keyCode === konami[konamiIdx]) {
+        konamiIdx++;
+        if (konamiIdx === konami.length) { konamiIdx = 0; activatePartyMode(); }
+      } else { konamiIdx = 0; }
     });
-
-    // Clock 3x click — glitch
-    let clockClicks = 0, clockTimer;
-    const clockEl = document.getElementById('menubar-clock');
-    if (clockEl) {
-      clockEl.style.cursor = 'default';
-      clockEl.addEventListener('click', () => {
-        clockClicks++;
-        clearTimeout(clockTimer);
-        clockTimer = setTimeout(() => { clockClicks = 0; }, 1000);
-        if (clockClicks >= 3) {
-          clockClicks = 0;
-          const origText = clockEl.textContent;
-          let count = 0;
-          const gi = setInterval(() => {
-            clockEl.textContent = `${Math.floor(Math.random() * 12 + 1)}:${String(Math.floor(Math.random() * 60)).padStart(2, '0')}`;
-            count++;
-            if (count > 15) { clearInterval(gi); clockEl.textContent = origText; }
-          }, 80);
-        }
-      });
-    }
-
-    // Apple menu long press
-    let brandTimer;
-    const brandEl = document.querySelector('.menu-apple');
-    if (brandEl) {
-      brandEl.addEventListener('mousedown', () => {
-        brandTimer = setTimeout(() => {
-          const flash = document.createElement('div');
-          flash.style.cssText = 'position:fixed;inset:0;background:rgba(0,0,0,0.8);z-index:99998;pointer-events:none;display:flex;align-items:center;justify-content:center;';
-          flash.innerHTML = '<div style="font-family:Press Start 2P,monospace;font-size:20px;color:white;">SYSTEM OVERRIDE</div>';
-          document.body.appendChild(flash);
-          gsap.to(flash, { opacity: 0, duration: 2, delay: 0.8, onComplete: () => flash.remove() });
-        }, 2000);
-      });
-      brandEl.addEventListener('mouseup', () => clearTimeout(brandTimer));
-      brandEl.addEventListener('mouseleave', () => clearTimeout(brandTimer));
-      brandEl.addEventListener('touchstart', () => {
-        brandTimer = setTimeout(() => {
-          const flash = document.createElement('div');
-          flash.style.cssText = 'position:fixed;inset:0;background:rgba(0,0,0,0.8);z-index:99998;pointer-events:none;display:flex;align-items:center;justify-content:center;';
-          flash.innerHTML = '<div style="font-family:Press Start 2P,monospace;font-size:20px;color:white;">SYSTEM OVERRIDE</div>';
-          document.body.appendChild(flash);
-          gsap.to(flash, { opacity: 0, duration: 2, delay: 0.8, onComplete: () => flash.remove() });
-        }, 2000);
-      }, { passive: true });
-      brandEl.addEventListener('touchend', () => clearTimeout(brandTimer));
-    }
   }
 
   function activatePartyMode() {
-    // B&W party: invert everything rapidly
     const flash = document.createElement('div');
-    flash.style.cssText = 'position:fixed;inset:0;z-index:99998;pointer-events:none;';
+    flash.style.cssText = 'position:fixed;inset:0;z-index:99998;pointer-events:none;border-radius:0;';
     document.body.appendChild(flash);
 
     let i = 0;
+    const colors = ['#ff5f57', '#febc2e', '#28c840', '#007aff', '#af52de', '#ff2d55'];
     const interval = setInterval(() => {
-      flash.style.background = i % 2 === 0 ? 'rgba(0,0,0,0.8)' : 'rgba(255,255,255,0.8)';
-      document.body.style.filter = i % 2 === 0 ? 'invert(1)' : 'none';
+      flash.style.background = colors[i % colors.length] + '40';
       i++;
-      if (i > 10) {
+      if (i > 12) {
         clearInterval(interval);
         flash.remove();
-        document.body.style.filter = 'none';
       }
     }, 100);
 
-    document.querySelectorAll('.mac-window').forEach((win, idx) => {
-      if (win.style.display !== 'none') {
-        gsap.to(win, { rotation: (Math.random() - 0.5) * 8, duration: 0.2, delay: idx * 0.05, yoyo: true, repeat: 3, onComplete: () => gsap.set(win, { rotation: 0 }) });
-      }
+    document.querySelectorAll('.window.visible').forEach((win, idx) => {
+      gsap.to(win, {
+        rotation: (Math.random() - 0.5) * 6, duration: 0.2, delay: idx * 0.05,
+        yoyo: true, repeat: 3, onComplete: () => gsap.set(win, { rotation: 0 })
+      });
     });
   }
 
 
   // ══════════════════════════════════════════════
-  // WINDOW BOMB — flood the desktop with windows
+  // WINDOW BOMB
   // ══════════════════════════════════════════════
 
   function windowBomb() {
     const messages = [
-      'Error: Too many windows',
-      'Warning: Memory full',
-      'Alert: System overload',
-      'Notice: Chaos detected',
-      'Error: Fun overflow',
-      'Warning: Desktop full',
-      'Notice: Please stop',
-      'Error: Window limit exceeded',
-      'Alert: This is fine.',
-      'Warning: Stack overflow',
-      'Error: Out of pixels',
-      'Notice: What have you done',
-      'Alert: No more room',
-      'Error: Uh oh',
-      'Warning: Too much fun',
+      'Error: Too many windows', 'Warning: Memory full', 'Alert: System overload',
+      'Notice: Chaos detected', 'Error: Fun overflow', 'Warning: Desktop full',
+      'Notice: Please stop', 'Error: Window limit exceeded', 'Alert: This is fine.',
+      'Warning: Stack overflow', 'Error: Out of pixels',
     ];
     const desktop = document.getElementById('desktop');
     if (!desktop) return;
 
     let count = 0;
-    const maxWindows = 30;
+    const maxWindows = 20;
     const interval = setInterval(() => {
       if (count >= maxWindows) { clearInterval(interval); return; }
 
-      const w = 200 + Math.random() * 180;
-      const h = 60 + Math.random() * 80;
+      const w = 220 + Math.random() * 160;
       const x = Math.random() * (window.innerWidth - w);
-      const y = 24 + Math.random() * (window.innerHeight - h - 24);
+      const y = 30 + Math.random() * (window.innerHeight - 140);
       const msg = messages[count % messages.length];
 
       const win = document.createElement('div');
-      win.className = 'mac-window bomb-window';
-      win.style.cssText = `position:absolute;left:${x}px;top:${y}px;width:${w}px;z-index:${300 + count};`;
+      win.className = 'window visible';
+      win.style.cssText = `position:absolute;left:${x}px;top:${y}px;width:${w}px;z-index:${300 + count};border-radius:var(--radius-window);`;
       win.innerHTML = `
-        <div class="mac-titlebar">
-          <div class="mac-close-box"></div>
-          <div class="mac-title-text">${msg.split(':')[0]}</div>
+        <div class="window-titlebar">
+          <div class="window-controls">
+            <button class="window-btn close"></button>
+            <button class="window-btn minimize"></button>
+            <button class="window-btn maximize"></button>
+          </div>
+          <span class="window-title">${msg.split(':')[0]}</span>
         </div>
-        <div class="mac-body" style="padding:12px;text-align:center;">
-          <div style="font-family:var(--font-chicago);font-size:8px;margin-bottom:8px;">${msg}</div>
-          <button class="mac-btn bomb-ok" style="font-size:7px;padding:3px 14px;">OK</button>
+        <div class="window-body" style="padding:16px;text-align:center;">
+          <div style="font-size:13px;margin-bottom:10px;">${msg}</div>
+          <button class="btn btn-primary bomb-ok" style="font-size:12px;padding:6px 20px;">OK</button>
         </div>
       `;
       desktop.appendChild(win);
 
-      // Animate in
-      gsap.from(win, {
-        scale: 0.3, opacity: 0, rotation: (Math.random() - 0.5) * 20,
-        duration: 0.25, ease: 'back.out(1.7)'
-      });
+      gsap.from(win, { scale: 0.4, opacity: 0, rotation: (Math.random() - 0.5) * 15, duration: 0.25, ease: 'back.out(1.5)' });
 
-      // Close on OK or close box
       win.querySelector('.bomb-ok').addEventListener('click', () => {
         gsap.to(win, { scale: 0, opacity: 0, duration: 0.15, onComplete: () => win.remove() });
       });
-      win.querySelector('.mac-close-box').addEventListener('click', () => {
+      win.querySelector('.window-btn.close').addEventListener('click', () => {
         gsap.to(win, { scale: 0, opacity: 0, duration: 0.15, onComplete: () => win.remove() });
       });
 
       count++;
-    }, 80);
+    }, 100);
   }
 
 
   // ══════════════════════════════════════════════
-  // SCREENSAVER — Pixel Cats walking across screen
+  // SCREENSAVER — Floating clock
   // ══════════════════════════════════════════════
 
   let idleTimer;
@@ -1877,6 +1127,7 @@
     resetIdleTimer();
     document.addEventListener('keydown', wakeFromScreensaver);
     document.addEventListener('click', wakeFromScreensaver);
+    document.addEventListener('mousemove', () => resetIdleTimer());
     document.addEventListener('touchstart', wakeFromScreensaver, { passive: true });
     document.addEventListener('touchstart', () => resetIdleTimer(), { passive: true });
   }
@@ -1890,256 +1141,46 @@
     const ss = document.getElementById('screensaver');
     const canvas = document.getElementById('screensaver-canvas');
     if (!ss || !canvas) return;
-    ss.style.display = 'block';
+    ss.style.display = 'flex';
     gsap.to(ss, { opacity: 1, duration: 1 });
 
     const ctx = canvas.getContext('2d');
     canvas.width = window.innerWidth;
     canvas.height = window.innerHeight;
 
-    // Cat sayings
-    const catSayings = ['meow~', 'purr...', 'mrrp!', 'nyaa~', ':3', 'zzz...', '*stretch*', '*blink*', 'prrt!'];
-
-    // Create cats
-    const cats = [];
-    for (let i = 0; i < 8; i++) {
-      cats.push({
-        x: Math.random() * canvas.width,
-        y: 100 + Math.random() * (canvas.height - 200),
-        dir: Math.random() > 0.5 ? 1 : -1,
-        speed: 0.5 + Math.random() * 1.5,
-        size: 20 + Math.random() * 20,
-        frame: 0,
-        frameTimer: 0,
-        tailPhase: Math.random() * Math.PI * 2,
-        saying: null,
-        sayTimer: 0,
-      });
-    }
-
-    // Yarn balls
-    const yarns = [];
-    for (let i = 0; i < 5; i++) {
-      yarns.push({
-        x: Math.random() * canvas.width,
-        y: Math.random() * canvas.height,
-        vx: (Math.random() - 0.5) * 2,
-        vy: (Math.random() - 0.5) * 2,
-        size: 8 + Math.random() * 8,
-      });
-    }
-
-    // Fish
-    const fish = [];
-    for (let i = 0; i < 4; i++) {
-      fish.push({
-        x: Math.random() * canvas.width,
-        y: Math.random() * canvas.height,
-        speed: 0.3 + Math.random(),
-        dir: Math.random() > 0.5 ? 1 : -1,
-        size: 10 + Math.random() * 8,
-        wobble: Math.random() * Math.PI * 2,
-      });
-    }
-
-    function drawCat(x, y, size, dir, frame, tailPhase) {
-      ctx.save();
-      ctx.translate(x, y);
-      ctx.scale(dir, 1);
-      const s = size / 24;
-
-      ctx.fillStyle = '#fff';
-      ctx.strokeStyle = '#fff';
-      ctx.lineWidth = 1.5;
-
-      // Body
-      ctx.beginPath();
-      ctx.ellipse(0, 0, 12 * s, 8 * s, 0, 0, Math.PI * 2);
-      ctx.fill();
-      ctx.stroke();
-
-      // Head
-      ctx.beginPath();
-      ctx.arc(14 * s, -4 * s, 7 * s, 0, Math.PI * 2);
-      ctx.fill();
-      ctx.stroke();
-
-      // Ears
-      ctx.beginPath();
-      ctx.moveTo(10 * s, -10 * s);
-      ctx.lineTo(12 * s, -16 * s);
-      ctx.lineTo(15 * s, -10 * s);
-      ctx.fill();
-      ctx.stroke();
-      ctx.beginPath();
-      ctx.moveTo(15 * s, -10 * s);
-      ctx.lineTo(18 * s, -16 * s);
-      ctx.lineTo(20 * s, -10 * s);
-      ctx.fill();
-      ctx.stroke();
-
-      // Eyes
-      ctx.fillStyle = '#000';
-      ctx.fillRect(12 * s, -6 * s, 2 * s, 2 * s);
-      ctx.fillRect(17 * s, -6 * s, 2 * s, 2 * s);
-
-      // Nose
-      ctx.fillRect(15 * s, -3 * s, 1.5 * s, 1.5 * s);
-
-      // Whiskers
-      ctx.strokeStyle = '#fff';
-      ctx.lineWidth = 1;
-      ctx.beginPath();
-      ctx.moveTo(14 * s, -2 * s); ctx.lineTo(6 * s, -4 * s);
-      ctx.moveTo(14 * s, -1 * s); ctx.lineTo(6 * s, 0);
-      ctx.moveTo(18 * s, -2 * s); ctx.lineTo(26 * s, -4 * s);
-      ctx.moveTo(18 * s, -1 * s); ctx.lineTo(26 * s, 0);
-      ctx.stroke();
-
-      // Legs (walking animation)
-      ctx.fillStyle = '#fff';
-      ctx.strokeStyle = '#fff';
-      ctx.lineWidth = 2;
-      const legOffset = Math.sin(frame * 0.3) * 3 * s;
-      // Front legs
-      ctx.beginPath(); ctx.moveTo(8 * s, 6 * s); ctx.lineTo(8 * s + legOffset, 14 * s); ctx.stroke();
-      ctx.beginPath(); ctx.moveTo(10 * s, 6 * s); ctx.lineTo(10 * s - legOffset, 14 * s); ctx.stroke();
-      // Back legs
-      ctx.beginPath(); ctx.moveTo(-6 * s, 6 * s); ctx.lineTo(-6 * s - legOffset, 14 * s); ctx.stroke();
-      ctx.beginPath(); ctx.moveTo(-4 * s, 6 * s); ctx.lineTo(-4 * s + legOffset, 14 * s); ctx.stroke();
-
-      // Tail
-      ctx.strokeStyle = '#fff';
-      ctx.lineWidth = 2.5;
-      ctx.beginPath();
-      ctx.moveTo(-12 * s, -2 * s);
-      const ty = Math.sin(tailPhase) * 6 * s;
-      ctx.quadraticCurveTo(-18 * s, -8 * s + ty, -20 * s, -12 * s + ty);
-      ctx.stroke();
-
-      ctx.restore();
-    }
-
-    function drawYarn(x, y, size) {
-      ctx.strokeStyle = '#fff';
-      ctx.lineWidth = 1.5;
-      ctx.beginPath();
-      ctx.arc(x, y, size, 0, Math.PI * 2);
-      ctx.stroke();
-      // Inner spiral
-      ctx.beginPath();
-      ctx.arc(x, y, size * 0.5, 0, Math.PI * 1.5);
-      ctx.stroke();
-      ctx.beginPath();
-      ctx.arc(x - size * 0.2, y, size * 0.25, 0, Math.PI);
-      ctx.stroke();
-    }
-
-    function drawFish(x, y, size, dir) {
-      ctx.save();
-      ctx.translate(x, y);
-      ctx.scale(dir, 1);
-      ctx.fillStyle = '#fff';
-      ctx.strokeStyle = '#fff';
-      ctx.lineWidth = 1.5;
-      // Body
-      ctx.beginPath();
-      ctx.ellipse(0, 0, size, size * 0.5, 0, 0, Math.PI * 2);
-      ctx.fill();
-      ctx.stroke();
-      // Tail
-      ctx.beginPath();
-      ctx.moveTo(-size, 0);
-      ctx.lineTo(-size * 1.6, -size * 0.6);
-      ctx.lineTo(-size * 1.6, size * 0.6);
-      ctx.closePath();
-      ctx.fill();
-      ctx.stroke();
-      // Eye
-      ctx.fillStyle = '#000';
-      ctx.fillRect(size * 0.4, -size * 0.15, 2, 2);
-      ctx.restore();
-    }
+    let clockX = canvas.width / 2;
+    let clockY = canvas.height / 2;
+    let vx = 0.5;
+    let vy = 0.3;
 
     let animId;
-    let frameTick = 0;
     function animate() {
       if (ss.style.display === 'none') return;
-      frameTick++;
 
       ctx.fillStyle = '#000';
       ctx.fillRect(0, 0, canvas.width, canvas.height);
 
-      // Draw "screensaver" text
-      ctx.fillStyle = '#fff';
-      ctx.font = '10px "Press Start 2P", monospace';
-      ctx.globalAlpha = 0.15;
-      ctx.fillText('~ cat nap mode ~', canvas.width / 2 - 90, 30);
-      ctx.globalAlpha = 1;
+      // Move clock
+      clockX += vx;
+      clockY += vy;
+      if (clockX < 100 || clockX > canvas.width - 100) vx *= -1;
+      if (clockY < 40 || clockY > canvas.height - 40) vy *= -1;
 
-      // Yarn
-      yarns.forEach(y => {
-        y.x += y.vx;
-        y.y += y.vy;
-        if (y.x < 0 || y.x > canvas.width) y.vx *= -1;
-        if (y.y < 0 || y.y > canvas.height) y.vy *= -1;
-        drawYarn(y.x, y.y, y.size);
-      });
+      // Draw time
+      const now = new Date();
+      const timeStr = now.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
 
-      // Fish
-      fish.forEach(f => {
-        f.x += f.speed * f.dir;
-        f.wobble += 0.05;
-        f.y += Math.sin(f.wobble) * 0.5;
-        if (f.x > canvas.width + 30) { f.x = -30; f.y = Math.random() * canvas.height; }
-        if (f.x < -30) { f.x = canvas.width + 30; f.y = Math.random() * canvas.height; }
-        drawFish(f.x, f.y, f.size, f.dir);
-      });
+      ctx.fillStyle = 'rgba(255, 255, 255, 0.8)';
+      ctx.font = '48px -apple-system, BlinkMacSystemFont, Inter, sans-serif';
+      ctx.textAlign = 'center';
+      ctx.textBaseline = 'middle';
+      ctx.fillText(timeStr, clockX, clockY);
 
-      // Cats
-      cats.forEach(c => {
-        c.x += c.speed * c.dir;
-        c.frame++;
-        c.tailPhase += 0.08;
-
-        // Random saying
-        if (Math.random() < 0.002 && !c.saying) {
-          c.saying = catSayings[Math.floor(Math.random() * catSayings.length)];
-          c.sayTimer = 120;
-        }
-        if (c.sayTimer > 0) {
-          c.sayTimer--;
-          if (c.sayTimer <= 0) c.saying = null;
-        }
-
-        // Wrap around
-        if (c.x > canvas.width + 60) { c.x = -60; c.y = 100 + Math.random() * (canvas.height - 200); }
-        if (c.x < -60) { c.x = canvas.width + 60; c.y = 100 + Math.random() * (canvas.height - 200); }
-
-        drawCat(c.x, c.y, c.size, c.dir, c.frame, c.tailPhase);
-
-        // Draw saying
-        if (c.saying) {
-          ctx.fillStyle = '#fff';
-          ctx.font = '8px "Press Start 2P", monospace';
-          ctx.globalAlpha = Math.min(1, c.sayTimer / 20);
-          ctx.fillText(c.saying, c.x - 20, c.y - c.size - 10);
-          ctx.globalAlpha = 1;
-        }
-      });
-
-      // Paw prints (subtle)
-      if (frameTick % 30 === 0) {
-        ctx.fillStyle = 'rgba(255,255,255,0.05)';
-        const px = Math.random() * canvas.width;
-        const py = Math.random() * canvas.height;
-        // Main pad
-        ctx.beginPath(); ctx.arc(px, py, 4, 0, Math.PI * 2); ctx.fill();
-        // Toes
-        ctx.beginPath(); ctx.arc(px - 4, py - 5, 2, 0, Math.PI * 2); ctx.fill();
-        ctx.beginPath(); ctx.arc(px, py - 6, 2, 0, Math.PI * 2); ctx.fill();
-        ctx.beginPath(); ctx.arc(px + 4, py - 5, 2, 0, Math.PI * 2); ctx.fill();
-      }
+      // Date below
+      const dateStr = now.toLocaleDateString('en-US', { weekday: 'long', month: 'long', day: 'numeric' });
+      ctx.font = '16px -apple-system, BlinkMacSystemFont, Inter, sans-serif';
+      ctx.fillStyle = 'rgba(255, 255, 255, 0.4)';
+      ctx.fillText(dateStr, clockX, clockY + 36);
 
       animId = requestAnimationFrame(animate);
     }
@@ -2162,8 +1203,6 @@
   // INIT
   // ══════════════════════════════════════════════
 
-  initCursor();
-
   // Prevent pinch-to-zoom on touch devices
   if (isTouchDevice) {
     document.addEventListener('gesturestart', (e) => e.preventDefault());
@@ -2173,31 +1212,7 @@
     }, { passive: false });
   }
 
-  // Wait for spacebar (or tap on mobile) to unlock audio and start boot
-  const startScreen = document.getElementById('start-screen');
-  if (startScreen) {
-    if (isTouchDevice) {
-      const txt = startScreen.querySelector('.start-text');
-      if (txt) txt.textContent = 'TAP TO ENTER';
-    }
-    function beginBoot(e) {
-      if (e.type === 'keydown' && e.code !== 'Space') return;
-      if (e.cancelable) e.preventDefault();
-      // Create and resume AudioContext synchronously within user gesture
-      if (!_audioCtx) _audioCtx = new (window.AudioContext || window.webkitAudioContext)();
-      _audioCtx.resume().then(() => { _audioUnlocked = true; });
-      _audioUnlocked = true;
-      startScreen.style.display = 'none';
-      document.removeEventListener('keydown', beginBoot);
-      startScreen.removeEventListener('click', beginBoot);
-      startScreen.removeEventListener('touchend', beginBoot);
-      startSSHBoot();
-    }
-    document.addEventListener('keydown', beginBoot);
-    startScreen.addEventListener('click', beginBoot);
-    startScreen.addEventListener('touchend', beginBoot);
-  } else {
-    startSSHBoot();
-  }
+  // Start boot sequence
+  startBoot();
 
 })();

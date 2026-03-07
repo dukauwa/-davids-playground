@@ -6,84 +6,83 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no, viewport-fit=cover">
   <title>David's Playground</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link
-    href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=Space+Mono:wght@400;700&family=JetBrains+Mono:wght@400;700&display=swap"
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;700&display=swap"
     rel="stylesheet">
   <link rel="stylesheet" href="css/global.css">
 </head>
 
 <body>
 
-  <!-- CRT scanline overlay -->
-  <div id="crt-overlay"></div>
-
-  <!-- Press space to start -->
-  <div id="start-screen">
-    <div class="start-prompt">
-      <div class="start-text">PRESS SPACE TO ENTER</div>
-      <div class="start-sub">DAVID'S PLAYGROUND</div>
+  <!-- Boot Screen -->
+  <div id="boot-screen">
+    <div class="boot-logo">
+      David's Playground
+      <div class="boot-logo-sub">Loading your workspace...</div>
+    </div>
+    <div class="boot-progress">
+      <div class="boot-progress-bar" id="boot-progress-bar"></div>
     </div>
   </div>
 
-  <!-- SSH BOOT SCREEN -->
-  <div id="ssh-screen">
-    <div class="ssh-content" id="ssh-content"></div>
-    <div class="ssh-cursor" id="ssh-cursor">█</div>
-  </div>
-
-  <!-- ASCII ART STAGE -->
-  <div id="ascii-stage"></div>
+  <!-- Wallpaper -->
+  <div class="wallpaper"></div>
 
   <!-- DESKTOP -->
   <div id="desktop">
-    <!-- Background layers -->
-    <canvas id="matrix-rain"></canvas>
-    <canvas id="noise-grain"></canvas>
-    <div class="desktop-pattern"></div>
 
     <!-- Menu Bar -->
     <header id="menubar">
       <div class="menu-left">
         <div class="menu-item menu-apple" data-menu="apple">
-          <span class="apple-logo">&#9679;</span>
+          <svg width="14" height="17" viewBox="0 0 14 17" fill="currentColor">
+            <path d="M13.2 12.6c-.3.7-.7 1.3-1.1 1.9-.6.8-1.1 1.4-1.5 1.6-.6.4-1.3.6-1.9.6-.5 0-1-.1-1.6-.4-.5-.3-1-.4-1.5-.4s-1.1.1-1.6.4c-.5.3-1 .4-1.4.4-.7 0-1.3-.2-1.9-.7-.5-.3-1-1-1.5-1.8C.4 13.2.1 12.1 0 11c0-1.2.3-2.2.8-3 .5-.7 1-1.2 1.7-1.6.7-.4 1.4-.6 2.2-.6.5 0 1.2.2 2 .5.8.3 1.3.5 1.5.5.2 0 .7-.2 1.7-.6.9-.4 1.6-.5 2.2-.4 1.6.1 2.8.8 3.6 2-1.5.9-2.2 2.1-2.1 3.7 0 1.2.5 2.2 1.3 3 .4.4.8.7 1.3.9l-.3.8-.7-.6zM10.2 0c0 1-.4 1.9-1 2.6-.8.9-1.8 1.4-2.8 1.3 0-.1 0-.2 0-.3 0-.9.4-1.9 1.1-2.6.3-.4.8-.7 1.3-1 .5-.2 1-.4 1.4-.4 0 .1 0 .3 0 .4z"/>
+          </svg>
         </div>
+        <div class="menu-item menu-app-name">David's Playground</div>
         <div class="menu-item" data-menu="file">File</div>
         <div class="menu-item" data-menu="edit">Edit</div>
         <div class="menu-item" data-menu="view">View</div>
-        <div class="menu-item" data-menu="special">Special</div>
+        <div class="menu-item" data-menu="window">Window</div>
         <div class="menu-item" data-menu="help">Help</div>
       </div>
       <div class="menu-right">
+        <span class="status-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M5 12.55a11 11 0 0 1 14.08 0M1.42 9a16 16 0 0 1 21.16 0M8.53 16.11a6 6 0 0 1 6.95 0M12 20h.01"/>
+          </svg>
+        </span>
+        <span class="status-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <rect x="6" y="7" width="12" height="10" rx="1"/><line x1="18" y1="10" x2="20" y2="10"/>
+            <rect x="7" y="8" width="8" height="8" fill="currentColor" opacity="0.3"/>
+          </svg>
+        </span>
         <span id="menubar-clock"></span>
       </div>
     </header>
 
     <!-- Menu Dropdowns -->
     <div class="menu-dropdown" id="menu-apple">
-      <div class="menu-dd-item">About This Computer...</div>
+      <div class="menu-dd-item" data-action="about-system">About This Mac</div>
       <div class="menu-dd-separator"></div>
       <div class="menu-dd-item" data-action="about">About David</div>
     </div>
     <div class="menu-dropdown" id="menu-file">
-      <div class="menu-dd-item"
-        onclick="window.openProjectViewer('What You Forgot','games/what-you-forgot/index.html')">Open 'What You Forgot'
-      </div>
-      <div class="menu-dd-item" onclick="window.openProjectViewer('One Pixel','games/one-pixel/index.html')">Open 'One
-        Pixel'</div>
+      <div class="menu-dd-item" onclick="window.openProjectViewer('What You Forgot','games/what-you-forgot/index.html')">
+        Open 'What You Forgot'</div>
+      <div class="menu-dd-item" onclick="window.openProjectViewer('One Pixel','games/one-pixel/index.html')">Open 'One Pixel'</div>
       <div class="menu-dd-item" onclick="window.openProjectViewer('Cost of Living','games/cost-of-living/index.html')">
         Open 'Cost of Living'</div>
-      <div class="menu-dd-item"
-        onclick="document.getElementById('win-chess').style.display='block'; window.bringWindowToFront(document.getElementById('win-chess'));">
+      <div class="menu-dd-separator"></div>
+      <div class="menu-dd-item" onclick="window.openProjectViewer('Chess','games/chess/index.html','360px','420px')">
         Open 'Chess'</div>
-      <div class="menu-dd-item"
-        onclick="document.getElementById('win-minesweeper').style.display='block'; window.bringWindowToFront(document.getElementById('win-minesweeper'));">
-        Open
-        'Minesweeper'</div>
-      <div class="menu-dd-item" onclick="window.openProjectViewer('Solitaire','games/solitaire/index.html')">Open
-        'Solitaire'</div>
+      <div class="menu-dd-item" onclick="window.openProjectViewer('Minesweeper','games/minesweeper/index.html','260px','340px')">
+        Open 'Minesweeper'</div>
+      <div class="menu-dd-item" onclick="window.openProjectViewer('Solitaire','games/solitaire/index.html')">Open 'Solitaire'</div>
       <div class="menu-dd-divider"></div>
-      <div class="menu-dd-item" onclick="location.reload()">Restart System...</div>
-      <div class="menu-dd-item disabled">Close Window <span class="shortcut">&#8984;W</span></div>
+      <div class="menu-dd-item" onclick="location.reload()">Restart... <span class="shortcut">&#8984;R</span></div>
     </div>
     <div class="menu-dropdown" id="menu-edit">
       <div class="menu-dd-item disabled">Undo <span class="shortcut">&#8984;Z</span></div>
@@ -96,15 +95,9 @@
       <div class="menu-dd-item" data-action="toggle-terminal">Show Terminal</div>
       <div class="menu-dd-item" data-action="toggle-monitor">Show System Monitor</div>
     </div>
-    <div class="menu-dropdown" id="menu-special">
-      <div class="menu-dd-item" data-action="cleanup">Clean Up Desktop</div>
-      <div class="menu-dd-item" data-action="crt-toggle">Toggle Noise Grain</div>
-      <div class="menu-dd-separator"></div>
-      <div class="menu-dd-item" data-action="party">Party Mode</div>
+    <div class="menu-dropdown" id="menu-window">
       <div class="menu-dd-item" data-action="window-bomb">Window Bomb</div>
-      <div class="menu-dd-item" data-action="matrix-boost">Boost Matrix Rain</div>
-      <div class="menu-dd-separator"></div>
-      <div class="menu-dd-item" data-action="restart">Restart...</div>
+      <div class="menu-dd-item" data-action="party">Party Mode</div>
     </div>
     <div class="menu-dropdown" id="menu-help">
       <div class="menu-dd-item" data-action="show-help">Playground Help</div>
@@ -113,493 +106,429 @@
 
     <!-- Context Menu -->
     <div class="menu-dropdown" id="context-menu">
-      <div class="menu-dd-item" id="ctx-trash">Move to Trash</div>
-      <div class="menu-dd-item disabled">Get Info</div>
+      <div class="menu-dd-item" id="ctx-open">Open</div>
       <div class="menu-dd-separator"></div>
-      <div class="menu-dd-item disabled">Clean Up</div>
+      <div class="menu-dd-item disabled">Get Info</div>
     </div>
 
-    <!-- Desktop Icons (right side, grid) -->
-    <div class="desktop-icons" id="desktop-icons">
-      <!-- Column 1: System & Main (7 items) -->
-      <div class="icon-column">
-        <div class="desktop-icon" data-project="about">
-          <div class="icon-img">
-            <svg viewBox="0 0 32 32" fill="none" shape-rendering="crispEdges">
-              <rect x="6" y="2" width="20" height="28" fill="white" stroke="black" stroke-width="2" />
-              <rect x="6" y="2" width="20" height="6" fill="black" />
-              <rect x="12" y="3" width="8" height="4" fill="white" />
-              <circle cx="16" cy="16" r="4" fill="none" stroke="black" stroke-width="2" />
-              <line x1="16" y1="14" x2="16" y2="18" stroke="black" stroke-width="2" />
-              <rect x="15" y="12" width="2" height="2" fill="black" />
-            </svg>
-          </div>
-          <span class="icon-label">About David</span>
+
+    <!-- ═══ DOCK ═══ -->
+    <div id="dock-container">
+      <div id="dock">
+        <div class="dock-item" data-app="finder">
+          <span class="dock-tooltip">Finder</span>
+          <svg class="dock-icon" viewBox="0 0 120 120">
+            <defs>
+              <linearGradient id="finderGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+                <stop offset="0%" style="stop-color:#6ec6ff"/>
+                <stop offset="100%" style="stop-color:#2196f3"/>
+              </linearGradient>
+            </defs>
+            <rect width="120" height="120" rx="26" fill="url(#finderGrad)"/>
+            <rect x="25" y="20" width="70" height="80" rx="4" fill="white" opacity="0.9"/>
+            <rect x="25" y="20" width="70" height="16" rx="4" fill="rgba(0,0,0,0.1)"/>
+            <circle cx="34" cy="28" r="3" fill="#ff5f57"/>
+            <circle cx="44" cy="28" r="3" fill="#febc2e"/>
+            <circle cx="54" cy="28" r="3" fill="#28c840"/>
+            <rect x="30" y="44" width="60" height="6" rx="2" fill="#e0e0e0"/>
+            <rect x="30" y="56" width="45" height="6" rx="2" fill="#e0e0e0"/>
+            <rect x="30" y="68" width="55" height="6" rx="2" fill="#e0e0e0"/>
+            <rect x="30" y="80" width="35" height="6" rx="2" fill="#e0e0e0"/>
+          </svg>
+          <div class="dock-indicator"></div>
         </div>
 
-        <div class="desktop-icon" data-project="terminal">
-          <div class="icon-img">
-            <svg viewBox="0 0 32 32" fill="none" shape-rendering="crispEdges">
-              <rect x="2" y="4" width="28" height="24" fill="black" stroke="black" stroke-width="2" />
-              <rect x="4" y="6" width="24" height="20" fill="black" />
-              <text x="6" y="16" font-family="monospace" font-size="8" fill="white">&gt;_</text>
-              <rect x="6" y="20" width="12" height="2" fill="white" />
-            </svg>
-          </div>
-          <span class="icon-label">Terminal</span>
+        <div class="dock-item" data-app="about">
+          <span class="dock-tooltip">About</span>
+          <svg class="dock-icon" viewBox="0 0 120 120">
+            <defs>
+              <linearGradient id="aboutGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+                <stop offset="0%" style="stop-color:#a78bfa"/>
+                <stop offset="100%" style="stop-color:#7c3aed"/>
+              </linearGradient>
+            </defs>
+            <rect width="120" height="120" rx="26" fill="url(#aboutGrad)"/>
+            <circle cx="60" cy="42" r="18" fill="white" opacity="0.9"/>
+            <ellipse cx="60" cy="82" rx="28" ry="18" fill="white" opacity="0.9"/>
+          </svg>
+          <div class="dock-indicator"></div>
         </div>
 
-        <div class="desktop-icon" data-project="monitor">
-          <div class="icon-img">
-            <svg viewBox="0 0 32 32" fill="none" shape-rendering="crispEdges">
-              <rect x="2" y="4" width="28" height="20" fill="white" stroke="black" stroke-width="2" />
-              <rect x="6" y="16" width="4" height="6" fill="black" />
-              <rect x="12" y="12" width="4" height="10" fill="black" />
-              <rect x="18" y="8" width="4" height="14" fill="black" />
-              <rect x="24" y="14" width="4" height="8" fill="black" />
-              <rect x="12" y="24" width="8" height="2" fill="black" />
-              <rect x="8" y="26" width="16" height="2" fill="black" />
-            </svg>
-          </div>
-          <span class="icon-label">System Monitor</span>
+        <div class="dock-item" data-app="notepad">
+          <span class="dock-tooltip">Notes</span>
+          <svg class="dock-icon" viewBox="0 0 120 120">
+            <defs>
+              <linearGradient id="notesGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+                <stop offset="0%" style="stop-color:#fde68a"/>
+                <stop offset="100%" style="stop-color:#f59e0b"/>
+              </linearGradient>
+            </defs>
+            <rect width="120" height="120" rx="26" fill="url(#notesGrad)"/>
+            <rect x="25" y="20" width="70" height="80" rx="6" fill="white" opacity="0.92"/>
+            <line x1="35" y1="42" x2="85" y2="42" stroke="#d4d4d4" stroke-width="1.5"/>
+            <line x1="35" y1="54" x2="80" y2="54" stroke="#d4d4d4" stroke-width="1.5"/>
+            <line x1="35" y1="66" x2="75" y2="66" stroke="#d4d4d4" stroke-width="1.5"/>
+            <line x1="35" y1="78" x2="65" y2="78" stroke="#d4d4d4" stroke-width="1.5"/>
+            <text x="35" y="38" font-family="sans-serif" font-size="14" font-weight="600" fill="#333">Notes</text>
+          </svg>
+          <div class="dock-indicator"></div>
         </div>
 
-        <div class="desktop-icon" data-project="music">
-          <div class="icon-img">
-            <svg viewBox="0 0 32 32" fill="none" shape-rendering="crispEdges">
-              <rect x="10" y="2" width="3" height="22" fill="black" />
-              <rect x="22" y="2" width="3" height="18" fill="black" />
-              <rect x="10" y="2" width="15" height="3" fill="black" />
-              <circle cx="8" cy="25" r="5" fill="black" />
-              <circle cx="8" cy="25" r="2" fill="white" />
-              <circle cx="20" cy="21" r="5" fill="black" />
-              <circle cx="20" cy="21" r="2" fill="white" />
-            </svg>
-          </div>
-          <span class="icon-label">Music</span>
+        <div class="dock-item" data-app="photos">
+          <span class="dock-tooltip">Photos</span>
+          <svg class="dock-icon" viewBox="0 0 120 120">
+            <defs>
+              <linearGradient id="photosGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                <stop offset="0%" style="stop-color:#f472b6"/>
+                <stop offset="50%" style="stop-color:#a855f7"/>
+                <stop offset="100%" style="stop-color:#6366f1"/>
+              </linearGradient>
+            </defs>
+            <rect width="120" height="120" rx="26" fill="url(#photosGrad)"/>
+            <circle cx="60" cy="54" r="22" fill="none" stroke="white" stroke-width="6" opacity="0.9"/>
+            <circle cx="60" cy="54" r="14" fill="none" stroke="white" stroke-width="4" opacity="0.6"/>
+            <path d="M40 82 L60 62 L80 82" fill="white" opacity="0.4"/>
+          </svg>
+          <div class="dock-indicator"></div>
         </div>
 
-        <div class="desktop-icon" data-project="photos">
-          <div class="icon-img">
-            <svg viewBox="0 0 32 32" fill="none" shape-rendering="crispEdges">
-              <rect x="2" y="6" width="28" height="20" fill="white" stroke="black" stroke-width="2" />
-              <polygon points="4,24 12,12 20,24" fill="black" />
-              <polygon points="16,24 22,16 28,24" fill="black" opacity="0.5" />
-              <circle cx="24" cy="10" r="3" fill="black" />
-            </svg>
-          </div>
-          <span class="icon-label">Photos</span>
+        <div class="dock-item" data-app="music">
+          <span class="dock-tooltip">Music</span>
+          <svg class="dock-icon" viewBox="0 0 120 120">
+            <defs>
+              <linearGradient id="musicGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+                <stop offset="0%" style="stop-color:#fb7185"/>
+                <stop offset="100%" style="stop-color:#e11d48"/>
+              </linearGradient>
+            </defs>
+            <rect width="120" height="120" rx="26" fill="url(#musicGrad)"/>
+            <text x="60" y="72" text-anchor="middle" font-size="52" fill="white" opacity="0.95">♫</text>
+          </svg>
+          <div class="dock-indicator"></div>
         </div>
 
-        <div class="desktop-icon" data-project="paint">
-          <div class="icon-img">
-            <svg viewBox="0 0 32 32" fill="none" shape-rendering="crispEdges">
-              <rect x="4" y="4" width="24" height="24" fill="white" stroke="black" stroke-width="2" />
-              <rect x="18" y="6" width="3" height="12" fill="black" transform="rotate(30, 19, 12)" />
-              <rect x="16" y="16" width="5" height="4" rx="1" fill="black" transform="rotate(30, 18, 18)" />
-              <circle cx="10" cy="22" r="3" fill="black" />
-              <circle cx="18" cy="24" r="2" fill="black" opacity="0.5" />
-              <rect x="8" y="10" width="4" height="4" fill="black" />
-            </svg>
-          </div>
-          <span class="icon-label">Paint</span>
+        <div class="dock-item" data-app="terminal">
+          <span class="dock-tooltip">Terminal</span>
+          <svg class="dock-icon" viewBox="0 0 120 120">
+            <rect width="120" height="120" rx="26" fill="#1e1e1e"/>
+            <rect x="15" y="15" width="90" height="90" rx="10" fill="#282828"/>
+            <text x="30" y="58" font-family="monospace" font-size="26" font-weight="700" fill="#28c840">>&gt;_</text>
+            <rect x="30" y="70" width="40" height="3" rx="1" fill="#555"/>
+          </svg>
+          <div class="dock-indicator"></div>
         </div>
 
-        <div class="desktop-icon" data-project="notepad">
-          <div class="icon-img">
-            <svg viewBox="0 0 32 32" fill="none" shape-rendering="crispEdges">
-              <rect x="6" y="2" width="20" height="28" fill="white" stroke="black" stroke-width="2" />
-              <rect x="4" y="4" width="4" height="2" fill="black" />
-              <rect x="4" y="8" width="4" height="2" fill="black" />
-              <rect x="4" y="12" width="4" height="2" fill="black" />
-              <rect x="4" y="16" width="4" height="2" fill="black" />
-              <line x1="10" y1="8" x2="22" y2="8" stroke="black" stroke-width="1" />
-              <line x1="10" y1="12" x2="22" y2="12" stroke="black" stroke-width="1" />
-              <line x1="10" y1="16" x2="22" y2="16" stroke="black" stroke-width="1" />
-              <line x1="10" y1="20" x2="18" y2="20" stroke="black" stroke-width="1" />
-            </svg>
-          </div>
-          <span class="icon-label">Note Pad</span>
-        </div>
-      </div>
-
-      <!-- Column 2: Games & Productivity (6 items) -->
-      <div class="icon-column">
-        <div class="desktop-icon" data-project="what-you-forgot">
-          <div class="icon-img">
-            <svg viewBox="0 0 32 32" fill="none" shape-rendering="crispEdges">
-              <rect x="4" y="6" width="24" height="20" fill="white" stroke="black" stroke-width="2" />
-              <rect x="4" y="6" width="24" height="4" fill="black" />
-              <line x1="8" y1="14" x2="24" y2="14" stroke="black" stroke-width="1" />
-              <line x1="8" y1="18" x2="20" y2="18" stroke="black" stroke-width="1" />
-              <line x1="8" y1="22" x2="22" y2="22" stroke="black" stroke-width="1" />
-            </svg>
-          </div>
-          <span class="icon-label">What You Forgot</span>
+        <div class="dock-item" data-app="monitor">
+          <span class="dock-tooltip">Activity Monitor</span>
+          <svg class="dock-icon" viewBox="0 0 120 120">
+            <defs>
+              <linearGradient id="monitorGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+                <stop offset="0%" style="stop-color:#34d399"/>
+                <stop offset="100%" style="stop-color:#059669"/>
+              </linearGradient>
+            </defs>
+            <rect width="120" height="120" rx="26" fill="url(#monitorGrad)"/>
+            <polyline points="20,80 35,60 50,70 65,35 80,55 95,25" fill="none" stroke="white" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" opacity="0.9"/>
+            <rect x="20" y="85" width="80" height="2" fill="white" opacity="0.3"/>
+          </svg>
+          <div class="dock-indicator"></div>
         </div>
 
-        <div class="desktop-icon" data-project="one-pixel">
-          <div class="icon-img">
-            <svg viewBox="0 0 32 32" fill="none" shape-rendering="crispEdges">
-              <rect x="4" y="4" width="24" height="20" fill="white" stroke="black" stroke-width="2" />
-              <rect x="8" y="8" width="4" height="4" fill="black" />
-              <rect x="14" y="8" width="4" height="4" fill="black" />
-              <rect x="20" y="8" width="4" height="4" fill="black" />
-              <rect x="8" y="14" width="4" height="4" fill="black" />
-              <rect x="14" y="14" width="4" height="4" fill="white" stroke="black" stroke-width="1" />
-              <rect x="20" y="14" width="4" height="4" fill="black" />
-              <rect x="4" y="24" width="24" height="4" fill="black" />
-            </svg>
-          </div>
-          <span class="icon-label">One Pixel</span>
+        <div class="dock-item" data-app="paint">
+          <span class="dock-tooltip">Paint</span>
+          <svg class="dock-icon" viewBox="0 0 120 120">
+            <defs>
+              <linearGradient id="paintGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                <stop offset="0%" style="stop-color:#60a5fa"/>
+                <stop offset="50%" style="stop-color:#a78bfa"/>
+                <stop offset="100%" style="stop-color:#f472b6"/>
+              </linearGradient>
+            </defs>
+            <rect width="120" height="120" rx="26" fill="url(#paintGrad)"/>
+            <circle cx="40" cy="40" r="10" fill="#ff6b6b"/>
+            <circle cx="75" cy="35" r="10" fill="#ffd93d"/>
+            <circle cx="55" cy="70" r="10" fill="#6bcb77"/>
+            <circle cx="80" cy="70" r="10" fill="#4d96ff"/>
+            <path d="M55 85 L60 45 L65 85" fill="white" opacity="0.8"/>
+          </svg>
+          <div class="dock-indicator"></div>
         </div>
 
-        <div class="desktop-icon" data-project="cost-of-living">
-          <div class="icon-img">
-            <svg viewBox="0 0 32 32" fill="none" shape-rendering="crispEdges">
-              <rect x="2" y="4" width="28" height="24" fill="white" stroke="black" stroke-width="2" />
-              <polyline points="4,24 10,20 16,22 22,10 28,6" fill="none" stroke="black" stroke-width="2" />
-            </svg>
-          </div>
-          <span class="icon-label">Cost of Living</span>
-        </div>
+        <div class="dock-separator"></div>
 
-        <div class="desktop-icon" data-project="chess">
-          <div class="icon-img">
-            <svg viewBox="0 0 32 32" fill="none" shape-rendering="crispEdges">
-              <rect x="4" y="4" width="24" height="24" fill="white" stroke="black" stroke-width="2" />
-              <rect x="4" y="4" width="6" height="6" fill="black" opacity="0.2" />
-              <rect x="16" y="4" width="6" height="6" fill="black" opacity="0.2" />
-              <rect x="10" y="10" width="6" height="6" fill="black" opacity="0.2" />
-              <rect x="22" y="10" width="6" height="6" fill="black" opacity="0.2" />
-              <path d="M16 8c-2 0-3 1-3 3 0 1 1 2 1 3-1 1-2 2-2 4h8c0-2-1-3-2-4 0-1 1-2 1-3 0-2-1-3-3-3z"
-                fill="black" />
-              <rect x="12" y="22" width="8" height="2" fill="black" />
-            </svg>
-          </div>
-          <span class="icon-label">Chess</span>
-        </div>
-
-        <div class="desktop-icon" data-project="minesweeper">
-          <div class="icon-img">
-            <svg viewBox="0 0 32 32" fill="none" shape-rendering="crispEdges">
-              <rect x="4" y="4" width="24" height="24" fill="white" stroke="black" stroke-width="2" />
-              <rect x="4" y="4" width="24" height="2" fill="white" stroke="black" stroke-width="1" />
-              <rect x="4" y="4" width="2" height="24" fill="white" stroke="black" stroke-width="1" />
-              <circle cx="16" cy="16" r="6" fill="black" />
-              <line x1="16" y1="8" x2="16" y2="24" stroke="black" stroke-width="2" />
-              <line x1="8" y1="16" x2="24" y2="16" stroke="black" stroke-width="2" />
-              <line x1="10" y1="10" x2="22" y2="22" stroke="black" stroke-width="2" />
-              <line x1="22" y1="10" x2="10" y2="22" stroke="black" stroke-width="2" />
-            </svg>
-          </div>
-          <span class="icon-label">Minesweeper</span>
-        </div>
-
-        <div class="desktop-icon" data-project="solitaire">
-          <div class="icon-img">
-            <svg viewBox="0 0 32 32" fill="none" shape-rendering="crispEdges">
-              <rect x="6" y="4" width="20" height="26" fill="white" stroke="black" stroke-width="2" />
-              <rect x="8" y="6" width="16" height="22" fill="black" opacity="0.2" />
-              <rect x="10" y="8" width="12" height="18" fill="white" stroke="black" stroke-width="1" />
-              <path d="M16 12s-2 3-2 5c0 1 1 2 2 2s2-1 2-2c0-2-2-5-2-5z" fill="black" />
-            </svg>
-          </div>
-          <span class="icon-label">Solitaire</span>
-        </div>
-      </div>
-
-      <!-- Column 3: Extras & Links (4 items) -->
-      <div class="icon-column">
-
-
-        <div class="desktop-icon" data-project="icon-maker">
-          <div class="icon-img">
-            <svg viewBox="0 0 32 32" fill="none" shape-rendering="crispEdges">
-              <rect x="8" y="8" width="16" height="16" fill="white" stroke="black" stroke-width="2" />
-              <rect x="12" y="6" width="16" height="16" fill="none" stroke="black" stroke-width="2" />
-              <line x1="8" y1="24" x2="12" y2="22" stroke="black" stroke-width="2" />
-              <line x1="24" y1="8" x2="28" y2="6" stroke="black" stroke-width="2" />
-            </svg>
-          </div>
-          <span class="icon-label">3D Icons</span>
-        </div>
-
-        <div class="desktop-icon" data-project="book-umbrella">
-          <div class="icon-img">
-            <svg viewBox="0 0 32 32" fill="none" shape-rendering="crispEdges">
-              <rect x="6" y="6" width="20" height="22" fill="white" stroke="black" stroke-width="2" />
-              <line x1="12" y1="6" x2="12" y2="28" stroke="black" stroke-width="2" />
-              <line x1="16" y1="10" x2="22" y2="10" stroke="black" stroke-width="2" />
-              <line x1="16" y1="14" x2="22" y2="14" stroke="black" stroke-width="2" />
-              <line x1="16" y1="18" x2="22" y2="18" stroke="black" stroke-width="2" />
-            </svg>
-          </div>
-          <span class="icon-label">My Book</span>
-        </div>
-
-        <div class="desktop-icon" data-project="genie-studio">
-          <div class="icon-img">
-            <svg viewBox="0 0 32 32" fill="none" shape-rendering="crispEdges">
-              <path d="M4 28 L12 20 Q16 10 24 6 L28 4" stroke="black" stroke-width="2" fill="none" />
-              <circle cx="26" cy="6" r="3" fill="white" stroke="black" stroke-width="2" />
-              <path d="M26 6 L24 4 M28 4 L26 2 M28 8 L30 6" stroke="black" stroke-width="1" />
-              <path d="M4 28 C8 28 12 24 16 26" stroke="black" stroke-width="2" fill="none" />
-            </svg>
-          </div>
-          <span class="icon-label">Genie</span>
-        </div>
-
-        <div class="desktop-icon locked-icon" data-project="classified">
-          <div class="icon-img">
-            <svg viewBox="0 0 32 32" fill="none" shape-rendering="crispEdges">
-              <rect x="6" y="14" width="20" height="14" fill="black" stroke="black" stroke-width="2" />
-              <path d="M10 14V10a6 6 0 0112 0v4" stroke="black" stroke-width="3" fill="none" />
-              <rect x="14" y="19" width="4" height="4" fill="white" />
-              <rect x="15" y="23" width="2" height="3" fill="white" />
-            </svg>
-          </div>
-          <span class="icon-label">Classified</span>
+        <div class="dock-item" data-app="trash">
+          <span class="dock-tooltip">Trash</span>
+          <svg class="dock-icon" viewBox="0 0 120 120">
+            <rect width="120" height="120" rx="26" fill="#8e8e93"/>
+            <rect x="35" y="35" width="50" height="55" rx="4" fill="white" opacity="0.85"/>
+            <rect x="30" y="28" width="60" height="10" rx="3" fill="white" opacity="0.85"/>
+            <rect x="48" y="22" width="24" height="10" rx="3" fill="white" opacity="0.85"/>
+            <line x1="48" y1="48" x2="48" y2="80" stroke="#8e8e93" stroke-width="3" stroke-linecap="round"/>
+            <line x1="60" y1="48" x2="60" y2="80" stroke="#8e8e93" stroke-width="3" stroke-linecap="round"/>
+            <line x1="72" y1="48" x2="72" y2="80" stroke="#8e8e93" stroke-width="3" stroke-linecap="round"/>
+          </svg>
+          <div class="dock-indicator"></div>
         </div>
       </div>
     </div>
-  </div>
 
-  <!-- Trash at bottom right -->
-  <div class="desktop-icon trash-icon" id="trash-icon" data-project="trash">
-    <div class="icon-img">
-      <svg viewBox="0 0 32 32" fill="none" shape-rendering="crispEdges">
-        <rect x="6" y="8" width="20" height="20" fill="white" stroke="black" stroke-width="2" />
-        <!-- lid -->
-        <rect x="4" y="6" width="24" height="4" fill="white" stroke="black" stroke-width="2" />
-        <rect x="12" y="4" width="8" height="4" fill="white" stroke="black" stroke-width="2" />
-        <!-- lines on can -->
-        <line x1="12" y1="12" x2="12" y2="24" stroke="black" stroke-width="1" />
-        <line x1="16" y1="12" x2="16" y2="24" stroke="black" stroke-width="1" />
-        <line x1="20" y1="12" x2="20" y2="24" stroke="black" stroke-width="1" />
-      </svg>
-    </div>
-    <span class="icon-label">Trash</span>
-  </div>
 
-  <!-- ═══ WINDOWS (all hidden by default) ═══ -->
+    <!-- ═══ WINDOWS ═══ -->
 
-  <!-- Main "About" Window -->
-  <div class="mac-window" id="win-about" data-win="about"
-    style="left:40px;top:50px;width:560px;height:520px;display:none;">
-    <div class="mac-titlebar" data-draggable>
-      <div class="mac-close-box"></div>
-      <div class="mac-title-text">About David's Playground</div>
-    </div>
-    <div class="mac-body">
-      <div class="about-content">
-        <div class="about-title">DAVID'S PLAYGROUND</div>
-        <div class="about-subtitle">Entertainment System v2.0</div>
-        <div class="about-tagline">"Building cool things."</div>
-        <pre class="about-ascii" id="about-ascii"></pre>
-        <div class="about-info">
-          David is a cool guy who just loves to work on cool things.<br>
-          <span style="font-size: 11px; opacity: 0.7;">(And a firm believer in the supremacy of 1-bit.)</span>
+    <!-- About Window -->
+    <div class="window" id="win-about" data-win="about"
+      style="left:calc(50% - 220px);top:60px;width:440px;height:520px;">
+      <div class="window-titlebar" data-draggable>
+        <div class="window-controls">
+          <button class="window-btn close" data-action="close"></button>
+          <button class="window-btn minimize" data-action="minimize"></button>
+          <button class="window-btn maximize" data-action="maximize"></button>
         </div>
-        <div class="about-tech" style="margin-top: 24px; margin-bottom: 24px; font-size: 11px; line-height: 1.6; opacity: 0.8;">
-          <strong>Built with:</strong><br>
-          Vanilla HTML, CSS & JavaScript<br>
-          Web Audio API • Canvas API • GSAP<br>
-          Press Start 2P Font<br>
-          <span style="opacity: 0.7;">Inspired by Classic Macintosh System 7</span>
-        </div>
-        <div class="about-links" style="margin-top: 24px; display: flex; flex-direction: column; gap: 8px;">
-          <a href="https://commissioner.design" target="_blank"
-            style="color:black; text-decoration: underline; font-weight: bold;">commissioner.design</a>
-          <div style="display: flex; gap: 12px; flex-wrap: wrap;">
-            <a href="https://x.com/ukauwa_david" target="_blank"
-              style="color:black; text-decoration: underline; font-weight: bold;">Twitter</a>
-            <a href="https://www.instagram.com/ukauwa_david" target="_blank"
-              style="color:black; text-decoration: underline; font-weight: bold;">Instagram</a>
-            <a href="https://github.com/dukauwa" target="_blank"
-              style="color:black; text-decoration: underline; font-weight: bold;">GitHub</a>
+        <span class="window-title">About David</span>
+      </div>
+      <div class="window-body">
+        <div class="about-content">
+          <div class="about-avatar">D</div>
+          <div class="about-title">David's Playground</div>
+          <div class="about-subtitle">Entertainment System v2.0</div>
+          <div class="about-tagline">"Building cool things."</div>
+          <div class="about-info">
+            David is a cool guy who just loves to work on cool things.
+          </div>
+          <div class="about-tech">
+            Built with Vanilla HTML, CSS &amp; JavaScript<br>
+            Web Audio API &bull; Canvas API &bull; GSAP<br>
+          </div>
+          <div class="about-links">
+            <a href="https://commissioner.design" target="_blank">commissioner.design</a>
+            <div class="about-social">
+              <a href="https://x.com/ukauwa_david" target="_blank">Twitter</a>
+              <a href="https://www.instagram.com/ukauwa_david" target="_blank">Instagram</a>
+              <a href="https://github.com/dukauwa" target="_blank">GitHub</a>
+            </div>
           </div>
         </div>
       </div>
+      <div class="window-resize"></div>
     </div>
-    <div class="mac-resize-handle"></div>
-  </div>
 
-  <!-- Terminal Window -->
-  <div class="mac-window" id="win-terminal" data-win="terminal"
-    style="left:40px;top:490px;width:440px;height:220px;display:none;">
-    <div class="mac-titlebar" data-draggable>
-      <div class="mac-close-box"></div>
-      <div class="mac-title-text">Terminal</div>
-    </div>
-    <div class="mac-body terminal-body">
-      <div class="terminal-output" id="terminal-output"></div>
-      <div class="terminal-input-row">
-        <span class="prompt-prefix">david@playground:~$</span>
-        <input type="text" class="prompt-input" id="prompt-input" autocomplete="off" spellcheck="false">
-        <span class="prompt-cursor-blink">█</span>
+    <!-- Terminal Window -->
+    <div class="window" id="win-terminal" data-win="terminal"
+      style="left:60px;top:80px;width:560px;height:340px;">
+      <div class="window-titlebar" data-draggable style="background:rgba(30,30,30,0.95);">
+        <div class="window-controls">
+          <button class="window-btn close" data-action="close"></button>
+          <button class="window-btn minimize" data-action="minimize"></button>
+          <button class="window-btn maximize" data-action="maximize"></button>
+        </div>
+        <span class="window-title" style="color:rgba(255,255,255,0.7);">Terminal — david@playground</span>
       </div>
-    </div>
-    <div class="mac-resize-handle"></div>
-  </div>
-
-  <!-- System Monitor Window -->
-  <div class="mac-window" id="win-monitor" data-win="monitor"
-    style="left:40px;top:728px;width:380px;height:200px;display:none;">
-    <div class="mac-titlebar" data-draggable>
-      <div class="mac-close-box"></div>
-      <div class="mac-title-text">System Monitor</div>
-    </div>
-    <div class="mac-body">
-      <div class="monitor-content">
-        <div class="monitor-row">
-          <span class="monitor-label">CPU</span>
-          <div class="monitor-bar">
-            <div class="monitor-fill" id="mon-cpu"></div>
-          </div>
-          <span class="monitor-val" id="mon-cpu-val">0%</span>
-        </div>
-        <div class="monitor-row">
-          <span class="monitor-label">MEM</span>
-          <div class="monitor-bar">
-            <div class="monitor-fill" id="mon-mem"></div>
-          </div>
-          <span class="monitor-val" id="mon-mem-val">0%</span>
-        </div>
-        <div class="monitor-row">
-          <span class="monitor-label">NET</span>
-          <div class="monitor-bar">
-            <div class="monitor-fill" id="mon-net"></div>
-          </div>
-          <span class="monitor-val" id="mon-net-val">0%</span>
-        </div>
-        <div class="monitor-row">
-          <span class="monitor-label">DSK</span>
-          <div class="monitor-bar">
-            <div class="monitor-fill" id="mon-dsk"></div>
-          </div>
-          <span class="monitor-val" id="mon-dsk-val">0%</span>
+      <div class="window-body terminal-body">
+        <div class="terminal-output" id="terminal-output"></div>
+        <div class="terminal-input-row">
+          <span class="prompt-prefix">david@playground ~ %</span>
+          <input type="text" class="prompt-input" id="prompt-input" autocomplete="off" spellcheck="false">
+          <span class="prompt-cursor-blink">█</span>
         </div>
       </div>
+      <div class="window-resize"></div>
     </div>
-    <div class="mac-resize-handle"></div>
-  </div>
 
-
-
-  <!-- Note Pad Window -->
-  <div class="mac-window" id="win-notepad" data-win="notepad"
-    style="left:300px;top:200px;width:360px;height:300px;display:none;">
-    <div class="mac-titlebar" data-draggable>
-      <div class="mac-close-box"></div>
-      <div class="mac-title-text">Note Pad</div>
-    </div>
-    <div class="mac-body notepad-body">
-      <textarea id="notepad-text" class="notepad-textarea" spellcheck="false"
-        placeholder="Type your notes here..."></textarea>
-    </div>
-    <div class="mac-resize-handle"></div>
-  </div>
-
-  <!-- Music Player Window -->
-  <div class="mac-window" id="win-music" data-win="music"
-    style="left:180px;top:150px;width:300px;height:180px;display:none;">
-    <div class="mac-titlebar" data-draggable>
-      <div class="mac-close-box"></div>
-      <div class="mac-title-text">Music Player</div>
-    </div>
-    <div class="mac-body">
-      <div class="music-content">
-        <div class="music-display" id="music-display">♪ No track loaded</div>
-        <div class="music-progress">
-          <div class="music-bar">
-            <div class="music-bar-fill" id="music-bar-fill"></div>
+    <!-- System Monitor Window -->
+    <div class="window" id="win-monitor" data-win="monitor"
+      style="left:80px;top:440px;width:400px;height:220px;">
+      <div class="window-titlebar" data-draggable>
+        <div class="window-controls">
+          <button class="window-btn close" data-action="close"></button>
+          <button class="window-btn minimize" data-action="minimize"></button>
+          <button class="window-btn maximize" data-action="maximize"></button>
+        </div>
+        <span class="window-title">Activity Monitor</span>
+      </div>
+      <div class="window-body">
+        <div class="monitor-content">
+          <div class="monitor-row">
+            <span class="monitor-label">CPU</span>
+            <div class="monitor-bar"><div class="monitor-fill" id="mon-cpu"></div></div>
+            <span class="monitor-val" id="mon-cpu-val">0%</span>
+          </div>
+          <div class="monitor-row">
+            <span class="monitor-label">MEM</span>
+            <div class="monitor-bar"><div class="monitor-fill" id="mon-mem"></div></div>
+            <span class="monitor-val" id="mon-mem-val">0%</span>
+          </div>
+          <div class="monitor-row">
+            <span class="monitor-label">NET</span>
+            <div class="monitor-bar"><div class="monitor-fill" id="mon-net"></div></div>
+            <span class="monitor-val" id="mon-net-val">0%</span>
+          </div>
+          <div class="monitor-row">
+            <span class="monitor-label">DSK</span>
+            <div class="monitor-bar"><div class="monitor-fill" id="mon-dsk"></div></div>
+            <span class="monitor-val" id="mon-dsk-val">0%</span>
           </div>
         </div>
-        <div class="music-controls">
-          <button class="mac-btn music-btn" id="music-prev">|◁</button>
-          <button class="mac-btn music-btn" id="music-play">▶</button>
-          <button class="mac-btn music-btn" id="music-next">▷|</button>
+      </div>
+      <div class="window-resize"></div>
+    </div>
+
+    <!-- Note Pad Window -->
+    <div class="window" id="win-notepad" data-win="notepad"
+      style="left:320px;top:200px;width:380px;height:320px;">
+      <div class="window-titlebar" data-draggable>
+        <div class="window-controls">
+          <button class="window-btn close" data-action="close"></button>
+          <button class="window-btn minimize" data-action="minimize"></button>
+          <button class="window-btn maximize" data-action="maximize"></button>
         </div>
-        <div class="music-track-name" id="music-track-name">Track 1 — Ambient Loop</div>
+        <span class="window-title">Notes</span>
       </div>
+      <div class="window-body notepad-body">
+        <textarea id="notepad-text" class="notepad-textarea" spellcheck="false"
+          placeholder="Start typing your notes..."></textarea>
+      </div>
+      <div class="window-resize"></div>
     </div>
-    <div class="mac-resize-handle"></div>
+
+    <!-- Music Player Window -->
+    <div class="window" id="win-music" data-win="music"
+      style="left:200px;top:150px;width:320px;height:340px;">
+      <div class="window-titlebar" data-draggable style="background:rgba(30,30,30,0.95);">
+        <div class="window-controls">
+          <button class="window-btn close" data-action="close"></button>
+          <button class="window-btn minimize" data-action="minimize"></button>
+          <button class="window-btn maximize" data-action="maximize"></button>
+        </div>
+        <span class="window-title" style="color:rgba(255,255,255,0.7);">Music</span>
+      </div>
+      <div class="window-body" style="padding:0;">
+        <div class="music-content">
+          <div class="music-art">♪</div>
+          <div class="music-display" id="music-display">♪ No track loaded</div>
+          <div class="music-track-name" id="music-track-name">Track 1 — Ambient Loop</div>
+          <div class="music-progress">
+            <div class="music-bar">
+              <div class="music-bar-fill" id="music-bar-fill"></div>
+            </div>
+          </div>
+          <div class="music-controls">
+            <button class="music-btn" id="music-prev">⏮</button>
+            <button class="music-btn play-btn" id="music-play">▶</button>
+            <button class="music-btn" id="music-next">⏭</button>
+          </div>
+        </div>
+      </div>
+      <div class="window-resize"></div>
+    </div>
+
+    <!-- Photos Window -->
+    <div class="window" id="win-photos" data-win="photos"
+      style="left:140px;top:100px;width:440px;height:360px;">
+      <div class="window-titlebar" data-draggable>
+        <div class="window-controls">
+          <button class="window-btn close" data-action="close"></button>
+          <button class="window-btn minimize" data-action="minimize"></button>
+          <button class="window-btn maximize" data-action="maximize"></button>
+        </div>
+        <span class="window-title">Photos</span>
+      </div>
+      <div class="window-body">
+        <div class="photos-content">
+          <div class="photos-grid" id="photos-grid"></div>
+          <div class="photos-status">6 items — 2.4 MB available</div>
+        </div>
+      </div>
+      <div class="window-resize"></div>
+    </div>
+
+    <!-- Paint Window -->
+    <div class="window" id="win-paint" data-win="paint"
+      style="left:80px;top:60px;width:520px;height:440px;">
+      <div class="window-titlebar" data-draggable>
+        <div class="window-controls">
+          <button class="window-btn close" data-action="close"></button>
+          <button class="window-btn minimize" data-action="minimize"></button>
+          <button class="window-btn maximize" data-action="maximize"></button>
+        </div>
+        <span class="window-title">Paint</span>
+      </div>
+      <div class="window-body paint-body">
+        <div class="paint-toolbar">
+          <button class="paint-tool active" data-tool="pencil" title="Pencil">&#9998;</button>
+          <button class="paint-tool" data-tool="brush" title="Brush">&#9673;</button>
+          <button class="paint-tool" data-tool="eraser" title="Eraser">&#9634;</button>
+          <button class="paint-tool" data-tool="line" title="Line">&#9585;</button>
+          <button class="paint-tool" data-tool="rect" title="Rectangle">&#9645;</button>
+          <button class="paint-tool" data-tool="circle" title="Circle">&#9675;</button>
+          <button class="paint-tool" data-tool="fill" title="Fill">&#9687;</button>
+          <div class="paint-separator"></div>
+          <button class="paint-tool paint-size active" data-size="2">&#8226;</button>
+          <button class="paint-tool paint-size" data-size="5">&#9679;</button>
+          <button class="paint-tool paint-size" data-size="10">&#11044;</button>
+          <div class="paint-separator"></div>
+          <button class="paint-color-btn paint-fg" id="paint-fg" title="Foreground"></button>
+          <button class="paint-color-btn paint-bg" id="paint-bg" title="Background"></button>
+          <div class="paint-separator"></div>
+          <button class="paint-tool" data-action="clear" title="Clear">CLR</button>
+        </div>
+        <div class="paint-canvas-wrap">
+          <canvas id="paint-canvas" width="480" height="340"></canvas>
+        </div>
+        <div class="paint-status">480 × 340 px</div>
+      </div>
+      <div class="window-resize"></div>
+    </div>
+
+    <!-- Trash Window -->
+    <div class="window" id="win-trash" data-win="trash"
+      style="left:280px;top:260px;width:360px;height:220px;">
+      <div class="window-titlebar" data-draggable>
+        <div class="window-controls">
+          <button class="window-btn close" data-action="close"></button>
+          <button class="window-btn minimize" data-action="minimize"></button>
+          <button class="window-btn maximize" data-action="maximize"></button>
+        </div>
+        <span class="window-title">Trash</span>
+      </div>
+      <div class="window-body">
+        <div class="trash-content">
+          <div class="trash-empty">Trash is empty</div>
+        </div>
+      </div>
+      <div class="window-resize"></div>
+    </div>
+
+    <!-- Finder / Projects Window -->
+    <div class="window" id="win-finder" data-win="finder"
+      style="left:calc(50% - 300px);top:60px;width:600px;height:480px;">
+      <div class="window-titlebar" data-draggable>
+        <div class="window-controls">
+          <button class="window-btn close" data-action="close"></button>
+          <button class="window-btn minimize" data-action="minimize"></button>
+          <button class="window-btn maximize" data-action="maximize"></button>
+        </div>
+        <span class="window-title">Finder — Projects</span>
+      </div>
+      <div class="window-body">
+        <div class="finder-content" id="finder-content">
+          <!-- Populated by JS -->
+        </div>
+      </div>
+      <div class="window-resize"></div>
+    </div>
+
   </div>
 
-  <!-- Photos Window -->
-  <div class="mac-window" id="win-photos" data-win="photos"
-    style="left:120px;top:100px;width:400px;height:340px;display:none;">
-    <div class="mac-titlebar" data-draggable>
-      <div class="mac-close-box"></div>
-      <div class="mac-title-text">Photos</div>
-    </div>
-    <div class="mac-body">
-      <div class="photos-content">
-        <div class="photos-grid" id="photos-grid"></div>
-        <div class="photos-status">6 items — 2.4 MB available</div>
-      </div>
-    </div>
-    <div class="mac-resize-handle"></div>
-  </div>
-
-  <!-- Paint Window -->
-  <div class="mac-window" id="win-paint" data-win="paint"
-    style="left:60px;top:60px;width:500px;height:420px;display:none;">
-    <div class="mac-titlebar" data-draggable>
-      <div class="mac-close-box"></div>
-      <div class="mac-title-text">Paint</div>
-    </div>
-    <div class="mac-body paint-body">
-      <div class="paint-toolbar">
-        <button class="paint-tool active" data-tool="pencil" title="Pencil">&#9998;</button>
-        <button class="paint-tool" data-tool="brush" title="Brush">&#9673;</button>
-        <button class="paint-tool" data-tool="eraser" title="Eraser">&#9634;</button>
-        <button class="paint-tool" data-tool="line" title="Line">&#9585;</button>
-        <button class="paint-tool" data-tool="rect" title="Rectangle">&#9645;</button>
-        <button class="paint-tool" data-tool="circle" title="Circle">&#9675;</button>
-        <button class="paint-tool" data-tool="fill" title="Fill">&#9687;</button>
-        <div class="paint-separator"></div>
-        <button class="paint-tool paint-size active" data-size="2">&#8226;</button>
-        <button class="paint-tool paint-size" data-size="5">&#9679;</button>
-        <button class="paint-tool paint-size" data-size="10">&#11044;</button>
-        <div class="paint-separator"></div>
-        <button class="paint-color-btn paint-fg" id="paint-fg" title="Foreground: Black"></button>
-        <button class="paint-color-btn paint-bg" id="paint-bg" title="Background: White"></button>
-        <div class="paint-separator"></div>
-        <button class="paint-tool" data-action="clear" title="Clear">CLR</button>
-      </div>
-      <div class="paint-canvas-wrap">
-        <canvas id="paint-canvas" width="460" height="320"></canvas>
-      </div>
-      <div class="paint-status">460 x 320 px</div>
-    </div>
-    <div class="mac-resize-handle"></div>
-  </div>
-
-  <!-- Trash Window -->
-  <div class="mac-window" id="win-trash" data-win="trash"
-    style="left:250px;top:250px;width:340px;height:200px;display:none;">
-    <div class="mac-titlebar" data-draggable>
-      <div class="mac-close-box"></div>
-      <div class="mac-title-text">Trash</div>
-    </div>
-    <div class="mac-body">
-      <div class="trash-content">
-        <div class="trash-empty">Trash is empty</div>
-      </div>
-    </div>
-    <div class="mac-resize-handle"></div>
-  </div>
-
-  </div>
-
-  <!-- PROJECT VIEWER (Classic Mac window overlay) -->
+  <!-- PROJECT VIEWER (overlay) -->
   <div id="project-viewer" class="hidden">
-    <div class="viewer-chrome mac-window-overlay">
-      <div class="mac-titlebar viewer-titlebar">
-        <div class="mac-close-box" id="viewer-close"></div>
-        <div class="mac-title-text" id="viewer-title">LOADING...</div>
+    <div class="viewer-chrome">
+      <div class="viewer-titlebar">
+        <div class="window-controls">
+          <button class="window-btn close" id="viewer-close" data-action="close"></button>
+          <button class="window-btn minimize" data-action="minimize"></button>
+          <button class="window-btn maximize" data-action="maximize"></button>
+        </div>
+        <span class="window-title" id="viewer-title">Loading...</span>
       </div>
       <div class="viewer-body">
         <iframe id="viewer-iframe" src="" frameborder="0"></iframe>
@@ -607,7 +536,7 @@
     </div>
   </div>
 
-  <!-- SCREENSAVER (flying toasters) -->
+  <!-- SCREENSAVER -->
   <div id="screensaver">
     <canvas id="screensaver-canvas"></canvas>
   </div>
